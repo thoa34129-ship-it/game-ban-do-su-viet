@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Giới thiệu – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="about-page">
+  <h1>Giới thiệu</h1>
+  <p>Bản đồ Sử Việt – Hành trình điều tra lịch sử là trò chơi 2D góc nhìn từ trên xuống về lịch sử Việt Nam. Người chơi di chuyển nhân vật trên bản đồ, điều tra tư liệu tại từng địa danh, trả lời câu hỏi, thu thập mảnh ghép để mở thẻ sự kiện và sắp xếp dòng thời gian. Sau mỗi chương, chế độ Ôn tập giúp nhắc lại những câu đã trả lời sai.</p>
+
+  <section aria-labelledby="ban-do">
+    <h2 id="ban-do">Về bản đồ</h2>
+    <p class="alert alert-info">{{ map_note }}</p>
+    <p>Đường viền được đơn giản hóa từ dữ liệu Natural Earth (phạm vi công cộng).</p>
+  </section>
+
+  <section aria-labelledby="nguon">
+    <h2 id="nguon">Nguồn tư liệu</h2>
+    <p>Mỗi sự kiện trong trò chơi trích dẫn ít nhất hai nguồn in. Các trích dẫn đang chờ nhóm biên soạn đối chiếu với bản in.</p>
+    {% if sources %}
+    <ul class="source-list">
+      {% for s in sources %}
+      <li>
+        <span class="tag">{{ s.kind_label }}</span>
+        <cite>{{ s.title }}</cite> – {{ s.author }}{% if s.publisher %}, {{ s.publisher }}{% endif %}{% if s.year %}, {{ s.year }}{% endif %}.
+        {% if s.url %}<a href="{{ s.url }}" rel="noopener noreferrer">{{ s.url }}</a>{% endif %}
+        {% if s.note %}<span class="muted">{{ s.note }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Chưa có nguồn tư liệu.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="anh">
+    <h2 id="anh">Ảnh tư liệu</h2>
+    <p>Chân dung, ảnh tư liệu và ảnh nền trong trò chơi lấy từ Wikimedia Commons, chỉ dùng tệp thuộc phạm vi công cộng, CC0, CC BY hoặc CC BY-SA. Ảnh đã được cắt, thu nhỏ và nén lại; ảnh CC BY-SA sau khi chỉnh sửa vẫn giữ giấy phép CC BY-SA. Nơi chưa có ảnh phù hợp, trò chơi dùng hình vẽ minh họa.{% if unclear_images %} Một số chân dung khác lấy từ trang web chưa rõ giấy phép, xem mục <a href="#anh-chua-ro">Ảnh chưa rõ giấy phép</a>.{% endif %}</p>
+    {% if images %}
+    <ul class="source-list">
+      {% for i in images %}
+      <li>
+        <cite>{{ i.title }}</cite> – {{ i.author }} –
+        {% if i.license_url %}<a href="{{ i.license_url }}" rel="license noopener noreferrer">{{ i.license }}</a>{% else %}{{ i.license }}{% endif %}
+        – <a href="{{ i.commons_page_url }}" rel="noopener noreferrer">Wikimedia Commons</a>
+        <span class="muted">{{ i.modifications }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Chưa có ảnh tư liệu.</p>
+    {% endif %}
+    {% if unclear_images %}
+    <h3 id="anh-chua-ro">Ảnh chưa rõ giấy phép</h3>
+    <p>Các chân dung dưới đây lấy từ những trang web được liệt kê. Giấy phép của các ảnh này chưa rõ; nhóm chỉ dùng chúng cho mục đích học tập phi thương mại và ghi rõ nguồn. Tác giả hoặc chủ sở hữu ảnh có thể liên hệ nhóm phát triển để gỡ ảnh.</p>
+    <ul class="source-list">
+      {% for i in unclear_images %}
+      <li>
+        <cite>{{ i.title }}</cite> – {{ i.author }} – {{ i.site_name }} –
+        <a href="{{ i.source_page_url }}" rel="noopener noreferrer">Trang nguồn</a> – Chưa rõ giấy phép – lấy ngày {{ i.retrieved }}
+        <span class="muted">{{ i.modifications }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="ghi-cong">
+    <h2 id="ghi-cong">Ghi công</h2>
+    <ul>
+      <li>Công nghệ: Python, pygame-ce, pygbag, FastAPI.</li>
+      <li>Phông chữ Be Vietnam Pro (SIL Open Font License).</li>
+      <li>Hiệu ứng âm thanh: Kenney Interface Sounds (CC0).</li>
+      <li>Dữ liệu bản đồ: Natural Earth (phạm vi công cộng).</li>
+      <li>Ảnh tư liệu: Wikimedia Commons (xem mục Ảnh tư liệu){% if unclear_images %}; một số chân dung lấy từ trang web chưa rõ giấy phép (xem mục <a href="#anh-chua-ro">Ảnh chưa rõ giấy phép</a>){% endif %}; ảnh chụp màn hình và ảnh chia sẻ là của nhóm phát triển.</li>
+    </ul>
+  </section>
+</section>
+{% endblock %}

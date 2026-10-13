@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Chơi – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="play-page">
+  <h1>Chơi Bản đồ Sử Việt</h1>
+  {% if not current_user %}
+  <p class="alert alert-info">Bạn đang chơi với tư cách khách: tiến độ chỉ lưu trên trình duyệt này. <a href="/login?next=/play">Đăng nhập</a> hoặc <a href="/register?next=/play">đăng ký</a> để lưu tiến độ vào tài khoản.</p>
+  {% endif %}
+  <div class="game-wrap">
+    <iframe id="game-frame" class="game-frame" src="/play/app/index.html" title="Trò chơi Bản đồ Sử Việt" allow="autoplay; fullscreen"></iframe>
+  </div>
+  <div class="play-actions">
+    <button type="button" id="fullscreen-button" class="button">Toàn màn hình</button>
+    <p id="play-status" class="muted" role="status" aria-live="polite"></p>
+  </div>
+  <section aria-labelledby="dieu-khien" class="controls-section">
+    <h2 id="dieu-khien">Cách điều khiển</h2>
+    <p class="controls-intro">Nhấn vào khung trò chơi bên trên để bắt đầu và điều khiển nhân vật:</p>
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-keys">
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span class="or-label">hoặc</span> <kbd>&uarr;</kbd><kbd>&larr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd>
+        </div>
+        <p><strong>Di chuyển:</strong> Đi trên đất liền; trên điện thoại hoặc chuột, nhấp/chạm vào nơi muốn đến.</p>
+      </div>
+      <div class="control-box">
+        <div class="control-keys">
+          <kbd>E</kbd> <kbd>Enter</kbd> <kbd>Space</kbd>
+        </div>
+        <p><strong>Điều tra địa danh:</strong> Đứng gần địa điểm để đọc tư liệu, gặp nhân vật và trả lời câu hỏi.</p>
+      </div>
+      <div class="control-box">
+        <div class="control-keys">
+          <kbd>T</kbd>
+        </div>
+        <p><strong>Dòng thời gian:</strong> Mở bảng sắp xếp các sự kiện lịch sử theo trình tự thời gian.</p>
+      </div>
+      <div class="control-box">
+        <div class="control-keys">
+          <kbd>Esc</kbd>
+        </div>
+        <p><strong>Quay lại / Menu:</strong> Đóng bảng đang mở hoặc mở menu tùy chọn trò chơi.</p>
+      </div>
+    </div>
+    <ul class="visually-hidden">
+      <li>Nhấn vào khung trò chơi để bắt đầu và để bàn phím điều khiển được nhân vật.</li>
+      <li>Di chuyển: phím mũi tên hoặc W, A, S, D; trên điện thoại, chạm vào nơi muốn đến.</li>
+      <li>Vào địa danh: đứng gần rồi nhấn E, Enter hoặc Space, hoặc nhấn chuột vào địa danh.</li>
+      <li>Quay lại, đóng bảng: phím Esc.</li>
+    </ul>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/play.js" defer></script>{% endblock %}

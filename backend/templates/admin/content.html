@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Quản trị – Nội dung – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <h1>Quản trị – Nội dung</h1>
+  {% include "admin/_nav.html" %}
+  <p class="alert alert-warning">Lưu ý: nội dung có cùng mã trong thư mục /data sẽ bị ghi đè khi đồng bộ lại dữ liệu gốc.</p>
+  <noscript><p class="alert alert-error">Vui lòng bật JavaScript để quản lý nội dung.</p></noscript>
+
+  <div class="inline-form">
+    <div class="field">
+      <label for="chapter-select">Chương</label>
+      <select id="chapter-select">
+        {% for ch in chapters %}
+        <option value="{{ ch.id }}">Chương {{ ch.order }}: {{ ch.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Loại nội dung">
+    <button type="button" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="true">Sự kiện</button>
+    <button type="button" role="tab" id="tab-questions" aria-controls="panel-questions" aria-selected="false" tabindex="-1">Câu hỏi</button>
+    <button type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" tabindex="-1">Nhập JSON</button>
+  </div>
+
+  <div id="content-status" class="alert" role="status" aria-live="polite" hidden></div>
+  <ul id="issue-list" class="issue-list" aria-label="Danh sách lỗi kiểm tra" hidden></ul>
+
+  <datalist id="location-ids"></datalist>
+  <datalist id="event-ids"></datalist>
+  <datalist id="source-ids">
+    {% for s in sources %}<option value="{{ s.id }}">{{ s.title }}</option>{% endfor %}
+  </datalist>
+
+  <!-- Sự kiện -->
+  <section id="panel-events" role="tabpanel" aria-labelledby="tab-events" class="tab-panel">
+    <h2>Sự kiện</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Mã</th><th scope="col">Năm</th><th scope="col">Tiêu đề</th><th scope="col">Dòng thời gian</th><th scope="col">Thao tác</th></tr>
+        </thead>
+        <tbody id="event-rows"></tbody>
+      </table>
+    </div>
+    <p><button type="button" id="event-new" class="button">Thêm sự kiện mới</button></p>
+
+    <form id="event-form" class="stack-form admin-form" novalidate>
+      <h3 id="event-form-title">Thêm sự kiện mới</h3>
+      <input type="hidden" name="mode" value="create">
+      <div class="field"><label for="ev-id">Mã sự kiện</label>
+        <input id="ev-id" name="id" required pattern="[a-z0-9_]{3,64}" maxlength="64" aria-describedby="ev-id-hint">
+        <p id="ev-id-hint" class="field-hint">3–64 ký tự: chữ thường không dấu, số, dấu _.</p></div>
+      <div class="field"><label for="ev-revealed">Địa danh mở khóa sự kiện</label>
+        <input id="ev-revealed" name="revealed_by_location_id" required list="location-ids" maxlength="64"></div>
+      <div class="field"><label for="ev-location">Nơi diễn ra (để trống nếu không có)</label>
+        <input id="ev-location" name="location_id" list="location-ids" maxlength="64"></div>
+      <div class="field"><label for="ev-year">Năm</label>
+        <input id="ev-year" name="year" type="number" required min="-3000" max="2100" step="1"></div>
+      <div class="field"><label for="ev-sort">Khóa sắp xếp (năm × 100 + thứ tự)</label>
+        <input id="ev-sort" name="sort_key" type="number" required step="1"></div>
+      <div class="field"><label for="ev-date">Nhãn thời gian</label>
+        <input id="ev-date" name="date_label" required maxlength="{{ limits['event.date_label'] }}"></div>
+      <div class="field"><label for="ev-title">Tiêu đề</label>
+        <input id="ev-title" name="title" required maxlength="{{ limits['event.title'] }}"></div>
+      <div class="field"><label for="ev-summary">Tóm tắt</label>
+        <textarea id="ev-summary" name="summary" required rows="4" maxlength="{{ limits['event.summary'] }}"></textarea></div>
+      <div class="field"><label for="ev-chars">Mã nhân vật (cách nhau bởi dấu phẩy)</label>
+        <input id="ev-chars" name="character_ids"></div>
+      <div class="field field-check"><input id="ev-timeline" name="in_timeline" type="checkbox">
+        <label for="ev-timeline">Có trong dòng thời gian</label></div>
+      <div class="field"><label for="ev-sources">Nguồn (mỗi dòng: mã nguồn | vị trí trích dẫn)</label>
+        <textarea id="ev-sources" name="sources" rows="4" aria-describedby="ev-sources-hint"></textarea>
+        <p id="ev-sources-hint" class="field-hint">Cần ít nhất 2 nguồn không phải trang web, ví dụ: dvsktt | Bản kỷ, quyển I. Mã nguồn có sẵn: {% for s in sources %}{{ s.id }}{% if not loop.last %}, {% endif %}{% endfor %}.</p></div>
+      <div class="field"><label for="ev-note">Ghi chú đối chiếu nguồn</label>
+        <textarea id="ev-note" name="source_note" rows="2" maxlength="{{ limits['event.source_note'] }}"></textarea></div>
+      <div class="field field-check"><input id="ev-verified" name="verified" type="checkbox">
+        <label for="ev-verified">Đã đối chiếu với bản in</label></div>
+      <div class="form-actions">
+        <button type="submit" class="button button-primary">Lưu sự kiện</button>
+        <button type="button" id="event-cancel" class="button">Hủy</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Câu hỏi -->
+  <section id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" class="tab-panel" hidden>
+    <h2>Câu hỏi</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Mã</th><th scope="col">Loại</th><th scope="col">Địa danh</th><th scope="col">Câu hỏi</th><th scope="col">Thao tác</th></tr>
+        </thead>
+        <tbody id="question-rows"></tbody>
+      </table>
+    </div>
+    <p><button type="button" id="question-new" class="button">Thêm câu hỏi mới</button></p>
+
+    <form id="question-form" class="stack-form admin-form" novalidate>
+      <h3 id="question-form-title">Thêm câu hỏi mới</h3>
+      <input type="hidden" name="mode" value="create">
+      <div class="field"><label for="q-id">Mã câu hỏi</label>
+        <input id="q-id" name="id" required pattern="[a-z0-9_]{3,64}" maxlength="64"></div>
+      <div class="field"><label for="q-type">Loại câu hỏi</label>
+        <select id="q-type" name="type">
+          <option value="mcq">Trắc nghiệm (đúng 4 phương án)</option>
+          <option value="order">Sắp xếp thứ tự (3–5 phương án)</option>
+        </select></div>
+      <div class="field"><label for="q-location">Địa danh (để trống nếu là câu hỏi ôn tập chung)</label>
+        <input id="q-location" name="location_id" list="location-ids" maxlength="64"></div>
+      <div class="field"><label for="q-event">Sự kiện liên quan (có thể để trống)</label>
+        <input id="q-event" name="event_id" list="event-ids" maxlength="64"></div>
+      <div class="field"><label for="q-prompt">Câu hỏi</label>
+        <textarea id="q-prompt" name="prompt" required rows="2" maxlength="{{ limits['question.prompt'] }}"></textarea></div>
+      <div class="field"><label for="q-options">Các phương án (mỗi dòng một phương án)</label>
+        <textarea id="q-options" name="options" required rows="5"></textarea></div>
+      <div class="field"><label for="q-answer">Đáp án</label>
+        <input id="q-answer" name="answer" required aria-describedby="q-answer-hint">
+        <p id="q-answer-hint" class="field-hint">Trắc nghiệm: số thứ tự phương án đúng, bắt đầu từ 0. Sắp xếp: thứ tự đúng của các phương án, ví dụ 2,0,1.</p></div>
+      <div class="field"><label for="q-hint">Gợi ý</label>
+        <textarea id="q-hint" name="hint" required rows="2" maxlength="{{ limits['question.hint'] }}"></textarea></div>
+      <div class="field"><label for="q-explanation">Giải thích</label>
+        <textarea id="q-explanation" name="explanation" required rows="2" maxlength="{{ limits['question.explanation'] }}"></textarea></div>
+      <div class="field"><label for="q-difficulty">Độ khó (1–3)</label>
+        <input id="q-difficulty" name="difficulty" type="number" required min="1" max="3" step="1" value="1"></div>
+      <div class="field"><label for="q-position">Vị trí (0–20)</label>
+        <input id="q-position" name="position" type="number" required min="0" max="20" step="1" value="0"></div>
+      <div class="form-actions">
+        <button type="submit" class="button button-primary">Lưu câu hỏi</button>
+        <button type="button" id="question-cancel" class="button">Hủy</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Nhập JSON -->
+  <section id="panel-import" role="tabpanel" aria-labelledby="tab-import" class="tab-panel" hidden>
+    <h2>Nhập JSON</h2>
+    <p>Chọn một tệp nhập gồm <code>schema_version</code>, <code>chapter</code>, <code>sources</code> và <code>characters</code> (tối đa 1 MB). Hãy chạy thử trước; khi kết quả chạy thử không có lỗi, bấm “Áp dụng”.</p>
+    <form id="import-form" class="stack-form" novalidate>
+      <div class="field"><label for="import-file">Tệp JSON</label>
+        <input id="import-file" name="file" type="file" accept="application/json,.json" required></div>
+      <div class="form-actions">
+        <button type="submit" class="button">Chạy thử</button>
+        <button type="button" id="import-apply" class="button button-primary" disabled>Áp dụng</button>
+      </div>
+    </form>
+    <div id="import-result" class="import-result" hidden>
+      <h3>Kết quả</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Loại</th><th scope="col">Tạo mới</th><th scope="col">Cập nhật</th><th scope="col">Xóa</th></tr></thead>
+          <tbody id="import-counts"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin_content.js" defer></script>{% endblock %}

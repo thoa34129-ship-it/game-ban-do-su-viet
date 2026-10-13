@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "dvsktt",
+      "kind": "primary",
+      "title": "Đại Việt sử ký toàn thư (bản Nội các quan bản, bản dịch 4 tập)",
+      "author": "Ngô Sĩ Liên và các sử thần triều Lê; Ngô Đức Thọ, Hoàng Văn Lâu, Ngô Thế Long dịch, Hà Văn Tấn hiệu đính (Viện Khoa học xã hội Việt Nam)",
+      "publisher": "Nhà xuất bản Khoa học xã hội, Hà Nội",
+      "year": 1993,
+      "url": null,
+      "note": "Tập 1 gồm Ngoại kỷ quyển 1–5 và Bản kỷ quyển 1–4; tập 2 gồm Bản kỷ quyển 5–13. Bản dịch được tái bản trọn bộ nhiều lần (1998, 2000, 2004, 2009); khi đối chiếu cần ghi rõ lần in."
+    },
+    {
+      "id": "cmvstgcm",
+      "kind": "primary",
+      "title": "Khâm định Việt sử thông giám cương mục",
+      "author": "Quốc sử quán triều Nguyễn; Viện Sử học dịch",
+      "publisher": "Nhà xuất bản Giáo dục, Hà Nội",
+      "year": 1998,
+      "url": null,
+      "note": "Bản dịch 2 tập. Tiền biên quyển 5 chép giai đoạn 862–967; Chính biên quyển 8 chép giai đoạn 1287–1307."
+    },
+    {
+      "id": "viet_su_luoc",
+      "kind": "primary",
+      "title": "Việt sử lược",
+      "author": "Khuyết danh (thời Trần); Trần Quốc Vượng dịch và chú giải",
+      "publisher": "Nhà xuất bản Văn Sử Địa, Hà Nội",
+      "year": 1960,
+      "url": null,
+      "note": "Quyển I chép từ thượng cổ đến hết nhà Tiền Lê. Còn có bản dịch khác (Đại Việt sử lược, Nguyễn Gia Tường dịch, NXB TP Hồ Chí Minh, 1993)."
+    },
+    {
+      "id": "lam_son_thuc_luc",
+      "kind": "primary",
+      "title": "Lam Sơn thực lục",
+      "author": "Soạn dưới triều Lê Thái Tổ (thường ghi Nguyễn Trãi); Mạc Bảo Thần dịch",
+      "publisher": "Nhà xuất bản Tân Việt",
+      "year": 1956,
+      "url": null,
+      "note": "Sách được soạn theo lệnh Lê Thái Tổ năm 1431. Có bản dịch khác của Văn Tân in trong Nguyễn Trãi toàn tập (NXB Khoa học xã hội, 1969)."
+    },
+    {
+      "id": "binh_ngo_dai_cao",
+      "kind": "primary",
+      "title": "Bình Ngô đại cáo (1428)",
+      "author": "Nguyễn Trãi",
+      "publisher": null,
+      "year": 1428,
+      "url": null,
+      "note": "Năm ghi ở đây là năm soạn. Khi đối chiếu cần ghi rõ bản dịch và sách in được dùng."
+    },
+    {
+      "id": "lsvn_vsh",
+      "kind": "scholarly",
+      "title": "Lịch sử Việt Nam (bộ 15 tập)",
+      "author": "Viện Sử học (Viện Hàn lâm Khoa học xã hội Việt Nam)",
+      "publisher": "Nhà xuất bản Khoa học xã hội, Hà Nội",
+      "year": 2017,
+      "url": null,
+      "note": "Bộ sách được giới thiệu trọn bộ năm 2017. Locator phải ghi số tập; số tập chưa được xác minh nên hiện ghi theo chủ đề."
+    },
+    {
+      "id": "dai_cuong_lsvn_1",
+      "kind": "scholarly",
+      "title": "Đại cương lịch sử Việt Nam, tập I",
+      "author": "Trương Hữu Quýnh (chủ biên), Phan Đại Doãn, Nguyễn Cảnh Minh",
+      "publisher": "Nhà xuất bản Giáo dục",
+      "year": null,
+      "url": null,
+      "note": "Sách có nhiều lần tái bản; năm in cần ghi khi đối chiếu."
+    },
+    {
+      "id": "sgk_lsdl6",
+      "kind": "textbook",
+      "title": "Lịch sử và Địa lí 6 (Kết nối tri thức với cuộc sống)",
+      "author": "Nhóm tác giả bộ sách Kết nối tri thức với cuộc sống",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "year": 2021,
+      "url": null,
+      "note": "Phần Lịch sử, chương về thời Bắc thuộc và chống Bắc thuộc. Số bài/trang cần ghi khi đối chiếu."
+    },
+    {
+      "id": "sgk_lsdl7",
+      "kind": "textbook",
+      "title": "Lịch sử và Địa lí 7 (Kết nối tri thức với cuộc sống)",
+      "author": "Nhóm tác giả bộ sách Kết nối tri thức với cuộc sống",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "year": 2022,
+      "url": null,
+      "note": "Phần Lịch sử, các chương về Đại Việt thời Trần và thời Lê sơ. Số bài/trang cần ghi khi đối chiếu."
+    },
+    {
+      "id": "wiki_vi",
+      "kind": "web",
+      "title": "Wikipedia tiếng Việt (tham khảo thứ cấp)",
+      "author": "Cộng đồng Wikipedia",
+      "publisher": null,
+      "year": null,
+      "url": "https://vi.wikipedia.org/",
+      "note": "Chỉ dùng để đối chiếu sơ bộ; không tính vào số nguồn tối thiểu. Locator ghi URL bài viết."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Tài khoản – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <h1>Tài khoản của {{ current_user.display_name }}</h1>
+  <p class="muted">Tên đăng nhập: {{ current_user.username }}</p>
+  <noscript><p class="alert alert-error">Vui lòng bật JavaScript để xem tiến độ.</p></noscript>
+  <div id="dashboard-status" class="alert" role="status" aria-live="polite" hidden></div>
+
+  <section aria-labelledby="tong-quan">
+    <h2 id="tong-quan">Tổng quan</h2>
+    <dl class="stat-grid">
+      <div class="stat"><dt>Tổng điểm</dt><dd id="total-score">–</dd></div>
+      <div class="stat"><dt>Tổng số sao</dt><dd id="total-stars">–</dd></div>
+      <div class="stat"><dt>Chương đã hoàn thành</dt><dd id="chapters-completed">–</dd></div>
+      <div class="stat"><dt>Câu hỏi cần ôn tập</dt><dd id="review-count">–</dd></div>
+      <div class="stat"><dt>Hạng trên bảng xếp hạng</dt><dd id="my-rank">–</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="theo-chuong">
+    <h2 id="theo-chuong">Tiến độ theo chương</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Chương</th>
+            <th scope="col">Trạng thái</th>
+            <th scope="col">Địa danh</th>
+            <th scope="col">Mảnh ghép</th>
+            <th scope="col">Điểm cao nhất</th>
+            <th scope="col">Sao</th>
+          </tr>
+        </thead>
+        <tbody id="chapter-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <p><a class="button button-primary" href="/play">Tiếp tục chơi</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/dashboard.js" defer></script>{% endblock %}

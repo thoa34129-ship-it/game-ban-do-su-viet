@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Đăng ký – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="form-page">
+  <h1>Đăng ký tài khoản</h1>
+  <noscript><p class="alert alert-error">Vui lòng bật JavaScript để đăng ký.</p></noscript>
+  <div id="form-status" class="alert" role="status" aria-live="polite" hidden></div>
+  <form id="register-form" class="stack-form" data-next="{{ next }}" novalidate>
+    <div class="field">
+      <label for="reg-email">Email</label>
+      <input id="reg-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="reg-email-error">
+      <p id="reg-email-error" class="field-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="reg-username">Tên đăng nhập</label>
+      <input id="reg-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.]+" aria-describedby="reg-username-hint reg-username-error">
+      <p id="reg-username-hint" class="field-hint">3–32 ký tự: chữ không dấu, số, dấu _ hoặc dấu .</p>
+      <p id="reg-username-error" class="field-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="reg-display">Tên hiển thị</label>
+      <input id="reg-display" name="display_name" type="text" autocomplete="nickname" required maxlength="50" aria-describedby="reg-display-error">
+      <p id="reg-display-error" class="field-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="reg-password">Mật khẩu</label>
+      <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="reg-password-hint reg-password-error">
+      <p id="reg-password-hint" class="field-hint">8–128 ký tự, gồm cả chữ và số.</p>
+      <p id="reg-password-error" class="field-error" hidden></p>
+    </div>
+    <button type="submit" class="button button-primary">Đăng ký</button>
+  </form>
+  <p>Đã có tài khoản? <a href="/login?next={{ next | urlencode }}">Đăng nhập</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/auth.js" defer></script>{% endblock %}

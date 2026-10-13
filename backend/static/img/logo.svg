@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bản đồ Sử Việt">
+  <title>Bản đồ Sử Việt</title>
+  <!-- Original logo: a scroll-shaped map with a stylized S-curve coastline and a location pin. -->
+  <rect x="6" y="10" width="52" height="44" rx="6" fill="#f3e6c8" stroke="#7a2218" stroke-width="3"/>
+  <path d="M14 18 h6 v28 h-6 z" fill="#e2cfa3"/>
+  <path d="M44 16 C36 20 40 26 34 30 C28 34 34 40 28 46 C26 48 27 50 30 50" fill="none" stroke="#1b5e7a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="47" cy="22" r="1.6" fill="#1b5e7a"/>
+  <circle cx="50" cy="34" r="1.6" fill="#1b5e7a"/>
+  <path d="M24 16 c-4.4 0-8 3.4-8 7.6 c0 5.6 8 13.4 8 13.4 s8-7.8 8-13.4 c0-4.2-3.6-7.6-8-7.6 z" fill="#9b2c1f"/>
+  <circle cx="24" cy="23.5" r="3" fill="#fdfaf3"/>
+</svg>

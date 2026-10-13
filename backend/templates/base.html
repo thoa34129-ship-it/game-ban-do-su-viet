@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bản đồ Sử Việt{% endblock %}</title>
+  <meta name="description" content="Trò chơi 2D điều tra lịch sử Việt Nam: đi trên bản đồ, đọc tư liệu, trả lời câu hỏi và sắp xếp dòng thời gian.">
+  <meta property="og:site_name" content="Bản đồ Sử Việt">
+  <meta property="og:title" content="Bản đồ Sử Việt – Hành trình điều tra lịch sử">
+  <meta property="og:description" content="Trò chơi 2D điều tra lịch sử Việt Nam: đi trên bản đồ, đọc tư liệu, trả lời câu hỏi và sắp xếp dòng thời gian.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ og_image_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bản đồ chương 1 của trò chơi Bản đồ Sử Việt với các địa danh Thành Đại La, Cổ Loa và Bạch Đằng">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ og_image_url }}">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+  <script src="/static/js/api.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Bỏ qua, đến nội dung chính</a>
+  <header class="site-header">
+    <a class="logo" href="/"><img src="/static/img/logo.svg" alt="" width="36" height="36"> <span>Bản đồ Sử Việt</span></a>
+    <nav aria-label="Điều hướng chính">
+      <ul class="nav-list">
+        <li><a href="/play">Chơi</a></li>
+        <li><a href="/leaderboard">Bảng xếp hạng</a></li>
+        <li><a href="/about">Giới thiệu</a></li>
+        {% if current_user %}
+        <li><a href="/dashboard">Tài khoản</a></li>
+        {% if current_user.role == "admin" %}<li><a href="/admin">Quản trị</a></li>{% endif %}
+        <li class="nav-user">Xin chào, <strong>{{ current_user.display_name }}</strong></li>
+        <li><button type="button" class="link-button" data-action="logout">Đăng xuất</button></li>
+        {% else %}
+        <li><a href="/login">Đăng nhập</a></li>
+        <li><a href="/register">Đăng ký</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main id="noi-dung" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Bản đồ Sử Việt – Hành trình điều tra lịch sử.</p>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

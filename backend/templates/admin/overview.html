@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Quản trị – Tổng quan – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <h1>Quản trị – Tổng quan</h1>
+  {% include "admin/_nav.html" %}
+  <p class="alert alert-info">Quản trị viên nên dùng một tài khoản người chơi riêng để chơi game.</p>
+  <noscript><p class="alert alert-error">Vui lòng bật JavaScript để xem số liệu.</p></noscript>
+
+  <form id="period-form" class="inline-form">
+    <label for="period-days">Khoảng thời gian</label>
+    <select id="period-days" name="days">
+      <option value="7" selected>7 ngày</option>
+      <option value="30">30 ngày</option>
+      <option value="90">90 ngày</option>
+    </select>
+    <button type="submit" class="button">Xem</button>
+  </form>
+  <div id="overview-status" class="alert" role="status" aria-live="polite" hidden></div>
+
+  <section aria-labelledby="nguoi-dung">
+    <h2 id="nguoi-dung">Người dùng</h2>
+    <dl class="stat-grid">
+      <div class="stat"><dt>Tổng số</dt><dd id="users-total">–</dd></div>
+      <div class="stat"><dt>Đang hoạt động</dt><dd id="users-active">–</dd></div>
+      <div class="stat"><dt>Bị khóa</dt><dd id="users-disabled">–</dd></div>
+      <div class="stat"><dt>Quản trị viên</dt><dd id="users-admins">–</dd></div>
+      <div class="stat"><dt>Mới trong kỳ</dt><dd id="users-new">–</dd></div>
+      <div class="stat"><dt>Người chơi hoạt động trong kỳ</dt><dd id="players-active">–</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="phien-choi">
+    <h2 id="phien-choi">Phiên chơi theo ngày</h2>
+    <ul id="daily-sessions" class="bar-chart"></ul>
+  </section>
+
+  <section aria-labelledby="su-kien-phan-tich">
+    <h2 id="su-kien-phan-tich">Sự kiện phân tích theo loại</h2>
+    <ul id="events-by-name" class="bar-chart"></ul>
+  </section>
+
+  <section aria-labelledby="theo-chuong">
+    <h2 id="theo-chuong">Theo chương</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Chương</th>
+            <th scope="col">Đã bắt đầu</th>
+            <th scope="col">Đã hoàn thành</th>
+            <th scope="col">Điểm cao nhất trung bình</th>
+            <th scope="col">Sao trung bình</th>
+          </tr>
+        </thead>
+        <tbody id="chapter-stats"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="hay-sai">
+    <h2 id="hay-sai">Câu hỏi hay trả lời sai nhất</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Mã</th>
+            <th scope="col">Câu hỏi</th>
+            <th scope="col">Tổng lần sai</th>
+            <th scope="col">Số người chơi</th>
+          </tr>
+        </thead>
+        <tbody id="missed-questions"></tbody>
+      </table>
+    </div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin_overview.js" defer></script>{% endblock %}

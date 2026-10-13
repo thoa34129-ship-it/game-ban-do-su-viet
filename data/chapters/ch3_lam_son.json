@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "chapter": {
+    "id": "ch3_lam_son",
+    "order": 3,
+    "title": "Khởi nghĩa Lam Sơn",
+    "subtitle": "Từ hội thề Lũng Nhai đến Bình Ngô đại cáo",
+    "period_label": "1418–1427",
+    "start_year": 1416,
+    "end_year": 1428,
+    "intro": "Đầu thế kỷ XV, nhà Minh đặt ách cai trị lên đất Việt. Ở vùng núi Lam Sơn (Thanh Hóa), Lê Lợi bí mật tập hợp những người cùng chí hướng, rồi dựng cờ khởi nghĩa năm 1418. Trải qua mười năm gian khổ, nghĩa quân từ Thanh Hóa vào Nghệ An, rồi tiến ra Bắc, đánh bại các đạo quân Minh và buộc chúng rút về nước. Hãy đi theo con đường của nghĩa quân để ghép lại hành trình ấy.",
+    "locations": [
+      {
+        "id": "l3_lam_son",
+        "order": 1,
+        "name": "Lam Sơn",
+        "lon": 105.4,
+        "lat": 19.92,
+        "map_offset": [0, 0],
+        "description": "Lam Sơn (Thọ Xuân, Thanh Hóa ngày nay) là quê hương của Lê Lợi, nơi diễn ra hội thề Lũng Nhai năm 1416 và nơi dựng cờ khởi nghĩa năm 1418.",
+        "unlock_requires": [],
+        "npc": {"name": "Bác Tiều", "title": "Người đốn củi vùng Lam Sơn", "appearance": {"age": "adult", "gender": "male", "headwear": "non_la", "hair": "den", "beard": "ria", "outfit": "ao_nau", "outfit_color": "nau", "accessory": "bo_cui"}},
+        "dialogue": [
+          {"speaker": "Bác Tiều", "text": "Ông Lê Lợi là hào trưởng vùng này, giàu có mà không chịu làm quan cho giặc Minh."},
+          {"speaker": "Bác Tiều", "text": "Năm Bính Thân (1416), ông cùng mười tám người thân tín lên Lũng Nhai làm lễ thề cùng nhau đánh giặc cứu nước."},
+          {"speaker": "Người chơi", "text": "Rồi sau đó thì sao?"},
+          {"speaker": "Bác Tiều", "text": "Đầu năm 1418, ông dựng cờ khởi nghĩa ngay tại Lam Sơn, tự xưng là Bình Định Vương, truyền hịch đi các nơi."}
+        ],
+        "documents": [
+          {
+            "title": "Hội thề Lũng Nhai (diễn ý)",
+            "body": "Năm 1416, Lê Lợi cùng mười tám người tuy khác họ hàng quê quán nhưng cùng chí hướng đã tập hợp ở Lũng Nhai, làm lễ thề cùng nhau đánh đuổi quân Minh. Từ đó lực lượng nòng cốt của nghĩa quân dần hình thành. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "lam_son_thuc_luc", "locator": "Phần thứ nhất"},
+              {"source_id": "dai_cuong_lsvn_1", "locator": "Phần về khởi nghĩa Lam Sơn"}
+            ]
+          },
+          {
+            "title": "Dựng cờ khởi nghĩa (diễn ý)",
+            "body": "Đầu năm Mậu Tuất (1418), Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn, tự xưng Bình Định Vương và truyền hịch kêu gọi mọi người cùng nổi dậy chống quân Minh. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+              {"source_id": "lam_son_thuc_luc", "locator": "Phần thứ nhất"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f3_lam_son", "name": "Lá cờ Lam Sơn", "description": "Mảnh ghép tượng trưng cho hội thề Lũng Nhai và ngọn cờ khởi nghĩa năm 1418."}
+      },
+      {
+        "id": "l3_nghe_an",
+        "order": 2,
+        "name": "Nghệ An – Trà Lân",
+        "lon": 104.88,
+        "lat": 19.05,
+        "map_offset": [0, 0],
+        "description": "Vùng Trà Lân (Con Cuông, Nghệ An ngày nay) là nơi nghĩa quân Lam Sơn tiến vào năm 1424 theo kế của Nguyễn Chích, mở ra một căn cứ rộng lớn ở phía nam.",
+        "unlock_requires": ["l3_lam_son"],
+        "npc": {"name": "Anh Lường", "title": "Nghĩa binh người Nghệ An", "appearance": {"age": "young", "gender": "male", "headwear": "khan_quan", "hair": "den", "beard": "none", "outfit": "ao_giap", "outfit_color": "do_tram", "accessory": "co"}},
+        "dialogue": [
+          {"speaker": "Anh Lường", "text": "Ở núi Chí Linh, nghĩa quân bị vây khốn mấy phen, lương ăn thiếu thốn lắm."},
+          {"speaker": "Anh Lường", "text": "Tướng quân Nguyễn Chích bàn: Nghệ An đất rộng người đông, hiểm yếu, nên lấy nơi đó làm chỗ đứng chân."},
+          {"speaker": "Người chơi", "text": "Bình Định Vương có nghe theo không?"},
+          {"speaker": "Anh Lường", "text": "Có! Từ năm 1424 nghĩa quân tiến vào Nghệ An, thắng liền mấy trận, người theo về rất đông."}
+        ],
+        "documents": [
+          {
+            "title": "Kế sách của Nguyễn Chích (diễn ý)",
+            "body": "Năm 1424, Lê Lợi chấp thuận kế của Nguyễn Chích, chuyển địa bàn hoạt động vào Nghệ An. Nghĩa quân hạ được đồn Đa Căng, thu phục thành Trà Lân và dần làm chủ một vùng rộng lớn, dùng nơi đây làm bàn đạp tiến ra Bắc. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+              {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f3_nghe_an", "name": "Bản đồ Trà Lân", "description": "Mảnh ghép nhắc về bước ngoặt chuyển địa bàn vào Nghệ An năm 1424."}
+      },
+      {
+        "id": "l3_tot_dong",
+        "order": 3,
+        "name": "Tốt Động – Chúc Động",
+        "lon": 105.68,
+        "lat": 20.88,
+        "map_offset": [-25, 25],
+        "description": "Cánh đồng Tốt Động và vùng Chúc Động (Chương Mỹ, Hà Nội ngày nay) là nơi nghĩa quân Lam Sơn phục kích, đánh tan đạo quân của Vương Thông cuối năm 1426.",
+        "unlock_requires": ["l3_nghe_an"],
+        "npc": {"name": "Cô Lúa", "title": "Nông dân vùng Chương Mỹ", "appearance": {"age": "young", "gender": "female", "headwear": "non_la", "hair": "den", "beard": "none", "outfit": "ao_tu_than", "outfit_color": "vang_dat", "accessory": "bo_lua"}},
+        "dialogue": [
+          {"speaker": "Cô Lúa", "text": "Cánh đồng Tốt Động trũng và lầy lắm, gặp trời mưa thì ngựa xe sa lầy cả."},
+          {"speaker": "Cô Lúa", "text": "Nghĩa quân bắt được do thám của giặc, biết trước kế hoạch của Vương Thông nên đặt phục binh hai bên đường."},
+          {"speaker": "Người chơi", "text": "Kết quả thế nào?"},
+          {"speaker": "Cô Lúa", "text": "Quân Minh thua to, Vương Thông bị thương, phải chạy về cố thủ trong thành Đông Quan."}
+        ],
+        "documents": [
+          {
+            "title": "Trận Tốt Động – Chúc Động (diễn ý)",
+            "body": "Cuối năm 1426, Vương Thông dẫn đại quân từ Đông Quan đánh nghĩa quân. Các tướng Lam Sơn nắm được kế hoạch của địch, đặt phục binh ở Tốt Động và Chúc Động. Quân Minh sa vào trận địa giữa vùng ruộng lầy, bị đánh tan; Vương Thông bị thương, chạy về Đông Quan. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+              {"source_id": "lsvn_vsh", "locator": "Tập viết về thời thuộc Minh và khởi nghĩa Lam Sơn (số tập cần xác minh)"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f3_tot_dong", "name": "Bùn đồng Tốt Động", "description": "Mảnh ghép tượng trưng cho trận phục kích trên cánh đồng lầy Tốt Động năm 1426."}
+      },
+      {
+        "id": "l3_chi_lang",
+        "order": 4,
+        "name": "Ải Chi Lăng",
+        "lon": 106.58,
+        "lat": 21.65,
+        "map_offset": [0, 0],
+        "description": "Ải Chi Lăng (Lạng Sơn ngày nay) là thung lũng hẹp hiểm trở trên đường từ biên giới về Đông Quan, nơi nghĩa quân phục kích đạo viện binh của Liễu Thăng năm 1427.",
+        "unlock_requires": ["l3_tot_dong"],
+        "npc": {"name": "Ông Mường", "title": "Thợ săn vùng Chi Lăng", "appearance": {"age": "old", "gender": "male", "headwear": "khan_quan", "hair": "muoi_tieu", "beard": "chom", "outfit": "ao_ngan", "outfit_color": "cham", "accessory": "cung"}},
+        "dialogue": [
+          {"speaker": "Ông Mường", "text": "Đường qua Chi Lăng hẹp, hai bên núi đá cao, rừng rậm. Quân đông mấy cũng phải đi thành hàng dài."},
+          {"speaker": "Ông Mường", "text": "Liễu Thăng thắng mấy trận nhỏ đầu tiên nên kiêu ngạo, cứ thế đuổi theo quân ta vào sâu."},
+          {"speaker": "Người chơi", "text": "Và rồi phục binh xuất hiện?"},
+          {"speaker": "Ông Mường", "text": "Phải! Liễu Thăng tử trận ở núi Mã Yên. Đạo viện binh mất chủ tướng, rối loạn cả."}
+        ],
+        "documents": [
+          {
+            "title": "Trận Chi Lăng (diễn ý)",
+            "body": "Tháng 10 năm 1427, đạo viện binh nhà Minh do Liễu Thăng chỉ huy tiến qua cửa ải Lạng Sơn. Quân Lam Sơn giả thua, nhử địch vào thung lũng Chi Lăng rồi tung phục binh đánh úp. Liễu Thăng bị giết ở núi Mã Yên, quân Minh tổn thất nặng. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+              {"source_id": "binh_ngo_dai_cao", "locator": "Đoạn kể các trận Chi Lăng, Mã Yên"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f3_chi_lang", "name": "Núi Mã Yên", "description": "Mảnh ghép ghi dấu trận phục kích Chi Lăng, nơi Liễu Thăng tử trận năm 1427."}
+      },
+      {
+        "id": "l3_xuong_giang",
+        "order": 5,
+        "name": "Thành Xương Giang",
+        "lon": 106.2,
+        "lat": 21.28,
+        "map_offset": [0, 0],
+        "description": "Thành Xương Giang (Bắc Giang ngày nay) đã bị nghĩa quân hạ trước khi viện binh Minh tới; cánh đồng quanh thành là nơi đạo viện binh của Liễu Thăng bị tiêu diệt hoàn toàn.",
+        "unlock_requires": ["l3_chi_lang"],
+        "npc": {"name": "Chú Thương", "title": "Lái đò sông Thương", "appearance": {"age": "adult", "gender": "male", "headwear": "non_la", "hair": "den", "beard": "none", "outfit": "ao_ngan", "outfit_color": "nau", "accessory": "mai_cheo"}},
+        "dialogue": [
+          {"speaker": "Chú Thương", "text": "Tàn quân Minh tưởng còn thành Xương Giang để nương náu, nào ngờ thành đã về tay nghĩa quân từ trước."},
+          {"speaker": "Chú Thương", "text": "Chúng phải đóng trại giữa cánh đồng, bị vây cả đường thủy lẫn đường bộ."},
+          {"speaker": "Người chơi", "text": "Còn đạo quân của Mộc Thạnh thì sao?"},
+          {"speaker": "Chú Thương", "text": "Nghe tin Liễu Thăng đại bại, Mộc Thạnh hoảng sợ rút chạy, bị quân ta truy kích tan tác."}
+        ],
+        "documents": [
+          {
+            "title": "Trận Xương Giang (diễn ý)",
+            "body": "Sau thất bại ở Chi Lăng, tàn quân của Liễu Thăng do Thôi Tụ, Hoàng Phúc chỉ huy kéo về Xương Giang thì thành đã bị nghĩa quân hạ. Bị vây chặt, quân Minh đại bại; Thôi Tụ, Hoàng Phúc bị bắt. Đạo viện binh của Mộc Thạnh nghe tin cũng tan vỡ. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+              {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f3_xuong_giang", "name": "Tường thành Xương Giang", "description": "Mảnh ghép nhắc về chiến thắng Xương Giang, dập tắt hy vọng cứu viện của quân Minh."}
+      },
+      {
+        "id": "l3_dong_quan",
+        "order": 6,
+        "name": "Thành Đông Quan",
+        "lon": 105.84,
+        "lat": 21.03,
+        "map_offset": [-10, -10],
+        "description": "Thành Đông Quan (Hà Nội ngày nay) là trung tâm cai trị của nhà Minh. Tại đây diễn ra hội thề Đông Quan cuối năm 1427, mở đường cho quân Minh rút về nước.",
+        "unlock_requires": ["l3_xuong_giang"],
+        "npc": {"name": "Cụ Đồ Nghè", "title": "Nhà nho ở Đông Quan", "appearance": {"age": "old", "gender": "male", "headwear": "khan_dong", "hair": "bac", "beard": "dai", "outfit": "ao_dai", "outfit_color": "trang_nga", "accessory": "sach"}},
+        "dialogue": [
+          {"speaker": "Cụ Đồ Nghè", "text": "Viện binh đã mất, Vương Thông ở trong thành Đông Quan đành xin hòa để được về nước."},
+          {"speaker": "Cụ Đồ Nghè", "text": "Nhiều người muốn giết hết giặc, nhưng Bình Định Vương cho rằng tha cho kẻ đã hàng thì mới dứt được mối binh đao."},
+          {"speaker": "Người chơi", "text": "Rồi chuyện gì xảy ra sau đó?"},
+          {"speaker": "Cụ Đồ Nghè", "text": "Quân Minh rút hết. Năm 1428, Lê Lợi lên ngôi Hoàng đế, sai Nguyễn Trãi soạn Bình Ngô đại cáo bố cáo khắp thiên hạ."}
+        ],
+        "documents": [
+          {
+            "title": "Hội thề Đông Quan (diễn ý)",
+            "body": "Ngày 10 tháng 12 năm 1427 (22 tháng 11 năm Đinh Mùi), Lê Lợi và các tướng cùng Vương Thông và các tướng Minh làm lễ thề ở phía nam thành Đông Quan. Quân Minh hẹn rút về nước; nghĩa quân cấp thuyền, ngựa và lương thực cho họ lên đường. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+              {"source_id": "binh_ngo_dai_cao", "locator": "Đoạn kể việc cấp thuyền, ngựa cho quân Minh về nước"}
+            ]
+          },
+          {
+            "title": "Bình Ngô đại cáo (diễn ý)",
+            "body": "Năm 1428, Nguyễn Trãi thay lời Lê Lợi soạn Bình Ngô đại cáo, khẳng định Đại Việt là một nước có văn hiến, cương vực và phong tục riêng, kể lại cuộc kháng chiến gian khổ và tuyên bố nền độc lập được khôi phục. (Đoạn diễn ý, không trích nguyên văn bản dịch.)",
+            "source_refs": [
+              {"source_id": "binh_ngo_dai_cao", "locator": "Toàn văn"},
+              {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f3_dong_quan", "name": "Bản đại cáo", "description": "Mảnh ghép tượng trưng cho hội thề Đông Quan và áng văn Bình Ngô đại cáo."}
+      }
+    ],
+    "events": [
+      {
+        "id": "ev_1416_hoi_the_lung_nhai",
+        "revealed_by_location_id": "l3_lam_son",
+        "location_id": "l3_lam_son",
+        "year": 1416,
+        "sort_key": 141600,
+        "date_label": "Năm 1416",
+        "title": "Hội thề Lũng Nhai: Lê Lợi cùng 18 người thân tín thề đánh giặc Minh",
+        "summary": "Năm 1416, Lê Lợi cùng mười tám người thân tín, tuy khác quê quán nhưng cùng chí hướng, làm lễ thề ở Lũng Nhai (vùng Lam Sơn), nguyện cùng nhau đánh đuổi quân Minh. Đây là bước chuẩn bị lực lượng nòng cốt cho cuộc khởi nghĩa.",
+        "character_ids": ["le_loi", "le_lai"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "lam_son_thuc_luc", "locator": "Phần thứ nhất"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
+          {"source_id": "dai_cuong_lsvn_1", "locator": "Phần về khởi nghĩa Lam Sơn"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (đầu năm 1416, Lũng Nhai); https://vi.wikipedia.org/wiki/Lam_Sơn_thực_lục – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1418_dung_co",
+        "revealed_by_location_id": "l3_lam_son",
+        "location_id": "l3_lam_son",
+        "year": 1418,
+        "sort_key": 141800,
+        "date_label": "Đầu năm 1418",
+        "title": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn, xưng Bình Định Vương",
+        "summary": "Đầu năm 1418, trước nguy cơ bị quân Minh tấn công, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn, tự xưng Bình Định Vương và truyền hịch kêu gọi nhân dân cùng nổi dậy chống quân Minh.",
+        "character_ids": ["le_loi"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+          {"source_id": "lam_son_thuc_luc", "locator": "Phần thứ nhất"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (ngày 7/2/1418 xưng Bình Định vương) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1424_vao_nghe_an",
+        "revealed_by_location_id": "l3_nghe_an",
+        "location_id": "l3_nghe_an",
+        "year": 1424,
+        "sort_key": 142400,
+        "date_label": "Năm 1424",
+        "title": "Theo kế của Nguyễn Chích, nghĩa quân chuyển địa bàn vào Nghệ An",
+        "summary": "Năm 1424, Lê Lợi chấp thuận kế sách của Nguyễn Chích, đưa nghĩa quân vào Nghệ An, nơi đất rộng người đông. Nghĩa quân hạ đồn Đa Căng, thu phục thành Trà Lân và dần làm chủ vùng đất từ Thanh Hóa trở vào, tạo bàn đạp tiến ra Bắc.",
+        "character_ids": ["nguyen_chich", "le_loi"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (cuộc họp cuối năm 1424, đồn Đa Căng, thành Trà Lân) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1426_tot_dong",
+        "revealed_by_location_id": "l3_tot_dong",
+        "location_id": "l3_tot_dong",
+        "year": 1426,
+        "sort_key": 142600,
+        "date_label": "Cuối năm 1426",
+        "title": "Trận Tốt Động – Chúc Động: đánh tan quân Vương Thông",
+        "summary": "Từ ngày 5 đến 7 tháng 11 năm 1426, nghĩa quân Lam Sơn do các tướng Lý Triện, Đinh Lễ, Nguyễn Xí chỉ huy phục kích đạo quân Minh của Vương Thông ở Tốt Động và Chúc Động. Quân Minh thua lớn, Vương Thông bị thương phải rút về cố thủ thành Đông Quan.",
+        "character_ids": ["vuong_thong"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
+          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời thuộc Minh và khởi nghĩa Lam Sơn (số tập cần xác minh)"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Tốt_Động_–_Chúc_Động (5–7/11/1426, tức 6–8 tháng 10 năm Bính Ngọ) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1427_chi_lang",
+        "revealed_by_location_id": "l3_chi_lang",
+        "location_id": "l3_chi_lang",
+        "year": 1427,
+        "sort_key": 142700,
+        "date_label": "Tháng 10/1427",
+        "title": "Trận Chi Lăng: Liễu Thăng tử trận",
+        "summary": "Đạo viện binh nhà Minh do Liễu Thăng chỉ huy tiến qua cửa ải Lạng Sơn. Ngày 10 tháng 10 năm 1427 (20 tháng 9 âm lịch), nghĩa quân nhử địch vào ải Chi Lăng rồi tung phục binh; Liễu Thăng bị giết ở núi Mã Yên, quân Minh tổn thất nặng.",
+        "character_ids": ["lieu_thang"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
+          {"source_id": "wiki_vi", "locator": "https://vi.wikipedia.org/wiki/Trận_Chi_Lăng_–_Xương_Giang"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Chi_Lăng_–_Xương_Giang (ngày 20 tháng 9 âm lịch, tức 10/10/1427) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1427_xuong_giang",
+        "revealed_by_location_id": "l3_xuong_giang",
+        "location_id": "l3_xuong_giang",
+        "year": 1427,
+        "sort_key": 142701,
+        "date_label": "Tháng 10 âm lịch năm 1427",
+        "title": "Trận Xương Giang: tiêu diệt đạo viện binh của Liễu Thăng",
+        "summary": "Tàn quân của Liễu Thăng do Thôi Tụ, Hoàng Phúc chỉ huy kéo về Xương Giang thì thành đã bị nghĩa quân hạ từ trước. Bị vây chặt cả đường thủy lẫn đường bộ, đạo quân này bị tiêu diệt; Thôi Tụ, Hoàng Phúc bị bắt. Cánh viện binh của Mộc Thạnh nghe tin cũng tan vỡ.",
+        "character_ids": [],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Chi_Lăng_–_Xương_Giang (quân Minh đại bại ngày 15 tháng 10 năm 1427, theo lịch âm) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1427_hoi_the_dong_quan",
+        "revealed_by_location_id": "l3_dong_quan",
+        "location_id": "l3_dong_quan",
+        "year": 1427,
+        "sort_key": 142702,
+        "date_label": "Tháng 12/1427",
+        "title": "Hội thề Đông Quan; quân Minh rút về nước",
+        "summary": "Mất hết hy vọng cứu viện, Vương Thông xin hòa. Ngày 10 tháng 12 năm 1427, Lê Lợi và Vương Thông cùng các tướng hai bên làm lễ hội thề ở phía nam thành Đông Quan. Quân Minh rút về nước; nghĩa quân cấp thuyền, ngựa và lương thực cho họ lên đường.",
+        "character_ids": ["le_loi", "vuong_thong"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
+          {"source_id": "binh_ngo_dai_cao", "locator": "Đoạn kể việc cấp thuyền, ngựa cho quân Minh về nước"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Hội_thề_Đông_Quan (22 tháng 11 năm Đinh Mùi, tức 10/12/1427) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1428_binh_ngo_dai_cao",
+        "revealed_by_location_id": "l3_dong_quan",
+        "location_id": null,
+        "year": 1428,
+        "sort_key": 142800,
+        "date_label": "Năm 1428",
+        "title": "Lê Lợi lên ngôi Hoàng đế; Nguyễn Trãi viết \"Bình Ngô đại cáo\"",
+        "summary": "Năm 1428, Lê Lợi lên ngôi Hoàng đế, khôi phục quốc hiệu Đại Việt, mở đầu nhà Hậu Lê. Nguyễn Trãi thay lời nhà vua soạn Bình Ngô đại cáo, tuyên bố thắng lợi của cuộc kháng chiến và khẳng định nền độc lập của đất nước.",
+        "character_ids": ["le_loi", "nguyen_trai"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
+          {"source_id": "binh_ngo_dai_cao", "locator": "Toàn văn"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Bình_Ngô_đại_cáo (soạn năm 1428; tháng 4/1428 Lê Lợi lên ngôi) – chưa đối chiếu bản in.",
+        "verified": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q3_lam_son_hoi_the",
+        "location_id": "l3_lam_son",
+        "event_id": "ev_1416_hoi_the_lung_nhai",
+        "type": "mcq",
+        "prompt": "Năm 1416, Lê Lợi cùng 18 người thân tín mở hội thề đánh giặc Minh ở đâu?",
+        "options": ["Lũng Nhai", "Đông Quan", "Chi Lăng", "Bình Than"],
+        "answer": 0,
+        "hint": "Địa danh này thuộc vùng Lam Sơn, Thanh Hóa.",
+        "explanation": "Hội thề Lũng Nhai năm 1416 là bước chuẩn bị lực lượng nòng cốt cho cuộc khởi nghĩa Lam Sơn.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q3_lam_son_danh_hieu",
+        "location_id": "l3_lam_son",
+        "event_id": "ev_1418_dung_co",
+        "type": "mcq",
+        "prompt": "Khi dựng cờ khởi nghĩa năm 1418, Lê Lợi tự xưng là gì?",
+        "options": ["Bình Định Vương", "Hưng Đạo Vương", "Tiết độ sứ", "Ngô Vương"],
+        "answer": 0,
+        "hint": "Danh hiệu này mang nghĩa \"dẹp yên\" đất nước.",
+        "explanation": "Đầu năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn và tự xưng Bình Định Vương.",
+        "difficulty": 1,
+        "position": 1
+      },
+      {
+        "id": "q3_nghe_an_ke_sach",
+        "location_id": "l3_nghe_an",
+        "event_id": "ev_1424_vao_nghe_an",
+        "type": "mcq",
+        "prompt": "Ai đã đề xuất kế chuyển địa bàn hoạt động của nghĩa quân vào Nghệ An năm 1424?",
+        "options": ["Nguyễn Trãi", "Nguyễn Chích", "Lê Lai", "Lê Sát"],
+        "answer": 1,
+        "hint": "Ông là một tướng của nghĩa quân, người hiểu rõ vùng đất phía nam.",
+        "explanation": "Lê Lợi chấp thuận kế của Nguyễn Chích, đưa nghĩa quân vào Nghệ An – bước ngoặt của cuộc khởi nghĩa.",
+        "difficulty": 2,
+        "position": 0
+      },
+      {
+        "id": "q3_tot_dong_vuong_thong",
+        "location_id": "l3_tot_dong",
+        "event_id": "ev_1426_tot_dong",
+        "type": "mcq",
+        "prompt": "Trận Tốt Động – Chúc Động (1426) đánh tan đạo quân Minh do ai chỉ huy?",
+        "options": ["Liễu Thăng", "Mộc Thạnh", "Vương Thông", "Trương Phụ"],
+        "answer": 2,
+        "hint": "Sau trận này, viên tướng ấy phải cố thủ trong thành Đông Quan.",
+        "explanation": "Đạo quân của Vương Thông bị phục kích ở Tốt Động và Chúc Động; Vương Thông bị thương, chạy về Đông Quan.",
+        "difficulty": 2,
+        "position": 0
+      },
+      {
+        "id": "q3_chi_lang_lieu_thang",
+        "location_id": "l3_chi_lang",
+        "event_id": "ev_1427_chi_lang",
+        "type": "mcq",
+        "prompt": "Tổng binh nhà Minh nào tử trận trong trận Chi Lăng năm 1427?",
+        "options": ["Liễu Thăng", "Vương Thông", "Mộc Thạnh", "Trương Phụ"],
+        "answer": 0,
+        "hint": "Ông chỉ huy đạo viện binh tiến qua cửa ải Lạng Sơn.",
+        "explanation": "Liễu Thăng bị nghĩa quân phục kích ở ải Chi Lăng và bị giết ở núi Mã Yên.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q3_xuong_giang_thu_tu",
+        "location_id": "l3_xuong_giang",
+        "event_id": null,
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện của khởi nghĩa Lam Sơn theo đúng trình tự thời gian.",
+        "options": [
+          "Trận Xương Giang tiêu diệt viện binh Minh",
+          "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn",
+          "Trận Tốt Động – Chúc Động",
+          "Hội thề Đông Quan",
+          "Liễu Thăng tử trận ở Chi Lăng"
+        ],
+        "answer": [1, 2, 4, 0, 3],
+        "hint": "Ba sự kiện cuối cùng đều diễn ra trong năm 1427.",
+        "explanation": "1418: dựng cờ ở Lam Sơn; 1426: Tốt Động – Chúc Động; tháng 10/1427: Chi Lăng; sau đó là Xương Giang; tháng 12/1427: hội thề Đông Quan.",
+        "difficulty": 3,
+        "position": 0
+      },
+      {
+        "id": "q3_dong_quan_dai_cao",
+        "location_id": "l3_dong_quan",
+        "event_id": "ev_1428_binh_ngo_dai_cao",
+        "type": "mcq",
+        "prompt": "Năm 1428, Nguyễn Trãi soạn áng văn nào để tuyên cáo thắng lợi của cuộc kháng chiến chống Minh?",
+        "options": ["Hịch tướng sĩ", "Bình Ngô đại cáo", "Nam quốc sơn hà", "Phú sông Bạch Đằng"],
+        "answer": 1,
+        "hint": "Tên tác phẩm có nghĩa là \"tuyên cáo rộng rãi về việc dẹp yên giặc Ngô\".",
+        "explanation": "Bình Ngô đại cáo do Nguyễn Trãi thay lời Lê Lợi soạn năm 1428, được xem là một bản tuyên ngôn độc lập.",
+        "difficulty": 1,
+        "position": 0
+      }
+    ]
+  }
+}

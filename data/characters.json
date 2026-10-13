@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "characters": [
+    {
+      "id": "ngo_quyen",
+      "name": "Ngô Quyền",
+      "alt_names": ["Tiền Ngô Vương"],
+      "title": "Người lãnh đạo trận Bạch Đằng năm 938, vua đầu tiên của nhà Ngô",
+      "lifespan": "?–944",
+      "bio": "Người Đường Lâm, là tướng và con rể của Dương Đình Nghệ. Năm 938 ông từ Ái Châu kéo quân ra Bắc, giết Kiều Công Tiễn, rồi bày trận cọc ở cửa sông Bạch Đằng đánh tan thủy quân Nam Hán. Năm 939 ông xưng vương, đóng đô ở Cổ Loa."
+    },
+    {
+      "id": "duong_dinh_nghe",
+      "name": "Dương Đình Nghệ",
+      "alt_names": ["Dương Diên Nghệ"],
+      "title": "Tiết độ sứ Tĩnh Hải quân",
+      "lifespan": "?–937",
+      "bio": "Người Ái Châu, từng là tướng của họ Khúc. Năm 931 ông đem quân đánh đuổi quân Nam Hán, làm chủ thành Đại La và tự xưng Tiết độ sứ. Năm 937 ông bị nha tướng Kiều Công Tiễn giết hại."
+    },
+    {
+      "id": "kieu_cong_tien",
+      "name": "Kiều Công Tiễn",
+      "alt_names": [],
+      "title": "Nha tướng của Dương Đình Nghệ",
+      "lifespan": "?–938",
+      "bio": "Nha tướng của Dương Đình Nghệ. Năm 937 ông giết chủ để đoạt chức Tiết độ sứ; bị Ngô Quyền đem quân hỏi tội, ông sai người sang cầu cứu Nam Hán. Năm 938 ông bị Ngô Quyền giết ở Đại La."
+    },
+    {
+      "id": "luu_hoang_thao",
+      "name": "Lưu Hoằng Tháo",
+      "alt_names": ["Hoằng Tháo"],
+      "title": "Con vua Nam Hán, chỉ huy thủy quân sang xâm lược năm 938",
+      "lifespan": "?–938",
+      "bio": "Con trai vua Nam Hán Lưu Cung, được phong Giao Vương và giao cầm thủy quân sang Tĩnh Hải quân năm 938. Thuyền quân của ông bị mắc bãi cọc ở sông Bạch Đằng khi nước triều rút; ông tử trận."
+    },
+    {
+      "id": "luu_cung",
+      "name": "Lưu Cung",
+      "alt_names": ["Lưu Nghiễm", "Nam Hán Cao Tổ"],
+      "title": "Vua nước Nam Hán",
+      "lifespan": "889–942",
+      "bio": "Vua nước Nam Hán thời Ngũ đại Thập quốc. Năm 938, nhân lời cầu cứu của Kiều Công Tiễn, ông sai con là Lưu Hoằng Tháo đem thủy quân sang, còn mình đem quân đóng ở vùng biên giới tiếp ứng. Nghe tin con tử trận, ông thu quân về."
+    },
+    {
+      "id": "tran_hung_dao",
+      "name": "Trần Hưng Đạo",
+      "alt_names": ["Trần Quốc Tuấn", "Hưng Đạo Vương"],
+      "title": "Quốc công Tiết chế, tổng chỉ huy quân đội nhà Trần",
+      "lifespan": "?–1300",
+      "bio": "Tôn thất nhà Trần, giữ chức Quốc công Tiết chế thống lĩnh quân đội trong các cuộc kháng chiến chống quân Nguyên. Năm 1288 ông bày trận địa cọc trên sông Bạch Đằng, tiêu diệt đoàn thuyền rút lui của quân Nguyên."
+    },
+    {
+      "id": "tran_nhan_tong",
+      "name": "Trần Nhân Tông",
+      "alt_names": ["Trần Khâm"],
+      "title": "Vua thứ ba của nhà Trần",
+      "lifespan": "1258–1308",
+      "bio": "Vua nhà Trần trong hai cuộc kháng chiến chống quân Nguyên lần thứ hai và thứ ba. Năm 1288 vua cùng Thượng hoàng Trần Thánh Tông trực tiếp chỉ huy một cánh thủy quân trong trận Bạch Đằng."
+    },
+    {
+      "id": "tran_khanh_du",
+      "name": "Trần Khánh Dư",
+      "alt_names": ["Nhân Huệ Vương"],
+      "title": "Phó tướng trấn giữ Vân Đồn",
+      "lifespan": "?–1339",
+      "bio": "Tướng nhà Trần, được giao trấn giữ vùng Vân Đồn. Cuối năm 1287, ông đánh tan đoàn thuyền chở lương của quân Nguyên do Trương Văn Hổ chỉ huy, khiến đạo quân Thoát Hoan lâm vào cảnh thiếu lương."
+    },
+    {
+      "id": "thoat_hoan",
+      "name": "Thoát Hoan",
+      "alt_names": ["Trấn Nam Vương"],
+      "title": "Hoàng tử nhà Nguyên, chủ tướng cuộc xâm lược lần thứ hai và thứ ba",
+      "lifespan": "?–1301",
+      "bio": "Con trai Hốt Tất Liệt, được phong Trấn Nam Vương. Cuối năm 1287 ông chỉ huy đại quân Nguyên tiến vào Đại Việt lần thứ ba. Thiếu lương và bị tập kích liên tục, năm 1288 ông rút quân từ Vạn Kiếp về Tư Minh."
+    },
+    {
+      "id": "o_ma_nhi",
+      "name": "Ô Mã Nhi",
+      "alt_names": [],
+      "title": "Tướng chỉ huy thủy quân Nguyên",
+      "lifespan": null,
+      "bio": "Tướng nhà Nguyên chỉ huy thủy quân trong các cuộc xâm lược Đại Việt. Năm 1288, khi đoàn thuyền rút về theo sông Bạch Đằng, ông bị quân Trần bắt sống."
+    },
+    {
+      "id": "truong_van_ho",
+      "name": "Trương Văn Hổ",
+      "alt_names": [],
+      "title": "Tướng nhà Nguyên chỉ huy đoàn thuyền lương",
+      "lifespan": null,
+      "bio": "Tướng nhà Nguyên được giao chở lương thực theo đường biển tiếp tế cho đạo quân Thoát Hoan. Đoàn thuyền lương của ông bị Trần Khánh Dư đánh tan ở vùng Vân Đồn."
+    },
+    {
+      "id": "le_loi",
+      "name": "Lê Lợi",
+      "alt_names": ["Bình Định Vương", "Lê Thái Tổ"],
+      "title": "Lãnh tụ khởi nghĩa Lam Sơn, vua sáng lập nhà Hậu Lê",
+      "lifespan": "1385–1433",
+      "bio": "Hào trưởng ở Lam Sơn (Thanh Hóa). Năm 1416 ông cùng những người thân tín hội thề ở Lũng Nhai; năm 1418 dựng cờ khởi nghĩa, xưng Bình Định Vương. Sau mười năm kháng chiến, quân Minh rút về nước; năm 1428 ông lên ngôi Hoàng đế."
+    },
+    {
+      "id": "nguyen_trai",
+      "name": "Nguyễn Trãi",
+      "alt_names": ["Ức Trai"],
+      "title": "Nhà chính trị, quân sự và văn hào của khởi nghĩa Lam Sơn",
+      "lifespan": "1380–1442",
+      "bio": "Mưu sĩ thân cận của Lê Lợi, soạn nhiều thư từ, văn kiện trong cuộc kháng chiến chống Minh. Năm 1428 ông thay lời Lê Lợi viết Bình Ngô đại cáo, tuyên bố thắng lợi và khẳng định nền độc lập của Đại Việt."
+    },
+    {
+      "id": "nguyen_chich",
+      "name": "Nguyễn Chích",
+      "alt_names": [],
+      "title": "Tướng của nghĩa quân Lam Sơn",
+      "lifespan": "1382–1448",
+      "bio": "Tướng của nghĩa quân Lam Sơn. Năm 1424 ông đề xuất kế chuyển địa bàn hoạt động vào Nghệ An, nơi đất rộng người đông, để làm bàn đạp tiến ra Bắc; Lê Lợi chấp thuận kế sách này."
+    },
+    {
+      "id": "le_lai",
+      "name": "Lê Lai",
+      "alt_names": [],
+      "title": "Tướng của nghĩa quân Lam Sơn",
+      "lifespan": null,
+      "bio": "Một trong những người cùng Lê Lợi dự hội thề Lũng Nhai năm 1416. Theo truyền thống sử sách, ông đã hy sinh để cứu Lê Lợi khi nghĩa quân bị vây trong những năm đầu khởi nghĩa."
+    },
+    {
+      "id": "vuong_thong",
+      "name": "Vương Thông",
+      "alt_names": [],
+      "title": "Tổng binh nhà Minh ở Đông Quan",
+      "lifespan": null,
+      "bio": "Tướng nhà Minh được cử sang cứu viện năm 1426. Đạo quân của ông bị nghĩa quân Lam Sơn đánh tan ở Tốt Động – Chúc Động; sau đó ông cố thủ trong thành Đông Quan và cuối năm 1427 phải hội thề rồi rút quân về nước."
+    },
+    {
+      "id": "lieu_thang",
+      "name": "Liễu Thăng",
+      "alt_names": [],
+      "title": "Tổng binh chỉ huy đạo viện binh nhà Minh năm 1427",
+      "lifespan": "?–1427",
+      "bio": "Tướng nhà Minh chỉ huy đạo viện binh lớn tiến sang qua cửa ải Lạng Sơn năm 1427. Ông bị nghĩa quân Lam Sơn phục kích và tử trận trong trận Chi Lăng."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Developer tools only (not needed to run the game or the backend):
+#   game/tools/fetch_images.py     - download + resize the Wikimedia Commons images in data/images.json
+#   game/tools/make_screenshots.py - headless README screenshots and the og:image
+#   game/tools/remove_unclear_images.py - remove every unclear-license image (stdlib only, no Pillow needed)
+# The game itself loads images with pygame.image.load.
+Pillow==11.3.0

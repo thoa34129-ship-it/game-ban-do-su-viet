@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "chapter": {
+    "id": "ch1_bach_dang_938",
+    "order": 1,
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "subtitle": "Ngô Quyền và trận thủy chiến khép lại thời Bắc thuộc",
+    "period_label": "931–939",
+    "start_year": 931,
+    "end_year": 939,
+    "intro": "Đầu thế kỷ X, người Việt ở Tĩnh Hải quân từng bước giành lại quyền tự chủ. Năm 931 Dương Đình Nghệ đánh đuổi quân Nam Hán, nhưng sáu năm sau ông bị nha tướng Kiều Công Tiễn giết hại. Kiều Công Tiễn cầu cứu Nam Hán, mở đường cho thủy quân phương Bắc kéo sang. Hãy lần theo dấu chân Ngô Quyền từ Đại La, Ái Châu tới cửa sông Bạch Đằng và Cổ Loa để ghép lại các mảnh ghép của chiến thắng năm 938.",
+    "locations": [
+      {
+        "id": "l1_dai_la",
+        "order": 1,
+        "name": "Thành Đại La",
+        "lon": 105.84,
+        "lat": 21.03,
+        "map_offset": [-30, 20],
+        "description": "Thành Đại La là trị sở của Tĩnh Hải quân, nơi các thế lực tranh giành quyền kiểm soát trong những năm 930. Tại đây đã diễn ra cuộc đánh đuổi quân Nam Hán năm 931 và cuộc đoạt quyền của Kiều Công Tiễn.",
+        "unlock_requires": [],
+        "npc": {"name": "Cụ Lý", "title": "Người giữ cổng thành Đại La", "appearance": {"age": "old", "gender": "male", "headwear": "khan_quan", "hair": "bac", "beard": "dai", "outfit": "ao_nau", "outfit_color": "cham", "accessory": "gay"}},
+        "dialogue": [
+          {"speaker": "Cụ Lý", "text": "Cháu tìm hiểu chuyện thành Đại La ư? Năm Tân Mão (931), ông Dương Đình Nghệ từ Ái Châu kéo quân ra, đánh đuổi quân Nam Hán khỏi thành này."},
+          {"speaker": "Cụ Lý", "text": "Ông ấy tự xưng Tiết độ sứ, giữ quyền tự chủ cho người Việt được mấy năm. Nhưng lòng người khó lường lắm."},
+          {"speaker": "Người chơi", "text": "Chuyện gì đã xảy ra với ông Dương Đình Nghệ?"},
+          {"speaker": "Cụ Lý", "text": "Năm 937, nha tướng Kiều Công Tiễn giết ông để đoạt chức. Sợ bị hỏi tội, Công Tiễn lại sai người sang cầu cứu Nam Hán. Cháu hãy đọc các ghi chép ta cất giữ."}
+        ],
+        "documents": [
+          {
+            "title": "Ghi chép về Dương Đình Nghệ (diễn ý)",
+            "body": "Sử cũ chép: năm 931, Dương Đình Nghệ, người Ái Châu, nuôi dưỡng hào kiệt rồi đem quân đánh đuổi quân Nam Hán, chiếm lại thành Đại La và tự xưng Tiết độ sứ. Năm 937, ông bị nha tướng là Kiều Công Tiễn giết để cướp quyền. (Đoạn diễn ý, không phải trích nguyên văn.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V"},
+              {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+            ]
+          },
+          {
+            "title": "Lời cầu cứu gửi sang phương Bắc (diễn ý)",
+            "body": "Khi Ngô Quyền tập hợp lực lượng để hỏi tội kẻ giết chủ, Kiều Công Tiễn tự thấy thế cô nên sai người mang lễ vật sang nước Nam Hán xin cứu viện. Vua Nam Hán nhân cơ hội ấy định đánh chiếm Tĩnh Hải quân. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V – Bản kỷ, quyển I (đoạn năm 938)"},
+              {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f1_dai_la", "name": "Ấn Tiết độ sứ", "description": "Mảnh ghép tượng trưng cho quyền tự chủ mà Dương Đình Nghệ giành lại ở thành Đại La năm 931."}
+      },
+      {
+        "id": "l1_ai_chau",
+        "order": 2,
+        "name": "Ái Châu",
+        "lon": 105.78,
+        "lat": 19.81,
+        "map_offset": [0, 0],
+        "description": "Ái Châu (vùng Thanh Hóa ngày nay) là quê hương của Dương Đình Nghệ và là nơi Ngô Quyền tập hợp lực lượng trước khi kéo quân ra Bắc năm 938.",
+        "unlock_requires": ["l1_dai_la"],
+        "npc": {"name": "Anh Cả", "title": "Dân binh Ái Châu", "appearance": {"age": "young", "gender": "male", "headwear": "khan_quan", "hair": "den", "beard": "none", "outfit": "ao_ngan", "outfit_color": "nau", "accessory": "giao"}},
+        "dialogue": [
+          {"speaker": "Anh Cả", "text": "Tin chủ tướng Dương Đình Nghệ bị hại truyền về, cả Ái Châu đều phẫn uất."},
+          {"speaker": "Anh Cả", "text": "Ông Ngô Quyền là con rể và là tướng cũ của chủ tướng. Ông ấy đang gọi hào kiệt khắp nơi về đây."},
+          {"speaker": "Người chơi", "text": "Ngô Quyền định làm gì?"},
+          {"speaker": "Anh Cả", "text": "Kéo quân ra Bắc, trị tội Kiều Công Tiễn trước khi quân Nam Hán kịp sang!"}
+        ],
+        "documents": [
+          {
+            "title": "Ngô Quyền kéo quân ra Bắc (diễn ý)",
+            "body": "Năm 938, Ngô Quyền đem quân từ Ái Châu ra đánh Kiều Công Tiễn. Kiều Công Tiễn bị cô lập, trông chờ viện binh Nam Hán không kịp, bị Ngô Quyền giết ở Đại La. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+              {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f1_ai_chau", "name": "Lá cờ Ái Châu", "description": "Mảnh ghép ghi dấu cuộc hành quân của Ngô Quyền từ Ái Châu ra Bắc năm 938."}
+      },
+      {
+        "id": "l1_cua_bien",
+        "order": 3,
+        "name": "Cửa biển phía đông",
+        "lon": 107.05,
+        "lat": 20.95,
+        "map_offset": [20, -10],
+        "description": "Vùng cửa biển phía đông bắc là con đường thủy quân Nam Hán vượt biển tiến vào Tĩnh Hải quân năm 938.",
+        "unlock_requires": ["l1_ai_chau"],
+        "npc": {"name": "Ông Lão Chài", "title": "Ngư dân vùng cửa biển", "appearance": {"age": "old", "gender": "male", "headwear": "non_la", "hair": "muoi_tieu", "beard": "chom", "outfit": "ao_nau", "outfit_color": "nau", "accessory": "luoi"}},
+        "dialogue": [
+          {"speaker": "Ông Lão Chài", "text": "Mấy hôm nay ngoài khơi thấy thuyền lớn phương Bắc lấp ló. Nghe nói vua Nam Hán sai con trai đem thủy quân sang."},
+          {"speaker": "Người chơi", "text": "Con trai vua Nam Hán là ai?"},
+          {"speaker": "Ông Lão Chài", "text": "Lưu Hoằng Tháo. Còn vua Nam Hán thì đem quân đóng ở biên giới để tiếp ứng."},
+          {"speaker": "Ông Lão Chài", "text": "Thuyền họ to, nhưng con nước ở đây lên xuống thất thường. Người không quen sông biển vùng này dễ gặp nạn lắm."}
+        ],
+        "documents": [
+          {
+            "title": "Thủy quân Nam Hán sang xâm lược (diễn ý)",
+            "body": "Vua Nam Hán là Lưu Cung phong con trai Lưu Hoằng Tháo làm Giao Vương, giao cầm thủy quân vượt biển sang Tĩnh Hải quân với danh nghĩa cứu Kiều Công Tiễn; bản thân Lưu Cung đem quân đóng ở vùng biên giới để làm thanh viện. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+              {"source_id": "viet_su_luoc", "locator": "Quyển I"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f1_cua_bien", "name": "Mái chèo thuyền Nam Hán", "description": "Mảnh ghép nhắc về đoàn thủy quân của Lưu Hoằng Tháo vượt biển sang năm 938."}
+      },
+      {
+        "id": "l1_bach_dang",
+        "order": 4,
+        "name": "Cửa sông Bạch Đằng",
+        "lon": 106.78,
+        "lat": 20.93,
+        "map_offset": [0, 0],
+        "description": "Cửa sông Bạch Đằng, giữa vùng Quảng Yên (Quảng Ninh) và Thủy Nguyên (Hải Phòng) ngày nay, là nơi Ngô Quyền bày trận cọc và đại phá thủy quân Nam Hán năm 938.",
+        "unlock_requires": ["l1_cua_bien"],
+        "npc": {"name": "Chị Đằng", "title": "Người dân ven sông Bạch Đằng", "appearance": {"age": "adult", "gender": "female", "headwear": "khan_van", "hair": "den", "beard": "none", "outfit": "ao_tu_than", "outfit_color": "nau", "accessory": "gio"}},
+        "dialogue": [
+          {"speaker": "Chị Đằng", "text": "Quân ta đang đẽo những cây gỗ lớn, vạt nhọn đầu, bịt sắt rồi đem cắm xuống lòng sông."},
+          {"speaker": "Người chơi", "text": "Cắm cọc thì thuyền địch sẽ thấy ngay chứ?"},
+          {"speaker": "Chị Đằng", "text": "Khi nước triều lên, cọc chìm dưới mặt nước. Quân ta dùng thuyền nhẹ nhử địch vào, đợi triều rút mới quay lại đánh."},
+          {"speaker": "Chị Đằng", "text": "Thuyền lớn của giặc mắc cọc thì không tiến, không lui được nữa."}
+        ],
+        "documents": [
+          {
+            "title": "Trận địa cọc (diễn ý)",
+            "body": "Ngô Quyền cho đóng cọc lớn vạt nhọn, đầu bịt sắt ở cửa sông Bạch Đằng. Khi nước triều lên, quân Việt dùng thuyền nhẹ khiêu chiến rồi giả thua để dụ thuyền giặc vào sâu; đợi nước triều rút, thuyền giặc vướng cọc, quân Việt mới dốc sức đánh. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+              {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+            ]
+          },
+          {
+            "title": "Kết cục của thủy quân Nam Hán (diễn ý)",
+            "body": "Quân Nam Hán thua lớn, quá nửa số quân chết đuối; Lưu Hoằng Tháo tử trận. Vua Nam Hán đang đóng quân tiếp ứng ở biên giới, nghe tin con chết đành thu nhặt quân còn lại rút về. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+              {"source_id": "viet_su_luoc", "locator": "Quyển I"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f1_bach_dang", "name": "Cọc gỗ bịt sắt", "description": "Mảnh ghép tượng trưng cho bãi cọc Bạch Đằng, mưu kế lợi dụng thủy triều của Ngô Quyền."}
+      },
+      {
+        "id": "l1_co_loa",
+        "order": 5,
+        "name": "Thành Cổ Loa",
+        "lon": 105.87,
+        "lat": 21.12,
+        "map_offset": [20, -35],
+        "description": "Cổ Loa (Đông Anh, Hà Nội ngày nay) là kinh đô cổ thời An Dương Vương. Năm 939 Ngô Quyền xưng vương và chọn nơi đây làm kinh đô.",
+        "unlock_requires": ["l1_bach_dang"],
+        "npc": {"name": "Thầy đồ Cổ Loa", "title": "Người dạy chữ trong làng", "appearance": {"age": "adult", "gender": "male", "headwear": "khan_dong", "hair": "den", "beard": "chom", "outfit": "ao_dai", "outfit_color": "cham", "accessory": "but_long"}},
+        "dialogue": [
+          {"speaker": "Thầy đồ Cổ Loa", "text": "Sau chiến thắng trên sông Bạch Đằng, mùa xuân năm Kỷ Hợi (939), Ngô Quyền xưng vương."},
+          {"speaker": "Thầy đồ Cổ Loa", "text": "Ông chọn Cổ Loa, kinh đô cũ của An Dương Vương, làm nơi đóng đô, đặt trăm quan, định triều nghi."},
+          {"speaker": "Người chơi", "text": "Vì sao chiến thắng năm 938 lại quan trọng đến vậy?"},
+          {"speaker": "Thầy đồ Cổ Loa", "text": "Vì nó chấm dứt hơn một nghìn năm Bắc thuộc, mở ra thời kỳ độc lập lâu dài cho người Việt."}
+        ],
+        "documents": [
+          {
+            "title": "Ngô Quyền xưng vương (diễn ý)",
+            "body": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa, đặt các chức quan và chế định triều nghi, phẩm phục. Sử thần đời sau đánh giá ông đã nối lại quốc thống của nước Việt. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+              {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"},
+              {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f1_co_loa", "name": "Vòng thành Cổ Loa", "description": "Mảnh ghép ghi dấu việc Ngô Quyền xưng vương và đóng đô ở Cổ Loa năm 939."}
+      }
+    ],
+    "events": [
+      {
+        "id": "ev_931_duong_dinh_nghe",
+        "revealed_by_location_id": "l1_dai_la",
+        "location_id": "l1_dai_la",
+        "year": 931,
+        "sort_key": 93100,
+        "date_label": "Năm 931",
+        "title": "Dương Đình Nghệ đánh đuổi quân Nam Hán, làm chủ thành Đại La",
+        "summary": "Năm 931, Dương Đình Nghệ, một tướng cũ của họ Khúc người Ái Châu, đem quân đánh đuổi quân Nam Hán khỏi thành Đại La, giành lại quyền tự chủ và tự xưng Tiết độ sứ Tĩnh Hải quân.",
+        "character_ids": ["duong_dinh_nghe"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V"},
+          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"},
+          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về bước ngoặt lịch sử đầu thế kỷ X"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_937_kieu_cong_tien",
+        "revealed_by_location_id": "l1_dai_la",
+        "location_id": "l1_dai_la",
+        "year": 937,
+        "sort_key": 93700,
+        "date_label": "Năm 937",
+        "title": "Kiều Công Tiễn giết Dương Đình Nghệ, đoạt quyền",
+        "summary": "Năm 937, nha tướng Kiều Công Tiễn giết Dương Đình Nghệ để đoạt chức Tiết độ sứ. Hành động phản chủ này khiến nhiều hào kiệt bất bình và đẩy Tĩnh Hải quân vào cảnh rối ren.",
+        "character_ids": ["kieu_cong_tien", "duong_dinh_nghe"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V"},
+          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (ghi \"cuối năm 937\"); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_938_cau_cuu_nam_han",
+        "revealed_by_location_id": "l1_dai_la",
+        "location_id": null,
+        "year": 938,
+        "sort_key": 93800,
+        "date_label": "Năm 938",
+        "title": "Kiều Công Tiễn sai người cầu cứu Nam Hán",
+        "summary": "Trước sức ép của Ngô Quyền, Kiều Công Tiễn sai người mang lễ vật sang nước Nam Hán xin cứu viện. Vua Nam Hán là Lưu Cung nhân đó quyết định đem quân đánh Tĩnh Hải quân.",
+        "character_ids": ["kieu_cong_tien", "luu_cung"],
+        "in_timeline": false,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V – Bản kỷ, quyển I (đoạn năm 938)"},
+          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_938_ngo_quyen_ra_bac",
+        "revealed_by_location_id": "l1_ai_chau",
+        "location_id": "l1_dai_la",
+        "year": 938,
+        "sort_key": 93801,
+        "date_label": "Năm 938",
+        "title": "Ngô Quyền từ Ái Châu kéo quân ra Bắc, giết Kiều Công Tiễn",
+        "summary": "Ngô Quyền, con rể và tướng cũ của Dương Đình Nghệ, tập hợp hào kiệt rồi từ Ái Châu kéo quân ra Bắc. Kiều Công Tiễn bị cô lập, chưa kịp nhận viện binh Nam Hán thì đã bị Ngô Quyền giết ở thành Đại La.",
+        "character_ids": ["ngo_quyen", "kieu_cong_tien"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_938_hoang_thao_sang",
+        "revealed_by_location_id": "l1_cua_bien",
+        "location_id": "l1_cua_bien",
+        "year": 938,
+        "sort_key": 93801,
+        "date_label": "Năm 938",
+        "title": "Vua Nam Hán sai Lưu Hoằng Tháo đem thủy quân sang",
+        "summary": "Vua Nam Hán Lưu Cung phong con trai là Lưu Hoằng Tháo làm Giao Vương, giao cầm thủy quân vượt biển sang Tĩnh Hải quân; Lưu Cung tự đem quân đóng ở vùng biên giới để tiếp ứng.",
+        "character_ids": ["luu_hoang_thao", "luu_cung"],
+        "in_timeline": false,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"},
+          {"source_id": "viet_su_luoc", "locator": "Quyển I"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_938_dong_coc",
+        "revealed_by_location_id": "l1_bach_dang",
+        "location_id": "l1_bach_dang",
+        "year": 938,
+        "sort_key": 93802,
+        "date_label": "Cuối năm 938",
+        "title": "Ngô Quyền cho đóng cọc gỗ đầu bịt sắt ở cửa sông Bạch Đằng",
+        "summary": "Biết thủy quân Nam Hán sẽ vào cửa sông Bạch Đằng, Ngô Quyền sai quân đóng cọc lớn vạt nhọn, đầu bịt sắt xuống lòng sông. Khi nước triều lên, bãi cọc bị nước che khuất, tạo thành cái bẫy chờ thuyền giặc.",
+        "character_ids": ["ngo_quyen"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_938_tran_bach_dang",
+        "revealed_by_location_id": "l1_bach_dang",
+        "location_id": "l1_bach_dang",
+        "year": 938,
+        "sort_key": 93803,
+        "date_label": "Cuối năm 938",
+        "title": "Trận Bạch Đằng: lợi dụng thủy triều, đại phá quân Nam Hán",
+        "summary": "Quân Việt dùng thuyền nhẹ nhử thủy quân Nam Hán vào sâu trong sông lúc triều lên. Khi nước triều rút, thuyền lớn của giặc mắc vào bãi cọc, bị đâm thủng và bị đánh tan; quá nửa quân Nam Hán chết đuối, Lưu Hoằng Tháo tử trận. Chiến thắng này chấm dứt thời kỳ Bắc thuộc.",
+        "character_ids": ["ngo_quyen", "luu_hoang_thao", "luu_cung"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+          {"source_id": "viet_su_luoc", "locator": "Quyển I"},
+          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"},
+          {"source_id": "wiki_vi", "locator": "https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938)"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_939_xung_vuong",
+        "revealed_by_location_id": "l1_co_loa",
+        "location_id": "l1_co_loa",
+        "year": 939,
+        "sort_key": 93900,
+        "date_label": "Mùa xuân năm 939",
+        "title": "Ngô Quyền xưng vương, đóng đô ở Cổ Loa",
+        "summary": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa, đặt trăm quan và định triều nghi. Đây là bước mở đầu cho thời kỳ độc lập, tự chủ lâu dài của người Việt.",
+        "character_ids": ["ngo_quyen"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"},
+          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (mục sau trận đánh) – chưa đối chiếu bản in.",
+        "verified": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1_dai_la_931",
+        "location_id": "l1_dai_la",
+        "event_id": "ev_931_duong_dinh_nghe",
+        "type": "mcq",
+        "prompt": "Năm 931, ai đã đánh đuổi quân Nam Hán và làm chủ thành Đại La?",
+        "options": ["Dương Đình Nghệ", "Ngô Quyền", "Kiều Công Tiễn", "Khúc Thừa Dụ"],
+        "answer": 0,
+        "hint": "Ông là người Ái Châu, cha vợ của Ngô Quyền.",
+        "explanation": "Năm 931, Dương Đình Nghệ đánh đuổi quân Nam Hán, làm chủ thành Đại La và tự xưng Tiết độ sứ.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q1_ai_chau_938",
+        "location_id": "l1_ai_chau",
+        "event_id": "ev_938_ngo_quyen_ra_bac",
+        "type": "mcq",
+        "prompt": "Năm 938, Ngô Quyền kéo quân từ Ái Châu ra Bắc để đánh ai?",
+        "options": ["Lưu Hoằng Tháo", "Kiều Công Tiễn", "Dương Đình Nghệ", "Lưu Cung"],
+        "answer": 1,
+        "hint": "Đó là kẻ đã giết Dương Đình Nghệ để đoạt quyền.",
+        "explanation": "Ngô Quyền kéo quân ra Bắc trị tội Kiều Công Tiễn, kẻ đã giết Dương Đình Nghệ năm 937, và giết y ở Đại La.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q1_cua_bien_hoang_thao",
+        "location_id": "l1_cua_bien",
+        "event_id": "ev_938_hoang_thao_sang",
+        "type": "mcq",
+        "prompt": "Ai chỉ huy thủy quân Nam Hán sang xâm lược năm 938?",
+        "options": ["Lưu Cung", "Tiêu Ích", "Lưu Hoằng Tháo", "Lý Tiến"],
+        "answer": 2,
+        "hint": "Người này là con trai vua Nam Hán và được phong Giao Vương.",
+        "explanation": "Vua Nam Hán Lưu Cung giao cho con trai là Lưu Hoằng Tháo cầm thủy quân sang; bản thân Lưu Cung đóng quân ở biên giới.",
+        "difficulty": 2,
+        "position": 0
+      },
+      {
+        "id": "q1_bach_dang_thuy_trieu",
+        "location_id": "l1_bach_dang",
+        "event_id": "ev_938_dong_coc",
+        "type": "mcq",
+        "prompt": "Bãi cọc trên sông Bạch Đằng phát huy tác dụng nhờ lợi dụng yếu tố tự nhiên nào?",
+        "options": ["Gió mùa đông bắc", "Thủy triều lên xuống", "Lũ lớn của sông Hồng", "Sương mù buổi sớm"],
+        "answer": 1,
+        "hint": "Cọc bị che khuất khi nước lên và lộ ra khi nước xuống.",
+        "explanation": "Ngô Quyền nhử địch vào lúc triều lên khi cọc còn chìm, rồi đánh khi triều rút để thuyền giặc mắc cọc.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q1_bach_dang_thu_tu",
+        "location_id": "l1_bach_dang",
+        "event_id": null,
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện sau theo đúng trình tự thời gian.",
+        "options": [
+          "Ngô Quyền xưng vương, đóng đô ở Cổ Loa",
+          "Dương Đình Nghệ làm chủ thành Đại La",
+          "Trận Bạch Đằng đại phá quân Nam Hán",
+          "Kiều Công Tiễn giết Dương Đình Nghệ"
+        ],
+        "answer": [1, 3, 2, 0],
+        "hint": "Bắt đầu từ năm 931 và kết thúc vào năm 939.",
+        "explanation": "931: Dương Đình Nghệ làm chủ Đại La; 937: Kiều Công Tiễn giết Dương Đình Nghệ; 938: trận Bạch Đằng; 939: Ngô Quyền xưng vương ở Cổ Loa.",
+        "difficulty": 2,
+        "position": 1
+      },
+      {
+        "id": "q1_co_loa_kinh_do",
+        "location_id": "l1_co_loa",
+        "event_id": "ev_939_xung_vuong",
+        "type": "mcq",
+        "prompt": "Năm 939, Ngô Quyền xưng vương và đóng đô ở đâu?",
+        "options": ["Hoa Lư", "Đại La", "Cổ Loa", "Thăng Long"],
+        "answer": 2,
+        "hint": "Đây từng là kinh đô của An Dương Vương.",
+        "explanation": "Ngô Quyền chọn Cổ Loa (Đông Anh, Hà Nội ngày nay), kinh đô cũ của An Dương Vương, làm nơi đóng đô.",
+        "difficulty": 1,
+        "position": 0
+      }
+    ]
+  }
+}

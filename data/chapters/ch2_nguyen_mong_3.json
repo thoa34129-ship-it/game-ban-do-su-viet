@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "chapter": {
+    "id": "ch2_nguyen_mong_3",
+    "order": 2,
+    "title": "Kháng chiến chống quân Nguyên lần thứ ba",
+    "subtitle": "Từ Vân Đồn đến sông Bạch Đằng",
+    "period_label": "1287–1288",
+    "start_year": 1287,
+    "end_year": 1288,
+    "intro": "Cuối năm 1287, nhà Nguyên lại sai Thoát Hoan đem đại quân xâm lược Đại Việt lần thứ ba, cùng thủy quân của Ô Mã Nhi và một đoàn thuyền chở lương theo đường biển. Quân dân nhà Trần dưới sự chỉ huy của Trần Hưng Đạo vừa rút lui bảo toàn lực lượng, vừa tìm cách cắt đứt đường lương của giặc. Hãy đi từ biên giới Lạng Sơn, qua Vân Đồn, Thăng Long, Vạn Kiếp tới sông Bạch Đằng và ải Nội Bàng để ghép lại cuộc kháng chiến này.",
+    "locations": [
+      {
+        "id": "l2_lang_son",
+        "order": 1,
+        "name": "Lạng Sơn",
+        "lon": 106.76,
+        "lat": 21.85,
+        "map_offset": [0, 0],
+        "description": "Vùng biên giới Lạng Sơn là cửa ngõ đạo quân bộ của Thoát Hoan tràn vào Đại Việt cuối năm 1287.",
+        "unlock_requires": [],
+        "npc": {"name": "Ông Trùm", "title": "Trưởng bản vùng biên", "appearance": {"age": "old", "gender": "male", "headwear": "khan_quan", "hair": "bac", "beard": "ria", "outfit": "ao_nau", "outfit_color": "den", "accessory": "tu_va"}},
+        "dialogue": [
+          {"speaker": "Ông Trùm", "text": "Quân Nguyên lại kéo sang rồi! Lần này do Trấn Nam Vương Thoát Hoan cầm đại quân đi đường bộ."},
+          {"speaker": "Người chơi", "text": "Chỉ có quân bộ thôi sao?"},
+          {"speaker": "Ông Trùm", "text": "Không đâu. Nghe nói thủy quân của Ô Mã Nhi theo đường biển, phía sau còn có cả đoàn thuyền chở lương."},
+          {"speaker": "Ông Trùm", "text": "Quân ta không đánh chặn bằng mọi giá đâu, mà lui về giữ sức, chờ thời cơ."}
+        ],
+        "documents": [
+          {
+            "title": "Cuộc xâm lược lần thứ ba bắt đầu (diễn ý)",
+            "body": "Cuối năm 1287, Thoát Hoan chỉ huy đại quân Nguyên chia đường tiến vào Đại Việt; đạo thủy quân do Ô Mã Nhi chỉ huy theo đường biển tiến vào, kèm theo đoàn thuyền chở lương thực để tiếp tế. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+              {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f2_lang_son", "name": "Mũi tên biên ải", "description": "Mảnh ghép ghi dấu lúc đạo quân Nguyên tràn qua biên giới cuối năm 1287."}
+      },
+      {
+        "id": "l2_van_don",
+        "order": 2,
+        "name": "Vân Đồn",
+        "lon": 107.42,
+        "lat": 21.05,
+        "map_offset": [0, 0],
+        "description": "Vân Đồn (Quảng Ninh ngày nay) là thương cảng và vị trí trấn giữ vùng biển đông bắc, nơi Trần Khánh Dư đánh tan đoàn thuyền lương của quân Nguyên.",
+        "unlock_requires": ["l2_lang_son"],
+        "npc": {"name": "Chú Lái", "title": "Thủy binh trấn Vân Đồn", "appearance": {"age": "adult", "gender": "male", "headwear": "khan_quan", "hair": "den", "beard": "ria", "outfit": "ao_giap", "outfit_color": "cham", "accessory": "mai_cheo"}},
+        "dialogue": [
+          {"speaker": "Chú Lái", "text": "Đạo thủy quân lớn của giặc đã đi qua đây. Nhưng phía sau là đoàn thuyền lương nặng nề của Trương Văn Hổ."},
+          {"speaker": "Chú Lái", "text": "Tướng quân Trần Khánh Dư quyết đem thủy binh chặn đánh đoàn thuyền ấy."},
+          {"speaker": "Người chơi", "text": "Đánh thuyền lương thì có ích gì?"},
+          {"speaker": "Chú Lái", "text": "Đại quân giặc ở xa, không có lương thì không đánh lâu được. Mất lương là mất thế!"}
+        ],
+        "documents": [
+          {
+            "title": "Trận Vân Đồn (diễn ý)",
+            "body": "Đoàn thuyền chở lương của quân Nguyên do Trương Văn Hổ chỉ huy tiến vào vùng biển Vân Đồn thì bị thủy quân nhà Trần do Trần Khánh Dư chỉ huy chặn đánh. Phần lớn thuyền lương bị đánh đắm hoặc bị chiếm, khiến đạo quân của Thoát Hoan lâm vào cảnh thiếu lương. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+              {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f2_van_don", "name": "Bao lương bị đắm", "description": "Mảnh ghép tượng trưng cho đoàn thuyền lương của Trương Văn Hổ bị đánh tan ở Vân Đồn."}
+      },
+      {
+        "id": "l2_thang_long",
+        "order": 3,
+        "name": "Thăng Long",
+        "lon": 105.84,
+        "lat": 21.03,
+        "map_offset": [0, 0],
+        "description": "Kinh thành Thăng Long bị quân Nguyên chiếm đầu năm 1288, nhưng quân dân nhà Trần đã rút đi, để lại một tòa thành trống không.",
+        "unlock_requires": ["l2_van_don"],
+        "npc": {"name": "Bà Hàng Nước", "title": "Người dân phường Thăng Long", "appearance": {"age": "old", "gender": "female", "headwear": "khan_van", "hair": "muoi_tieu", "beard": "none", "outfit": "ao_tu_than", "outfit_color": "nau", "accessory": "am_tra"}},
+        "dialogue": [
+          {"speaker": "Bà Hàng Nước", "text": "Triều đình truyền lệnh: người thì lánh đi, lương thực thì cất giấu, không để lại cho giặc một hạt thóc."},
+          {"speaker": "Người chơi", "text": "Bỏ cả kinh thành sao?"},
+          {"speaker": "Bà Hàng Nước", "text": "Bỏ thành chứ không bỏ nước. Giặc vào được thành mà không có gì để ăn, ở lâu thì tự khốn."}
+        ],
+        "documents": [
+          {
+            "title": "Vườn không nhà trống (diễn ý)",
+            "body": "Đầu năm 1288, quân Nguyên tiến vào Thăng Long nhưng chỉ thấy một kinh thành trống vắng, vì quân dân nhà Trần đã rút đi và cất giấu lương thực. Không cướp được lương, lại thường xuyên bị tập kích, quân Nguyên ngày càng khó khăn. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+              {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f2_thang_long", "name": "Kho thóc trống", "description": "Mảnh ghép nhắc về kế vườn không nhà trống khi quân Nguyên vào Thăng Long."}
+      },
+      {
+        "id": "l2_van_kiep",
+        "order": 4,
+        "name": "Vạn Kiếp",
+        "lon": 106.4,
+        "lat": 21.1,
+        "map_offset": [-10, 10],
+        "description": "Vạn Kiếp (Chí Linh, Hải Dương cũ) là nơi quân Nguyên đóng căn cứ chính trong cuộc xâm lược lần thứ ba và cũng là nơi Thoát Hoan quyết định rút quân.",
+        "unlock_requires": ["l2_thang_long"],
+        "npc": {"name": "Anh Do Thám", "title": "Lính trinh sát quân Trần", "appearance": {"age": "young", "gender": "male", "headwear": "non_chop", "hair": "den", "beard": "none", "outfit": "ao_ngan", "outfit_color": "xanh_reu", "accessory": "kiem"}},
+        "dialogue": [
+          {"speaker": "Anh Do Thám", "text": "Giặc dựng trại gỗ ở Vạn Kiếp, nhưng đêm nào cũng bị quân ta quấy phá."},
+          {"speaker": "Anh Do Thám", "text": "Thuyền lương không tới, bệnh tật lại nhiều. Thoát Hoan đã tính chuyện rút quân."},
+          {"speaker": "Người chơi", "text": "Chúng sẽ rút theo đường nào?"},
+          {"speaker": "Anh Do Thám", "text": "Quân bộ theo đường Lạng Sơn, còn thủy quân của Ô Mã Nhi sẽ theo sông Bạch Đằng ra biển."}
+        ],
+        "documents": [
+          {
+            "title": "Quyết định rút quân (diễn ý)",
+            "body": "Thiếu lương, quân sĩ mỏi mệt và bị tập kích liên tục, Thoát Hoan ở Vạn Kiếp quyết định rút quân về nước. Quân Nguyên chia hai đường: thủy quân do Ô Mã Nhi chỉ huy rút theo sông Bạch Đằng, còn quân bộ theo Thoát Hoan rút lên Lạng Sơn. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+              {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f2_van_kiep", "name": "Trại gỗ Vạn Kiếp", "description": "Mảnh ghép ghi dấu nơi Thoát Hoan quyết định rút quân năm 1288."}
+      },
+      {
+        "id": "l2_bach_dang",
+        "order": 5,
+        "name": "Sông Bạch Đằng",
+        "lon": 106.78,
+        "lat": 20.93,
+        "map_offset": [0, 0],
+        "description": "Trên sông Bạch Đằng, ngày 9 tháng 4 năm 1288, Trần Hưng Đạo dùng trận địa cọc và thủy triều tiêu diệt đoàn thuyền rút lui của quân Nguyên.",
+        "unlock_requires": ["l2_van_kiep"],
+        "npc": {"name": "Bác Thợ Rừng", "title": "Người đốn gỗ làm cọc", "appearance": {"age": "adult", "gender": "male", "headwear": "khan_quan", "hair": "muoi_tieu", "beard": "ria", "outfit": "ao_ngan", "outfit_color": "nau", "accessory": "riu"}},
+        "dialogue": [
+          {"speaker": "Bác Thợ Rừng", "text": "Chúng tôi đốn gỗ lim, gỗ táu trên rừng, đẽo nhọn rồi cắm xuống lòng sông theo lệnh Hưng Đạo Vương."},
+          {"speaker": "Người chơi", "text": "Giống như mưu kế của Ngô Quyền năm 938?"},
+          {"speaker": "Bác Thợ Rừng", "text": "Đúng vậy. Lần này đợi thuyền giặc rút ra, nhử chúng vào bãi cọc lúc triều lên, rồi đánh khi triều xuống."},
+          {"speaker": "Bác Thợ Rừng", "text": "Hai vua cũng đích thân đem quân tới tiếp ứng. Lần này giặc khó thoát!"}
+        ],
+        "documents": [
+          {
+            "title": "Trận Bạch Đằng năm 1288 (diễn ý)",
+            "body": "Khi đoàn thuyền của Ô Mã Nhi rút theo sông Bạch Đằng, thủy quân nhà Trần ra khiêu chiến rồi giả thua, nhử thuyền giặc vào khúc sông đã cắm cọc. Nước triều rút, thuyền Nguyên mắc cọc, quân Trần từ nhiều phía đánh vào. Đoàn thuyền Nguyên bị tiêu diệt, Ô Mã Nhi bị bắt sống. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+              {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
+              {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ ba (số tập cần xác minh)"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f2_bach_dang", "name": "Cọc lim Bạch Đằng", "description": "Mảnh ghép tượng trưng cho trận địa cọc của Trần Hưng Đạo năm 1288."}
+      },
+      {
+        "id": "l2_noi_bang",
+        "order": 6,
+        "name": "Ải Nội Bàng",
+        "lon": 106.55,
+        "lat": 21.38,
+        "map_offset": [10, -10],
+        "description": "Ải Nội Bàng (vùng thị trấn Chũ, Bắc Giang ngày nay) nằm trên đường rút của đạo quân bộ Thoát Hoan, nơi quân Trần đặt phục binh chặn đánh.",
+        "unlock_requires": ["l2_bach_dang"],
+        "npc": {"name": "Chị Mai", "title": "Dân binh vùng Nội Bàng", "appearance": {"age": "young", "gender": "female", "headwear": "khan_quan", "hair": "den", "beard": "none", "outfit": "ao_ngan", "outfit_color": "cham", "accessory": "giao"}},
+        "dialogue": [
+          {"speaker": "Chị Mai", "text": "Quân bộ của Thoát Hoan rút qua đây, quân ta đã phục sẵn hai bên đường núi."},
+          {"speaker": "Chị Mai", "text": "Giặc phải liều chết mở đường máu, rồi đổi hướng chạy tiếp về biên giới."},
+          {"speaker": "Người chơi", "text": "Thoát Hoan có thoát được không?"},
+          {"speaker": "Chị Mai", "text": "Hắn thoát về được Tư Minh, nhưng đại quân thì tan tác, không còn sức sang nữa."}
+        ],
+        "documents": [
+          {
+            "title": "Đường rút của Thoát Hoan (diễn ý)",
+            "body": "Đạo quân bộ của Thoát Hoan rút từ Vạn Kiếp lên Lạng Sơn thì bị quân Trần chặn đánh ở nhiều nơi, trong đó có ải Nội Bàng. Quân Nguyên phải mở đường máu, đổi hướng rút lui và cuối cùng chạy về Tư Minh. (Đoạn diễn ý.)",
+            "source_refs": [
+              {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+              {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"}
+            ]
+          }
+        ],
+        "fragment": {"id": "f2_noi_bang", "name": "Đường núi Nội Bàng", "description": "Mảnh ghép ghi dấu cuộc chặn đánh đạo quân bộ Thoát Hoan trên đường rút năm 1288."}
+      }
+    ],
+    "events": [
+      {
+        "id": "ev_1287_nguyen_xam_luoc",
+        "revealed_by_location_id": "l2_lang_son",
+        "location_id": "l2_lang_son",
+        "year": 1287,
+        "sort_key": 128700,
+        "date_label": "Cuối năm 1287",
+        "title": "Quân Nguyên do Thoát Hoan chỉ huy xâm lược Đại Việt lần thứ ba",
+        "summary": "Cuối năm 1287, nhà Nguyên sai Thoát Hoan đem đại quân xâm lược Đại Việt lần thứ ba. Quân bộ chia đường tiến qua vùng biên giới phía bắc, còn thủy quân do Ô Mã Nhi chỉ huy theo đường biển tiến vào, kèm theo đoàn thuyền chở lương.",
+        "character_ids": ["thoat_hoan", "o_ma_nhi"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+          {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Thoát_Hoan (vào biên giới ngày 25/12/1287); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1287_van_don",
+        "revealed_by_location_id": "l2_van_don",
+        "location_id": "l2_van_don",
+        "year": 1287,
+        "sort_key": 128701,
+        "date_label": "Cuối năm 1287 (tháng Chạp âm lịch)",
+        "title": "Trần Khánh Dư đánh tan đoàn thuyền lương của Trương Văn Hổ ở Vân Đồn",
+        "summary": "Đoàn thuyền chở lương của quân Nguyên do Trương Văn Hổ chỉ huy bị thủy quân nhà Trần dưới quyền Trần Khánh Dư chặn đánh ở vùng biển Vân Đồn. Mất phần lớn lương thực, đạo quân của Thoát Hoan lâm vào thế khó khăn.",
+        "character_ids": ["tran_khanh_du", "truong_van_ho"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
+          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ ba (số tập cần xác minh)"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trần_Khánh_Dư (ghi tháng 12/1287; phần mở đầu bài lại ghi năm 1288); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288). Tháng Chạp năm Đinh Hợi rơi vào đầu năm 1288 dương lịch – cần đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1288_thang_long_bo_trong",
+        "revealed_by_location_id": "l2_thang_long",
+        "location_id": "l2_thang_long",
+        "year": 1288,
+        "sort_key": 128800,
+        "date_label": "Đầu năm 1288",
+        "title": "Thực hiện \"vườn không nhà trống\", quân Nguyên vào Thăng Long trống rỗng",
+        "summary": "Quân dân nhà Trần rút khỏi kinh thành, cất giấu lương thực theo kế \"vườn không nhà trống\". Quân Nguyên chiếm được Thăng Long nhưng không có lương, lại thường xuyên bị tập kích nên ngày càng khốn đốn.",
+        "character_ids": ["tran_hung_dao", "thoat_hoan"],
+        "in_timeline": false,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288); https://vi.wikipedia.org/wiki/Thoát_Hoan – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1288_thoat_hoan_rut",
+        "revealed_by_location_id": "l2_van_kiep",
+        "location_id": "l2_van_kiep",
+        "year": 1288,
+        "sort_key": 128801,
+        "date_label": "Tháng 3 năm 1288",
+        "title": "Thiếu lương, Thoát Hoan ở Vạn Kiếp quyết định rút quân",
+        "summary": "Đóng ở Vạn Kiếp, quân Nguyên thiếu lương, bị bệnh tật và bị tập kích liên tục. Thoát Hoan quyết định rút quân về nước theo hai đường: thủy quân của Ô Mã Nhi theo sông Bạch Đằng, quân bộ rút lên Lạng Sơn.",
+        "character_ids": ["thoat_hoan", "o_ma_nhi"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+          {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Thoát_Hoan (cuối tháng 3/1288); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1288_tran_bach_dang",
+        "revealed_by_location_id": "l2_bach_dang",
+        "location_id": "l2_bach_dang",
+        "year": 1288,
+        "sort_key": 128802,
+        "date_label": "Ngày 9/4/1288",
+        "title": "Trận Bạch Đằng: đoàn thuyền Nguyên bị tiêu diệt, Ô Mã Nhi bị bắt sống",
+        "summary": "Trần Hưng Đạo cho cắm cọc trên sông Bạch Đằng và bố trí phục binh. Ngày 9 tháng 4 năm 1288 (8 tháng 3 năm Mậu Tý), đoàn thuyền rút lui của Ô Mã Nhi bị nhử vào bãi cọc; khi triều rút, thuyền Nguyên mắc cọc và bị đánh tan, Ô Mã Nhi bị bắt sống, hàng trăm chiến thuyền bị thu.",
+        "character_ids": ["tran_hung_dao", "tran_nhan_tong", "o_ma_nhi"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
+          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ ba (số tập cần xác minh)"},
+          {"source_id": "wiki_vi", "locator": "https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288)"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_1288_thoat_hoan_thua_chay",
+        "revealed_by_location_id": "l2_noi_bang",
+        "location_id": "l2_noi_bang",
+        "year": 1288,
+        "sort_key": 128802,
+        "date_label": "Tháng 4 năm 1288",
+        "title": "Đạo quân bộ của Thoát Hoan bị chặn đánh trên đường rút, chạy về Tư Minh",
+        "summary": "Cùng thời gian với trận Bạch Đằng, đạo quân bộ của Thoát Hoan rút từ Vạn Kiếp lên Lạng Sơn thì bị quân Trần phục kích ở ải Nội Bàng và nhiều nơi khác. Quân Nguyên phải mở đường máu, đổi hướng và chạy về Tư Minh.",
+        "character_ids": ["thoat_hoan"],
+        "in_timeline": true,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
+          {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Thoát_Hoan (Nội Bàng 11/4/1288, về Tư Minh 19/4/1288); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
+        "verified": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q2_lang_son_chu_tuong",
+        "location_id": "l2_lang_son",
+        "event_id": "ev_1287_nguyen_xam_luoc",
+        "type": "mcq",
+        "prompt": "Ai là chủ tướng chỉ huy đại quân Nguyên xâm lược Đại Việt lần thứ ba (1287–1288)?",
+        "options": ["Thoát Hoan", "Ô Mã Nhi", "Toa Đô", "Trương Văn Hổ"],
+        "answer": 0,
+        "hint": "Ông là hoàng tử nhà Nguyên, được phong Trấn Nam Vương.",
+        "explanation": "Thoát Hoan, con trai Hốt Tất Liệt, chỉ huy đại quân Nguyên trong cả lần xâm lược thứ hai và thứ ba.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q2_van_don_chi_huy",
+        "location_id": "l2_van_don",
+        "event_id": "ev_1287_van_don",
+        "type": "mcq",
+        "prompt": "Ai chỉ huy quân Trần đánh tan đoàn thuyền lương của Trương Văn Hổ ở Vân Đồn?",
+        "options": ["Trần Quang Khải", "Trần Khánh Dư", "Trần Quốc Toản", "Phạm Ngũ Lão"],
+        "answer": 1,
+        "hint": "Ông được giao trấn giữ vùng Vân Đồn và mang tước Nhân Huệ Vương.",
+        "explanation": "Trần Khánh Dư chỉ huy thủy quân đánh tan đoàn thuyền lương, góp phần làm quân Nguyên lâm vào cảnh thiếu lương.",
+        "difficulty": 2,
+        "position": 0
+      },
+      {
+        "id": "q2_thang_long_muc_dich",
+        "location_id": "l2_thang_long",
+        "event_id": "ev_1288_thang_long_bo_trong",
+        "type": "mcq",
+        "prompt": "Kế \"vườn không nhà trống\" khi quân Nguyên vào Thăng Long nhằm mục đích gì?",
+        "options": [
+          "Dụ quân Nguyên vào bãi cọc trên sông",
+          "Khiến quân Nguyên chiếm thành mà không có lương thực và chỗ dựa",
+          "Mở đường cho quân Nguyên rút về nước",
+          "Bảo vệ thuyền chiến của quân Trần"
+        ],
+        "answer": 1,
+        "hint": "Hãy nghĩ tới điều mà một đạo quân ở xa nhà cần nhất.",
+        "explanation": "Quân dân nhà Trần rút đi và cất giấu lương thực, khiến quân Nguyên vào Thăng Long trống rỗng, thiếu lương và dần suy yếu.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q2_van_kiep_thu_tu",
+        "location_id": "l2_van_kiep",
+        "event_id": null,
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện của cuộc kháng chiến lần thứ ba theo đúng trình tự thời gian.",
+        "options": [
+          "Thoát Hoan quyết định rút quân khỏi Vạn Kiếp",
+          "Trần Khánh Dư đánh tan đoàn thuyền lương ở Vân Đồn",
+          "Đại quân Nguyên tiến vào biên giới Đại Việt",
+          "Trận Bạch Đằng, Ô Mã Nhi bị bắt sống"
+        ],
+        "answer": [2, 1, 0, 3],
+        "hint": "Mất lương xảy ra trước khi quân Nguyên quyết định rút.",
+        "explanation": "Cuối 1287 quân Nguyên vào biên giới; tiếp đó đoàn thuyền lương bị đánh tan ở Vân Đồn; tháng 3/1288 Thoát Hoan quyết định rút quân; ngày 9/4/1288 diễn ra trận Bạch Đằng.",
+        "difficulty": 2,
+        "position": 0
+      },
+      {
+        "id": "q2_bach_dang_bat_song",
+        "location_id": "l2_bach_dang",
+        "event_id": "ev_1288_tran_bach_dang",
+        "type": "mcq",
+        "prompt": "Viên tướng Nguyên nào bị bắt sống trong trận Bạch Đằng năm 1288?",
+        "options": ["Thoát Hoan", "Ô Mã Nhi", "Toa Đô", "A Lý Hải Nha"],
+        "answer": 1,
+        "hint": "Ông là người chỉ huy đoàn thủy quân rút theo sông Bạch Đằng.",
+        "explanation": "Đoàn thuyền của Ô Mã Nhi bị tiêu diệt trên sông Bạch Đằng và Ô Mã Nhi bị quân Trần bắt sống.",
+        "difficulty": 1,
+        "position": 0
+      },
+      {
+        "id": "q2_noi_bang_tu_minh",
+        "location_id": "l2_noi_bang",
+        "event_id": "ev_1288_thoat_hoan_thua_chay",
+        "type": "mcq",
+        "prompt": "Sau khi bị chặn đánh trên đường rút, Thoát Hoan chạy về đâu?",
+        "options": ["Tư Minh", "Vạn Kiếp", "Vân Đồn", "Chiêm Thành"],
+        "answer": 0,
+        "hint": "Đó là một châu ở bên kia biên giới phía bắc.",
+        "explanation": "Đạo quân bộ của Thoát Hoan bị chặn đánh ở ải Nội Bàng và nhiều nơi khác, cuối cùng chạy về Tư Minh.",
+        "difficulty": 2,
+        "position": 0
+      }
+    ]
+  }
+}

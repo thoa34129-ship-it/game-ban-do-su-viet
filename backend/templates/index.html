@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Bản đồ Sử Việt – Hành trình điều tra lịch sử{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-badge"><span class="hero-icon" aria-hidden="true">🇻🇳</span> Trò chơi giáo dục Lịch sử Việt Nam 2D</div>
+  <h1>Bản đồ Sử Việt</h1>
+  <p class="lead">Hành trình điều tra lịch sử: điều khiển nhân vật đi khắp bản đồ Việt Nam (gồm cả Hoàng Sa và Trường Sa), ghé thăm các địa danh, đọc tư liệu, trả lời câu hỏi, thu thập mảnh ghép sự kiện và sắp xếp chúng thành dòng thời gian đúng.</p>
+  <div class="hero-actions">
+    <a class="button button-primary button-hero" href="/play"><span class="btn-icon" aria-hidden="true">⚔️</span> Chơi ngay</a>
+    <a class="button button-outline" href="/about">Tìm hiểu thêm</a>
+  </div>
+  {% if not current_user %}
+  <p class="hero-guest-note">Bạn có thể chơi với tư cách khách. <a href="/register">Đăng ký</a> hoặc <a href="/login">đăng nhập</a> để lưu tiến độ và có tên trên bảng xếp hạng.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="ba-chuong" class="chapters-section">
+  <div class="section-header">
+    <h2 id="ba-chuong">Ba chương lịch sử</h2>
+    <p class="section-desc">Khám phá các trang sử hào hùng của dân tộc qua từng giai đoạn then chốt</p>
+  </div>
+  <ul class="card-list">
+    {% for ch in chapters %}
+    <li class="card" data-chapter="{{ ch.id }}">
+      <div class="card-thumb-wrap">
+        <img src="/static/img/chapters/{{ ch.id }}.jpg" alt="Minh họa {{ ch.title }}" class="card-thumb-img" loading="lazy">
+        <span class="card-order-badge">Chương {{ ch.order }}</span>
+        <span class="card-period-badge">{{ ch.period_label }}</span>
+      </div>
+      <div class="card-body">
+        <h3>Chương {{ ch.order }}: {{ ch.title }}</h3>
+        {% if ch.subtitle %}<p class="card-subtitle">{{ ch.subtitle }}</p>{% endif %}
+        <div class="card-meta">
+          <span class="meta-tag"><span class="meta-icon" aria-hidden="true">📍</span> {{ ch.location_count }} địa danh</span>
+          <span class="meta-tag"><span class="meta-icon" aria-hidden="true">📜</span> {{ ch.event_count }} sự kiện</span>
+        </div>
+        <p class="muted card-summary">{{ ch.period_label }} · {{ ch.location_count }} địa danh · {{ ch.event_count }} sự kiện</p>
+        <div class="card-actions">
+          <a class="button button-card" href="/play">Khám phá ngay &rarr;</a>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="top-5" class="top-section">
+  <div class="section-header">
+    <h2 id="top-5">Top 5 người chơi</h2>
+    <a class="link-more" href="/leaderboard">Xem đầy đủ &rarr;</a>
+  </div>
+  {% if top %}
+  <div class="table-wrap">
+    <table class="table-top">
+      <caption class="visually-hidden">Năm người chơi có điểm cao nhất</caption>
+      <thead><tr><th scope="col">Hạng</th><th scope="col">Người chơi</th><th scope="col">Điểm</th><th scope="col">Sao</th></tr></thead>
+      <tbody>
+        {% for item in top %}
+        <tr class="rank-row-{{ item.rank }}">
+          <td class="rank-cell">
+            {% if item.rank == 1 %}<span class="medal medal-gold">🥇 1</span>
+            {% elif item.rank == 2 %}<span class="medal medal-silver">🥈 2</span>
+            {% elif item.rank == 3 %}<span class="medal medal-bronze">🥉 3</span>
+            {% else %}<span class="rank-num">{{ item.rank }}</span>
+            {% endif %}
+          </td>
+          <td class="player-cell"><strong>{{ item.display_name }}</strong></td>
+          <td class="score-cell">{{ item.total_score }}</td>
+          <td class="stars-cell">⭐ {{ item.total_stars }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Chưa có người chơi nào trên bảng xếp hạng. Hãy là người đầu tiên!</p>
+  {% endif %}
+  <p class="table-footer-link"><a href="/leaderboard">Xem bảng xếp hạng đầy đủ</a></p>
+</section>
+{% endblock %}

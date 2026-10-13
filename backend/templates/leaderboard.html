@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Bảng xếp hạng – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="leaderboard-page">
+  <h1>Bảng xếp hạng</h1>
+  <p class="muted">Top 100 người chơi theo tổng điểm cao nhất của các chương, sau đó theo tổng số sao.</p>
+  {% if me %}
+  <p class="alert alert-info" id="my-rank-note">Hạng của bạn: <strong>{{ me.rank }}</strong> với {{ me.total_score }} điểm và {{ me.total_stars }} sao.</p>
+  {% endif %}
+  <div id="leaderboard-status" role="status" aria-live="polite"></div>
+  {% if items %}
+  <div class="table-wrap">
+    <table id="leaderboard-table" data-me="{{ me.user_id if me else '' }}">
+      <caption class="visually-hidden">Bảng xếp hạng 100 người chơi đứng đầu</caption>
+      <thead>
+        <tr>
+          <th scope="col">Hạng</th>
+          <th scope="col">Người chơi</th>
+          <th scope="col">Tổng điểm</th>
+          <th scope="col">Tổng sao</th>
+          <th scope="col">Chương hoàn thành</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr data-user-id="{{ item.user_id }}">
+          <td>{{ item.rank }}</td>
+          <td>{{ item.display_name }}</td>
+          <td>{{ item.total_score }}</td>
+          <td>{{ item.total_stars }}</td>
+          <td>{{ item.chapters_completed }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Chưa có người chơi nào trên bảng xếp hạng.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/leaderboard.js" defer></script>{% endblock %}

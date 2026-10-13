@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Quản trị – Người dùng – Bản đồ Sử Việt{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <h1>Quản trị – Người dùng</h1>
+  {% include "admin/_nav.html" %}
+  <noscript><p class="alert alert-error">Vui lòng bật JavaScript để quản lý người dùng.</p></noscript>
+
+  <form id="user-filter" class="inline-form" role="search">
+    <div class="field">
+      <label for="filter-q">Tìm kiếm (email, tên đăng nhập, tên hiển thị)</label>
+      <input id="filter-q" name="q" type="search" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="filter-role">Vai trò</label>
+      <select id="filter-role" name="role">
+        <option value="">Tất cả</option>
+        <option value="player">Người chơi</option>
+        <option value="admin">Quản trị viên</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-active">Trạng thái</label>
+      <select id="filter-active" name="is_active">
+        <option value="">Tất cả</option>
+        <option value="true">Đang hoạt động</option>
+        <option value="false">Bị khóa</option>
+      </select>
+    </div>
+    <button type="submit" class="button">Lọc</button>
+  </form>
+
+  <div id="users-status" class="alert" role="status" aria-live="polite" hidden></div>
+  <div class="table-wrap">
+    <table>
+      <caption class="visually-hidden">Danh sách người dùng</caption>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Email</th>
+          <th scope="col">Tên đăng nhập</th>
+          <th scope="col">Tên hiển thị</th>
+          <th scope="col">Vai trò</th>
+          <th scope="col">Trạng thái</th>
+          <th scope="col">Đăng nhập gần nhất</th>
+          <th scope="col">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="user-rows"></tbody>
+    </table>
+  </div>
+  <nav class="pagination" aria-label="Phân trang">
+    <button type="button" id="page-prev" class="button">Trang trước</button>
+    <span id="page-info" aria-live="polite"></span>
+    <button type="button" id="page-next" class="button">Trang sau</button>
+  </nav>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin_users.js" defer></script>{% endblock %}

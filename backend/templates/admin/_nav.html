@@ -1,0 +1,7 @@
+<nav class="admin-nav" aria-label="Quản trị">
+  <ul class="nav-list">
+    <li><a href="/admin"{% if admin_page == "overview" %} aria-current="page"{% endif %}>Tổng quan</a></li>
+    <li><a href="/admin/users"{% if admin_page == "users" %} aria-current="page"{% endif %}>Người dùng</a></li>
+    <li><a href="/admin/content"{% if admin_page == "content" %} aria-current="page"{% endif %}>Nội dung</a></li>
+  </ul>
+</nav>

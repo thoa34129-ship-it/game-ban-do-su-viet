@@ -1,0 +1,464 @@
+{
+  "description": "Shared merge case table for backend/tests/test_progress.py (server merge_chapter) and game/tests/test_progress_merge.py (merge_chapter_local). Each case: chapter_id (from content_bundle.json), record_before (ChapterProgress without updated_at, or null), payload (ChapterProgressIn), expected (subset of the merged ChapterProgress; lists of ids are sorted ascending). Extend, never remove cases.",
+  "cases": [
+    {
+      "name": "union_from_empty",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": ["l1_dai_la", "l1_ai_chau"],
+        "fragments": ["f1_dai_la", "f1_ai_chau"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}},
+        "timeline_order": null,
+        "completed": false,
+        "run": null,
+        "play_time_s": 90
+      },
+      "expected": {
+        "completed_locations": ["l1_ai_chau", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}},
+        "timeline_order": null,
+        "completed": false,
+        "best_score": 0,
+        "stars": 0,
+        "best_breakdown": null,
+        "play_time_s": 90
+      }
+    },
+    {
+      "name": "union_with_existing_record",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": {
+        "chapter_id": "ch1_bach_dang_938",
+        "completed_locations": ["l1_dai_la"],
+        "fragments": ["f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": false, "attempts": 2, "hint_used": true}},
+        "timeline_order": null,
+        "completed": false,
+        "best_score": 0,
+        "stars": 0,
+        "best_breakdown": null,
+        "play_time_s": 200
+      },
+      "payload": {
+        "completed_locations": ["l1_ai_chau"],
+        "fragments": ["f1_ai_chau"],
+        "answers": {
+          "q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false},
+          "q1_ai_chau_938": {"correct": true, "attempts": 2, "hint_used": false}
+        },
+        "timeline_order": null,
+        "completed": false,
+        "run": null,
+        "play_time_s": 150
+      },
+      "expected": {
+        "completed_locations": ["l1_ai_chau", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_dai_la"],
+        "answers": {
+          "q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false},
+          "q1_ai_chau_938": {"correct": true, "attempts": 2, "hint_used": false}
+        },
+        "play_time_s": 200
+      }
+    },
+    {
+      "name": "unknown_ids_dropped",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": ["l1_dai_la", "l2_lang_son", "khong_ton_tai"],
+        "fragments": ["f1_dai_la", "f2_lang_son"],
+        "answers": {
+          "q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false},
+          "q2_lang_son_chu_tuong": {"correct": true, "attempts": 1, "hint_used": false}
+        },
+        "timeline_order": null,
+        "completed": false,
+        "run": null,
+        "play_time_s": 0
+      },
+      "expected": {
+        "completed_locations": ["l1_dai_la"],
+        "fragments": ["f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}}
+      }
+    },
+    {
+      "name": "timeline_full_permutation_accepted",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": ["ev_937_kieu_cong_tien", "ev_931_duong_dinh_nghe", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": false,
+        "run": null,
+        "play_time_s": 0
+      },
+      "expected": {
+        "timeline_order": ["ev_937_kieu_cong_tien", "ev_931_duong_dinh_nghe", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"]
+      }
+    },
+    {
+      "name": "timeline_partial_ignored",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang"],
+        "completed": false,
+        "run": null,
+        "play_time_s": 0
+      },
+      "expected": {"timeline_order": null}
+    },
+    {
+      "name": "timeline_duplicate_ignored",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_931_duong_dinh_nghe", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": false,
+        "run": null,
+        "play_time_s": 0
+      },
+      "expected": {"timeline_order": null}
+    },
+    {
+      "name": "timeline_foreign_event_ignored",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_cau_cuu_nam_han", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": false,
+        "run": null,
+        "play_time_s": 0
+      },
+      "expected": {"timeline_order": null}
+    },
+    {
+      "name": "completed_requires_all_locations",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": ["l1_dai_la", "l1_ai_chau", "l1_cua_bien", "l1_bach_dang"],
+        "fragments": ["f1_dai_la", "f1_ai_chau", "f1_cua_bien", "f1_bach_dang"],
+        "answers": {},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": true,
+        "run": {"score": 700, "breakdown": {"questions": 400, "timeline": 300, "speed": 0}},
+        "play_time_s": 1300
+      },
+      "expected": {"completed": false, "best_score": 700, "stars": 1}
+    },
+    {
+      "name": "completed_requires_timeline",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": ["l1_dai_la", "l1_ai_chau", "l1_cua_bien", "l1_bach_dang", "l1_co_loa"],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": null,
+        "completed": true,
+        "run": null,
+        "play_time_s": 10
+      },
+      "expected": {"completed": false}
+    },
+    {
+      "name": "completed_with_all_locations_and_timeline",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": ["l1_dai_la", "l1_ai_chau", "l1_cua_bien", "l1_bach_dang", "l1_co_loa"],
+        "fragments": ["f1_dai_la", "f1_ai_chau", "f1_cua_bien", "f1_bach_dang", "f1_co_loa"],
+        "answers": {},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": true,
+        "run": {"score": 1000, "breakdown": {"questions": 600, "timeline": 300, "speed": 100}},
+        "play_time_s": 700
+      },
+      "expected": {
+        "completed": true,
+        "best_score": 1000,
+        "stars": 3,
+        "best_breakdown": {"questions": 600, "timeline": 300, "speed": 100},
+        "play_time_s": 700
+      }
+    },
+    {
+      "name": "score_components_clamped",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": null,
+        "completed": false,
+        "run": {"score": 1295, "breakdown": {"questions": 900, "timeline": 400, "speed": -5}},
+        "play_time_s": 0
+      },
+      "expected": {"best_score": 900, "stars": 2, "best_breakdown": {"questions": 600, "timeline": 300, "speed": 0}}
+    },
+    {
+      "name": "lower_score_keeps_best",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": {
+        "chapter_id": "ch1_bach_dang_938",
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": null,
+        "completed": false,
+        "best_score": 800,
+        "stars": 2,
+        "best_breakdown": {"questions": 500, "timeline": 300, "speed": 0},
+        "play_time_s": 900
+      },
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": null,
+        "completed": false,
+        "run": {"score": 500, "breakdown": {"questions": 300, "timeline": 200, "speed": 0}},
+        "play_time_s": 100
+      },
+      "expected": {"best_score": 800, "stars": 2, "best_breakdown": {"questions": 500, "timeline": 300, "speed": 0}, "play_time_s": 900}
+    },
+    {
+      "name": "play_time_clamped_to_one_week",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": null,
+        "completed": false,
+        "run": null,
+        "play_time_s": 1000000
+      },
+      "expected": {"play_time_s": 604800}
+    },
+    {
+      "name": "monotonic_after_completed_high_score",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": {
+        "chapter_id": "ch1_bach_dang_938",
+        "completed_locations": ["l1_ai_chau", "l1_bach_dang", "l1_co_loa", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_bach_dang", "f1_co_loa", "f1_cua_bien", "f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": true,
+        "best_score": 1050,
+        "stars": 3,
+        "best_breakdown": {"questions": 600, "timeline": 300, "speed": 150},
+        "play_time_s": 800
+      },
+      "payload": {
+        "completed_locations": ["l1_dai_la"],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": null,
+        "completed": false,
+        "run": {"score": 300, "breakdown": {"questions": 100, "timeline": 0, "speed": 200}},
+        "play_time_s": 60
+      },
+      "expected": {
+        "completed_locations": ["l1_ai_chau", "l1_bach_dang", "l1_co_loa", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_bach_dang", "f1_co_loa", "f1_cua_bien", "f1_dai_la"],
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": true,
+        "best_score": 1050,
+        "stars": 3,
+        "best_breakdown": {"questions": 600, "timeline": 300, "speed": 150},
+        "play_time_s": 800
+      }
+    },
+    {
+      "name": "chapter3_stars_use_its_max_score",
+      "chapter_id": "ch3_lam_son",
+      "record_before": null,
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {},
+        "timeline_order": null,
+        "completed": false,
+        "run": {"score": 1080, "breakdown": {"questions": 700, "timeline": 300, "speed": 80}},
+        "play_time_s": 0
+      },
+      "expected": {"best_score": 1080, "stars": 3}
+    },
+    {
+      "name": "h1_record_to_in_roundtrip_completed",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": null,
+      "payload": {
+        "completed_locations": ["l1_ai_chau", "l1_bach_dang", "l1_co_loa", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_bach_dang", "f1_co_loa", "f1_cua_bien", "f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": true,
+        "run": {"score": 1050, "breakdown": {"questions": 600, "timeline": 300, "speed": 150}},
+        "play_time_s": 800
+      },
+      "expected": {
+        "chapter_id": "ch1_bach_dang_938",
+        "completed_locations": ["l1_ai_chau", "l1_bach_dang", "l1_co_loa", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_bach_dang", "f1_co_loa", "f1_cua_bien", "f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": true,
+        "best_score": 1050,
+        "stars": 3,
+        "best_breakdown": {"questions": 600, "timeline": 300, "speed": 150},
+        "play_time_s": 800
+      }
+    },
+    {
+      "name": "h1_record_to_in_into_older_server_record",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": {
+        "chapter_id": "ch1_bach_dang_938",
+        "completed_locations": ["l1_dai_la"],
+        "fragments": ["f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": false, "attempts": 2, "hint_used": false}},
+        "timeline_order": null,
+        "completed": false,
+        "best_score": 0,
+        "stars": 0,
+        "best_breakdown": null,
+        "play_time_s": 400
+      },
+      "payload": {
+        "completed_locations": ["l1_ai_chau", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_cua_bien", "f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": true}},
+        "timeline_order": null,
+        "completed": false,
+        "run": null,
+        "play_time_s": 300
+      },
+      "expected": {
+        "completed_locations": ["l1_ai_chau", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_cua_bien", "f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": true}},
+        "timeline_order": null,
+        "completed": false,
+        "best_score": 0,
+        "stars": 0,
+        "best_breakdown": null,
+        "play_time_s": 400
+      }
+    },
+    {
+      "name": "h1_record_to_in_replayed_lower_run_keeps_completed_best",
+      "chapter_id": "ch2_nguyen_mong_3",
+      "record_before": null,
+      "payload": {
+        "completed_locations": ["l2_bach_dang", "l2_lang_son", "l2_noi_bang", "l2_thang_long", "l2_van_don", "l2_van_kiep"],
+        "fragments": ["f2_bach_dang", "f2_lang_son", "f2_noi_bang", "f2_thang_long", "f2_van_don", "f2_van_kiep"],
+        "answers": {},
+        "timeline_order": ["ev_1287_nguyen_xam_luoc", "ev_1287_van_don", "ev_1288_thoat_hoan_rut", "ev_1288_thoat_hoan_thua_chay", "ev_1288_tran_bach_dang"],
+        "completed": true,
+        "run": {"score": 800, "breakdown": {"questions": 400, "timeline": 300, "speed": 100}},
+        "play_time_s": 1500
+      },
+      "expected": {
+        "completed": true,
+        "best_score": 800,
+        "stars": 2,
+        "best_breakdown": {"questions": 400, "timeline": 300, "speed": 100},
+        "play_time_s": 1500
+      }
+    },
+    {
+      "name": "failed_attempt_answers_without_location",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": {
+        "chapter_id": "ch1_bach_dang_938",
+        "completed_locations": ["l1_dai_la"],
+        "fragments": ["f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}},
+        "timeline_order": null,
+        "completed": false,
+        "best_score": 0,
+        "stars": 0,
+        "best_breakdown": null,
+        "play_time_s": 120
+      },
+      "payload": {
+        "completed_locations": ["l1_dai_la"],
+        "fragments": ["f1_dai_la"],
+        "answers": {
+          "q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false},
+          "q1_ai_chau_938": {"correct": false, "attempts": 2, "hint_used": false}
+        },
+        "timeline_order": null,
+        "completed": false,
+        "run": null,
+        "play_time_s": 150
+      },
+      "expected": {
+        "completed_locations": ["l1_dai_la"],
+        "fragments": ["f1_dai_la"],
+        "answers": {
+          "q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false},
+          "q1_ai_chau_938": {"correct": false, "attempts": 2, "hint_used": false}
+        },
+        "completed": false,
+        "best_score": 0,
+        "play_time_s": 150
+      }
+    },
+    {
+      "name": "failed_attempt_in_replay_keeps_completed_best",
+      "chapter_id": "ch1_bach_dang_938",
+      "record_before": {
+        "chapter_id": "ch1_bach_dang_938",
+        "completed_locations": ["l1_ai_chau", "l1_bach_dang", "l1_co_loa", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_bach_dang", "f1_co_loa", "f1_cua_bien", "f1_dai_la"],
+        "answers": {"q1_dai_la_931": {"correct": true, "attempts": 1, "hint_used": false}},
+        "timeline_order": ["ev_931_duong_dinh_nghe", "ev_937_kieu_cong_tien", "ev_938_ngo_quyen_ra_bac", "ev_938_dong_coc", "ev_938_tran_bach_dang", "ev_939_xung_vuong"],
+        "completed": true,
+        "best_score": 1000,
+        "stars": 3,
+        "best_breakdown": {"questions": 500, "timeline": 300, "speed": 200},
+        "play_time_s": 900
+      },
+      "payload": {
+        "completed_locations": [],
+        "fragments": [],
+        "answers": {"q1_dai_la_931": {"correct": false, "attempts": 2, "hint_used": true}},
+        "timeline_order": null,
+        "completed": false,
+        "run": null,
+        "play_time_s": 950
+      },
+      "expected": {
+        "completed_locations": ["l1_ai_chau", "l1_bach_dang", "l1_co_loa", "l1_cua_bien", "l1_dai_la"],
+        "fragments": ["f1_ai_chau", "f1_bach_dang", "f1_co_loa", "f1_cua_bien", "f1_dai_la"],
+        "completed": true,
+        "best_score": 1000,
+        "stars": 3,
+        "best_breakdown": {"questions": 500, "timeline": 300, "speed": 200},
+        "play_time_s": 950
+      }
+    }
+  ]
+}
