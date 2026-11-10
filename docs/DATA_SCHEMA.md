@@ -53,7 +53,7 @@ Quy ước chung:
 | `title`, `subtitle`, `period_label`, `intro` | string | `chapter.title`, `chapter.subtitle`, `chapter.period_label`, `chapter.intro` |
 | `start_year`, `end_year` | integer | `year`; `start_year ≤ end_year` (E-RANGE) |
 | `locations` | location[] | 5–7 (E-COUNTS) |
-| `events` | event[] | 6–8 (E-COUNTS) |
+| `events` | event[] | 6–12 (`limits.CHAPTER_EVENTS`, E-COUNTS) |
 | `questions` | question[] | ≥5, có ≥1 câu `order` (E-COUNTS) |
 
 ### location
@@ -74,7 +74,7 @@ Quy ước chung:
 
 ### npcAppearance (tùy chọn)
 
-Mô tả chân dung của nhân vật hư cấu (NPC) trong hội thoại. Game vẽ chân dung bằng mã (`game/ui/npc_portrait.py`, không dùng tệp ảnh nên không có vấn đề bản quyền). Mọi khóa đều **tùy chọn**, không có khóa thừa; khóa thiếu (hoặc thiếu cả `appearance`, như tệp cũ) được suy ra từ tên và chức danh: "Cụ/Ông/Bà" → già, "Chị/Cô/Bà" → nữ, "Thầy đồ/nho" → nhà nho, "chài" → ngư dân, "lái/đò" → người chèo đò, "binh/lính" → binh lính… Giá trị lấy từ `limits.NPC_APPEARANCE` (E-SCHEMA trong tệp, E-LIMITS khi import/CSDL). Chi tiết nhỏ (màu da, nét mặt, sắc nền) cố định theo tên NPC.
+Mô tả chân dung của nhân vật hư cấu (NPC) trong hội thoại. Game vẽ chân dung bằng mã (`game/ui/npc_portrait.py`, không dùng tệp ảnh nên không có vấn đề bản quyền); cùng giá trị này vẽ nhân vật NPC trên bản đồ (`game/ui/sprites.py`). Mọi khóa đều **tùy chọn**, không có khóa thừa; khóa thiếu (hoặc thiếu cả `appearance`, như tệp cũ) được suy ra từ tên và chức danh: "Cụ/Ông/Bà" → già, "Chị/Cô/Bà" → nữ, "Thầy đồ/nho" → nhà nho, "chài" → ngư dân, "lái/đò" → người chèo đò, "binh/lính" → binh lính… Giá trị lấy từ `limits.NPC_APPEARANCE` (E-SCHEMA trong tệp, E-LIMITS khi import/CSDL). Chi tiết nhỏ (màu da, nét mặt, sắc nền) cố định theo tên NPC.
 
 | Khóa | Giá trị |
 |---|---|
@@ -210,7 +210,7 @@ Thông báo luôn bắt đầu bằng mã quy tắc, ví dụ `E-REF: …`. Lỗ
 | E-COVERAGE | `revealed_by_location_id` không phải địa điểm của chương; địa điểm không hé lộ sự kiện nào |
 | E-TIMELINE | < 5 sự kiện `in_timeline`, hoặc chúng có < 4 giá trị `sort_key` khác nhau |
 | E-UNLOCK | Không có địa điểm nào mở sẵn (`unlock_requires` rỗng); `unlock_requires` tạo vòng lặp |
-| E-COUNTS | Không đúng 3 chương (chỉ CLI/seed, không áp dụng khi admin sửa); 6–8 sự kiện, 5–7 địa điểm, ≥5 câu hỏi, ≥1 câu `order` mỗi chương; mỗi địa điểm đúng một mảnh ghép |
+| E-COUNTS | Không đúng 3 chương (chỉ CLI/seed, không áp dụng khi admin sửa); 6–12 sự kiện, 5–7 địa điểm, ≥5 câu hỏi, ≥1 câu `order` mỗi chương; mỗi địa điểm đúng một mảnh ghép |
 | E-QUESTION | `mcq` không đúng 4 phương án hoặc `answer` không phải chỉ số hợp lệ; `order` không có 3–5 phương án hoặc `answer` không phải hoán vị; phương án trùng nhau; `type` sai; địa điểm không có 1–2 câu hỏi |
 | E-MAP | Bản đồ thiếu phép chiếu/đất liền hợp lệ; điểm `(lon, lat)` cách đất liền hoặc đảo đi được > 0,10°; vị trí nút sau `map_offset` cách đất > 40 px; hai nút cùng chương cách nhau < 56 px |
 | W-UNVERIFIED | Sự kiện có `verified: false` (bình thường khi chưa đối chiếu bản in) |

@@ -63,7 +63,7 @@ class ResultsScene(Scene):
         if self.next_id is None:
             return
         self.app.play("click")
-        self.app.open_chapter(self.next_id)
+        self.app.open_chapter(self.next_id, brief=True)
 
     def handle_event(self, ev):
         if ev.kind == inp.KEY_DOWN and ev.is_("back"):

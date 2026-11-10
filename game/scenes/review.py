@@ -113,6 +113,10 @@ class ReviewScene(Scene):
         if ev.kind == inp.KEY_DOWN and ev.is_("confirm"):
             self.close()
 
+    def update(self, dt):
+        if self.panel is not None:
+            self.panel.update(dt)
+
     def draw(self, surf):
         draw_background(surf)
         chapter = self.content.chapter(self.cid) if self.cid else None

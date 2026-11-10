@@ -225,6 +225,8 @@ class ChapterInfo:
     timeline_event_ids: set
     scored_questions: int
     max_score: int
+    scored_question_ids: list = field(default_factory=list)   # questions of a location (they score points)
+    sort_keys: dict = field(default_factory=dict)             # event id -> sort_key (timeline points)
 
 
 def chapter_infos(session: Session, cache: BundleCache) -> dict[str, ChapterInfo]:
@@ -239,5 +241,7 @@ def chapter_infos(session: Session, cache: BundleCache) -> dict[str, ChapterInfo
             timeline_event_ids=set(ch["timeline_event_ids"]),
             scored_questions=ch["question_count"],
             max_score=ch["max_score"],
+            scored_question_ids=[q["id"] for q in ch["questions"] if q["location_id"] is not None],
+            sort_keys={ev["id"]: ev["sort_key"] for ev in ch["events"]},
         )
     return out

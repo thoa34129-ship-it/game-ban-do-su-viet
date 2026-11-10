@@ -569,8 +569,9 @@ def _check_chapter(out: _Out, ch: dict, source_kind: dict, character_ids: set, m
     _check_unlock(out, cp, locations, loc_ids)
 
     # ---- E-COUNTS
-    if not 6 <= len(events) <= 8:
-        out.err("E-COUNTS", f"{cp}/events", f"cần 6–8 sự kiện (hiện có {len(events)})")
+    ev_lo, ev_hi = limits.CHAPTER_EVENTS
+    if not ev_lo <= len(events) <= ev_hi:
+        out.err("E-COUNTS", f"{cp}/events", f"cần {ev_lo}–{ev_hi} sự kiện (hiện có {len(events)})")
     if not 5 <= len(locations) <= 7:
         out.err("E-COUNTS", f"{cp}/locations", f"cần 5–7 địa điểm (hiện có {len(locations)})")
     if len(questions) < 5:

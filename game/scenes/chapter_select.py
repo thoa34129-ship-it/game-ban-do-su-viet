@@ -56,7 +56,7 @@ class ChapterSelectScene(Scene):
     def _opener(self, cid):
         def run():
             self.app.play("click")
-            self.app.open_chapter(cid)
+            self.app.open_chapter(cid, brief=True)
         return run
 
     def _back(self):
@@ -122,7 +122,9 @@ class ChapterSelectScene(Scene):
                 surf.blit(shade, t_rect.topleft)
                 draw_icon(surf, "lock", t_rect.center, 38, theme.TEXT_DISABLED)
             elif completed:
-                c_badge = pygame.Rect(t_rect.right - 96, t_rect.y + 8, 88, 26)
+                # width from the rendered text (check icon 28 px + text + 10 px), kept inside the thumbnail
+                cw = min(28 + text.text_width("Đã xong", theme.FONT_SMALL, "bold") + 10, t_rect.w - 16)
+                c_badge = pygame.Rect(t_rect.right - 8 - cw, t_rect.y + 8, cw, 26)
                 c_surf = pygame.Surface(c_badge.size, pygame.SRCALPHA)
                 c_surf.fill((20, 62, 38, 225))
                 surf.blit(c_surf, c_badge.topleft)

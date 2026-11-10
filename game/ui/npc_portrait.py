@@ -49,6 +49,27 @@ HEAD_CLOTH = {
 WOOD = (132, 92, 58)
 STEEL = (196, 202, 210)
 STRAW = (220, 192, 134)
+# Named colours of the headwear, outfits and accessories (shared with the map sprites, ui/sprites.py).
+KHAN_DONG = (32, 34, 44)
+KHAN_VAN = (52, 40, 36)
+KHAN_VAN_OLD = (78, 56, 42)
+NON_CHOP = (72, 52, 38)
+NON_CHOP_RED = (176, 52, 44)
+YEM = (206, 98, 72)
+YEM_OLD = (234, 222, 196)
+AO_DAI_INNER = (234, 228, 212)
+LEATHER = (104, 70, 44)
+ROPE = (210, 192, 150)
+FLOAT = (214, 96, 60)
+GOLD = (226, 186, 84)
+CLAY = (122, 70, 46)
+IVORY = (222, 204, 166)
+BOOK = (122, 46, 40)
+BASKET = (176, 138, 82)
+FLAG = (176, 46, 40)
+FLAG_GOLD = (228, 186, 88)
+BRUSH = (196, 170, 112)
+HILT = (196, 168, 92)
 
 # Background scene (sky -> ground gradient + a faint silhouette) chosen from the accessory.
 SCENES = {
@@ -152,6 +173,13 @@ def resolve(name, title, appearance=None):
     if look["gender"] == "female":
         look["beard"] = "none"
     return look
+
+
+def look_and_skin(name, title, appearance=None):
+    """(resolved look, skin colour) of an NPC: the same skin tone the portrait picks (seeded by the name)."""
+    look = resolve(name, title, appearance)
+    skin = _geometry(look, random.Random("npc:" + _norm(name)))["skin"]
+    return look, skin
 
 
 # ---------------------------------------------------------------- drawing helpers
@@ -325,7 +353,7 @@ def _body(pen, look, g):
     pen.ellipse(cloth, cx - 4, 318, brx - 8, 122)
     trim = _dark(cloth, 0.32)
     if outfit in ("ao_nau", "ao_dai"):
-        inner = (234, 228, 212) if outfit == "ao_dai" else _mix(cloth, (236, 222, 196), 0.45)
+        inner = AO_DAI_INNER if outfit == "ao_dai" else _mix(cloth, (236, 222, 196), 0.45)
         band = (236, 230, 214) if outfit == "ao_dai" else trim
         wide = 13 if outfit == "ao_dai" else 9
         pen.poly(inner, [(cx - 15, y0 - 6), (cx + 15, y0 - 6), (cx, 214)])
@@ -343,7 +371,7 @@ def _body(pen, look, g):
             pen.line(trim, (cx - 9, y), (cx + 9, y), 3.0)
             pen.circle(trim, cx, y, 3.2)
     elif outfit == "ao_giap":
-        leather = _mix(cloth, (104, 70, 44), 0.65)
+        leather = _mix(cloth, LEATHER, 0.65)
         vest = [(cx - 46, 212), (cx - 26, y0 - 2), (cx + 26, y0 - 2), (cx + 46, 212), (cx + 62, 288), (cx - 62, 288)]
         pen.poly(leather, vest)
         rivet = _light(leather, 0.35)
@@ -362,7 +390,7 @@ def _body(pen, look, g):
             for j in range(3):
                 pen.circle(rivet, cx + side * (52 + j * 13), 220 + (j - 1) ** 2 * 3, 2.0)
     elif outfit == "ao_tu_than":
-        yem = (234, 222, 196) if look["age"] == "old" else (206, 98, 72)
+        yem = YEM_OLD if look["age"] == "old" else YEM
         pen.poly(_dark(skin, 0.05), [(cx - 22, y0 - 6), (cx + 22, y0 - 6), (cx + 21, y0 + 16), (cx - 21, y0 + 16)])
         pen.poly(yem, [(cx - 22, y0 + 14), (cx + 22, y0 + 14), (cx + 12, 288), (cx - 12, 288)])
         pen.line(_dark(yem, 0.25), (cx - 20, y0 + 14), (cx - 12, y0 - 6), 1.4)
@@ -483,7 +511,7 @@ def _headwear(pen, look, g):
     kind = look["headwear"]
     cx, cy, rx, ry = g["cx"], g["cy"], g["rx"], g["ry"]
     if kind == "khan_dong":
-        base, hi = (32, 34, 44), (70, 74, 92)
+        base, hi = KHAN_DONG, (70, 74, 92)
         bottom = [(cx + (rx + 5) * math.cos(s), cy - 28 + 4 * math.sin(s)) for s in
                   [math.pi * i / 16.0 for i in range(17)]]
         top = _arc(cx, cy - ry - 2, rx + 3, 10, math.pi, 2 * math.pi, 16)
@@ -496,7 +524,7 @@ def _headwear(pen, look, g):
         pen.line(hi, (cx - 26, cy - 27), (cx + 5, cy - ry + 1), 2.0)
         pen.line(hi, (cx + 26, cy - 27), (cx - 5, cy - ry + 1), 2.0)
     elif kind == "khan_van":
-        base = (52, 40, 36) if look["age"] != "old" else (78, 56, 42)
+        base = KHAN_VAN if look["age"] != "old" else KHAN_VAN_OLD
         hi = _light(base, 0.2)
         top = _arc(cx, cy - 12, rx + 8, ry + 2, math.pi, 2 * math.pi, 24)
         edge = [(cx + rx + 8, cy - 12), (cx + rx - 2, cy - 22), (cx + 18, cy - 34), (cx, cy - 25), (cx - 18, cy - 34),
@@ -531,16 +559,16 @@ def _headwear(pen, look, g):
         pen.lines(_dark(STRAW, 0.35), brim, 2.6)
         pen.lines(_light(STRAW, 0.3), _arc(cx, by + 2, wd - 8, 9, 0.2 * math.pi, 0.8 * math.pi, 12), 1.0)
     elif kind == "non_chop":
-        base = (72, 52, 38)
+        base = NON_CHOP
         apex, by, wd = (cx, cy - ry - 54), cy - 32, rx + 26
         brim = [(cx + wd * math.cos(t), by + 9 * math.sin(t)) for t in [math.pi * i / 20.0 for i in range(21)]]
         pen.poly(base, [apex] + brim)
         pen.poly(_light(base, 0.14), [apex] + brim[:10])
         pen.lines((150, 52, 42), _arc(cx, by - 8, wd - 12, 7, 0.05 * math.pi, 0.95 * math.pi, 12), 4.0)
         pen.lines(_dark(base, 0.4), brim, 2.4)
-        pen.circle((176, 52, 44), apex[0], apex[1] + 2, 6)
+        pen.circle(NON_CHOP_RED, apex[0], apex[1] + 2, 6)
         for a in (-0.5, 0.0, 0.5):
-            pen.line((176, 52, 44), (apex[0], apex[1] + 4), (apex[0] + 10 * math.sin(a), apex[1] + 16), 1.6)
+            pen.line(NON_CHOP_RED, (apex[0], apex[1] + 4), (apex[0] + 10 * math.sin(a), apex[1] + 16), 1.6)
 
 
 # ---------------------------------------------------------------- accessories
@@ -573,8 +601,8 @@ def _accessory_back(pen, look, g):
         pen.poly((178, 50, 42), [(191, 42), (205, 42), (210, 62), (198, 56), (186, 62)])
     elif kind == "kiem":
         pen.line((60, 44, 34), (176, 196), (196, 128), 7)
-        pen.line((196, 168, 92), (184, 140), (208, 148), 4.5)
-        pen.circle((196, 168, 92), 199, 118, 4.5)
+        pen.line(HILT, (184, 140), (208, 148), 4.5)
+        pen.circle(HILT, 199, 118, 4.5)
         pen.line((140, 52, 44), (198, 118), (190, 108), 2.0)
     elif kind == "cung":
         bow = [(40 - 30 * math.sin(math.pi * i / 20.0), 40 + 248 * i / 20.0) for i in range(21)]
@@ -586,13 +614,13 @@ def _accessory_back(pen, look, g):
             pen.poly((214, 206, 190), [(x + 6, 70), (x + 1, 84), (x + 10, 84)])
     elif kind == "co":
         pen.line(WOOD, (190, 10), (190, 288), 5)
-        cloth = (176, 46, 40)
+        cloth = FLAG
         pts = [(192, 14)] + [(192 + 36 * i / 8.0, 14 + 4 * math.sin(i)) for i in range(9)] + \
               [(228, 80)] + [(192 + 36 * (8 - i) / 8.0, 76 + 4 * math.sin(8 - i)) for i in range(9)]
         pen.poly(cloth, pts)
-        pen.lines((228, 186, 88), pts[1:10], 2.0)
-        pen.circle((228, 186, 88), 212, 46, 9, 2.4)
-        pen.circle((228, 186, 88), 190, 8, 4)
+        pen.lines(FLAG_GOLD, pts[1:10], 2.0)
+        pen.circle(FLAG_GOLD, 212, 46, 9, 2.4)
+        pen.circle(FLAG_GOLD, 190, 8, 4)
     elif kind == "mai_cheo":
         pen.line(WOOD, (200, 60), (178, 288), 6)
         pen.poly(_light(WOOD, 0.1), [(203, 4), (214, 12), (210, 62), (200, 70), (196, 58), (198, 12)])
@@ -621,14 +649,14 @@ def _accessory_front(pen, look, g):
     elif kind == "giao":
         _fist(pen, g, 198, 266)
     elif kind == "luoi":
-        rope = (210, 192, 150)
+        rope = ROPE
         for i in range(5):
             pen.lines(rope, [(6 + 6 * i, 212 + 15 * i), (40, 222 + 15 * i), (78 + 3 * i, 232 + 16 * i)], 1.4)
         for j in range(6):
             x = 8 + j * 13
             pen.line(rope, (x, 210 + j * 3), (x + 10, 288), 1.4)
         for i in range(5):
-            pen.circle((214, 96, 60), 10 + i * 16, 208 + i * 5, 4.5)
+            pen.circle(FLOAT, 10 + i * 16, 208 + i * 5, 4.5)
     elif kind == "mai_cheo":
         _fist(pen, g, 182, 264)
     elif kind == "riu":
@@ -637,7 +665,7 @@ def _accessory_front(pen, look, g):
         pen.line(_dark(STEEL, 0.35), (218, 141), (224, 167), 2.0)
         _fist(pen, g, 164, 262)
     elif kind == "bo_lua":
-        gold, stem = (226, 186, 84), (176, 160, 72)
+        gold, stem = GOLD, (176, 160, 72)
         for i in range(9):
             a = -0.55 + 1.1 * i / 8.0
             tip = (44 + 74 * math.sin(a), 288 - 96 - 10 * math.cos(a * 2))
@@ -647,7 +675,7 @@ def _accessory_front(pen, look, g):
         pen.line((150, 110, 62), (34, 262), (54, 262), 4.0)
         _fist(pen, g, 44, 270)
     elif kind == "gio":
-        base = (176, 138, 82)
+        base = BASKET
         pen.lines(_dark(base, 0.2), _arc(42, 240, 30, 30, math.pi, 2 * math.pi, 12), 3)
         pen.ellipse(_dark(base, 0.15), 42, 262, 38, 26)
         pen.ellipse(base, 42, 260, 36, 24)
@@ -657,7 +685,7 @@ def _accessory_front(pen, look, g):
             pen.lines(_dark(base, 0.2), _arc(42, 248 + j * 11, 35, 6, 0.05 * math.pi, 0.95 * math.pi, 10), 1.2)
         pen.ellipse(_dark(base, 0.3), 42, 240, 36, 7, 2)
     elif kind == "am_tra":
-        clay = (122, 70, 46)
+        clay = CLAY
         pen.lines(_dark(clay, 0.2), _arc(158, 252, 14, 16, 0.5 * math.pi, 1.5 * math.pi, 10), 4)
         pen.poly(_dark(clay, 0.1), [(204, 252), (224, 228), (228, 232), (210, 262)])
         pen.ellipse(_dark(clay, 0.2), 184, 262, 30, 24)
@@ -667,7 +695,7 @@ def _accessory_front(pen, look, g):
         pen.lines(_light(clay, 0.3), _arc(174, 256, 14, 12, 1.1 * math.pi, 1.45 * math.pi, 6), 2.0)
         _fist(pen, g, 150, 252)
     elif kind == "sach":
-        cover, page = (122, 46, 40), (238, 228, 204)
+        cover, page = BOOK, (238, 228, 204)
         pts = [(18, 236), (92, 222), (100, 276), (26, 290)]
         pen.poly(_dark(cover, 0.2), [(p[0] + 2, p[1] + 4) for p in pts])
         pen.poly(cover, pts)
@@ -677,13 +705,13 @@ def _accessory_front(pen, look, g):
         for i in range(4):
             pen.circle((226, 196, 120), 22 + i * 1.6, 246 + i * 11, 1.8)
     elif kind == "but_long":
-        pen.line((196, 170, 112), (190, 286), (198, 196), 5)
+        pen.line(BRUSH, (190, 286), (198, 196), 5)
         pen.poly((40, 36, 36), [(196, 198), (202, 198), (203, 182), (199, 170), (195, 182)])
         pen.line((176, 52, 44), (191, 276), (193, 252), 1.4)
         _fist(pen, g, 191, 262)
     elif kind == "tu_va":
         # buffalo-horn trumpet: a curved, tapering horn (wide bell at the bottom, dark mouthpiece at the top)
-        ivory = (222, 204, 166)
+        ivory = IVORY
         n = 14
         outer, inner = [], []
         for i in range(n + 1):

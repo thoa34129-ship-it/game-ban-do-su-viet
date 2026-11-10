@@ -18,6 +18,36 @@ ATTEMPTED_LABEL = "Chưa đủ chứng cứ"
 DRAW_RADIUS = 18
 INTERACT_RADIUS = 56
 CLICK_RADIUS = 28
+MARKER_CLEAR = DRAW_RADIUS + 4   # half size of the square around a marker (circle, outline, shadow) kept free
+LABEL_BELOW = DRAW_RADIUS + 16   # default label centre below the node (clear of the NPC sprite beside it)
+LABEL_PAD = 8                    # label rect = text width + LABEL_PAD (LABEL_PAD / 2 on each side)
+LABEL_SIDE = MARKER_CLEAR + 4    # gap between the node centre and a label placed left/right of it
+
+
+def marker_rect(pos, radius=MARKER_CLEAR):
+    """World rect kept free around the marker at `pos` (labels never cover another node's marker)."""
+    return pygame.Rect(int(pos[0] - radius), int(pos[1] - radius), 2 * radius, 2 * radius)
+
+
+def _overlap(a, b):
+    c = a.clip(b)
+    return c.w * c.h
+
+
+def label_candidates(w, h):
+    """(anchor, dx, dy) of a w x h label relative to the node centre, in order of preference: below, above,
+    small sideways nudges below/above, right, left, one line further below/above, then right/left shifted."""
+    b = LABEL_BELOW
+    out = [("center", 0, b), ("center", 0, -b)]
+    for f in (0.25, 0.5):
+        n = int(w * f)
+        out += [("center", n, b), ("center", -n, b), ("center", n, -b), ("center", -n, -b)]
+    out += [("midleft", LABEL_SIDE, 0), ("midright", -LABEL_SIDE, 0)]
+    for dy in (b + h, -(b + h)):
+        out += [("center", 0, dy), ("center", int(w * 0.5), dy), ("center", -int(w * 0.5), dy)]
+    for dy in (h, -h):
+        out += [("midleft", LABEL_SIDE, dy), ("midright", -LABEL_SIDE, dy)]
+    return out
 
 
 class Node:
@@ -38,6 +68,13 @@ class NodeLayer:
         self.chapter = chapter
         self.nodes = [Node(loc, node_world_pos(loc, proj)) for loc in chapter.locations]
         self.by_id = {n.id: n for n in self.nodes}
+        self.obstacles = []   # extra world rects labels keep off (the NPC sprites, see avoid)
+        self._places = None
+
+    def avoid(self, rects):
+        """Labels are placed again keeping off `rects` too (world/npcs.py passes the NPC sprite rects)."""
+        self.obstacles = [pygame.Rect(r) for r in rects]
+        self._places = None
 
     def set_states(self, completed_ids, view_only=False, attempted_ids=()):
         states = unlocks.location_states(self.chapter, completed_ids, () if view_only else attempted_ids)
@@ -115,26 +152,50 @@ class NodeLayer:
                 label = n.location.name + " · Khóa"
             elif hover is n and n.state == unlocks.ATTEMPTED:
                 label = n.location.name + " · " + ATTEMPTED_LABEL
-            dy = self._label_offsets().get(n.id, DRAW_RADIUS + 14)
-            text.draw_outlined(surf, label, (sx, sy + dy), theme.FONT_SMALL, theme.MAP_LABEL,
-                               theme.MAP_LABEL_OUTLINE, "bold", width=2)
+            anchor, dx, dy = self._label_places()[n.id]
+            # side labels grow away from the node, so the hover suffix never covers the node's own marker
+            ax = dx + (LABEL_PAD // 2 if anchor == "midleft" else -(LABEL_PAD // 2) if anchor == "midright" else 0)
+            text.draw_outlined(surf, label, (sx + ax, sy + dy), theme.FONT_SMALL, theme.MAP_LABEL,
+                               theme.MAP_LABEL_OUTLINE, "bold", anchor=anchor, width=2)
 
-    def _label_offsets(self):
-        """Label below the node, or above it when it would overlap a label placed earlier (close nodes)."""
-        if getattr(self, "_offsets", None) is None:
+    @staticmethod
+    def _label_size(node):
+        return (text.text_width(node.location.name, theme.FONT_SMALL, "bold") + LABEL_PAD,
+                text.line_height(theme.FONT_SMALL, "bold"))
+
+    @staticmethod
+    def _place_rect(node, size, place):
+        anchor, dx, dy = place
+        rect = pygame.Rect((0, 0), size)
+        setattr(rect, anchor, (int(node.pos[0]) + dx, int(node.pos[1]) + dy))
+        return rect
+
+    def label_rect(self, node):
+        """World-space rect of the default name label of `node` (same placement as draw_labels)."""
+        return self._place_rect(node, self._label_size(node), self._label_places()[node.id])
+
+    def _label_places(self):
+        """Per node (anchor, dx, dy): the first candidate (label_candidates) that covers no other node's marker
+        and no label placed earlier; in a dense cluster the candidate with the least weighted overlap."""
+        if self._places is None:
+            markers = [(n, marker_rect(n.pos)) for n in self.nodes]
             placed, out = [], {}
             for n in self.nodes:
-                w = text.text_width(n.location.name, theme.FONT_SMALL, "bold") + 8
-                h = text.line_height(theme.FONT_SMALL, "bold")
-                for dy in (DRAW_RADIUS + 14, -(DRAW_RADIUS + 14), DRAW_RADIUS + 14 + h):
-                    rect = pygame.Rect(0, 0, w, h)
-                    rect.center = (int(n.pos[0]), int(n.pos[1] + dy))
-                    if not any(rect.colliderect(p) for p in placed):
+                size = self._label_size(n)
+                best = None
+                for place in label_candidates(*size):
+                    rect = self._place_rect(n, size, place)
+                    cost = 50 * sum(_overlap(rect, m) for o, m in markers if o is not n)
+                    cost += 4 * sum(_overlap(rect, p) for p in placed)
+                    cost += 6 * sum(_overlap(rect, r) for r in self.obstacles)
+                    if best is None or cost < best[0]:
+                        best = (cost, place, rect)
+                    if cost == 0:
                         break
-                placed.append(rect)
-                out[n.id] = dy
-            self._offsets = out
-        return self._offsets
+                placed.append(best[2])
+                out[n.id] = best[1]
+            self._places = out
+        return self._places
 
     def draw_minimap(self, surf, origin, scale, player=None, player_color=None):
         """Minimap markers. With `player` (minimap point) the player dot is drawn above the round markers but

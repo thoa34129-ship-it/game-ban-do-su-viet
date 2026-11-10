@@ -2,7 +2,8 @@
 
 Actions: move_up/down/left/right (WASD + arrows, also tracked as held keys), up/down/left/right (arrow keys,
 UI navigation), interact (E/Enter/Space), confirm (Enter/Space), back (Esc), hint (H), tab / tab_prev,
-timeline (T), sources (N: open the sources list of a document / event card), remove (Backspace/Delete),
+timeline (T), sources (N: open the sources list of a document / event card), dossier (J: hồ sơ điều tra trên bản đồ),
+remove (Backspace/Delete),
 digits 1-9 (InputEvent.digit).
 Pointer events from MOUSE* and FINGER* are unified into pointer_down / pointer_move / pointer_up in logical
 1280x720 coordinates; mouse events synthesized from touch are ignored so a tap is reported once.
@@ -41,6 +42,7 @@ KEY_ACTIONS = {
     pygame.K_TAB: ("tab",),
     pygame.K_t: ("timeline",),
     pygame.K_n: ("sources",),
+    pygame.K_j: ("dossier",),
     pygame.K_BACKSPACE: ("remove",),
     pygame.K_DELETE: ("remove",),
     pygame.K_PAGEUP: ("page_up",),

@@ -33,12 +33,15 @@ def test_speed_points(t, expected):
     assert scoring.speed_points(t) == expected
 
 
-# Shared expectations with backend app/services/scoring.py (stars thresholds 0.9 / 0.7 / 0.5).
-@pytest.mark.parametrize(
-    "score,max_score,stars",
-    [(1100, 1100, 3), (990, 1100, 3), (989, 1100, 2), (770, 1100, 2), (769, 1100, 1), (550, 1100, 1), (549, 1100, 0),
-     (0, 1100, 0), (1080, 1200, 3), (10, 0, 0)],
-)
+# Shared expectations with backend app/services/scoring.py (backend/tests/test_scoring_rules.py): 3 stars from 90%
+# OR from max - SPEED_MAX (all questions right on the 1st try without hints + perfect timeline, any speed, L2);
+# 2 stars from 70%, 1 from 50%.
+STARS_TABLE = [(1100, 1100, 3), (990, 1100, 3), (900, 1100, 3), (899, 1100, 2), (770, 1100, 2), (769, 1100, 1),
+               (550, 1100, 1), (549, 1100, 0), (0, 1100, 0), (1080, 1200, 3), (1000, 1200, 3), (999, 1200, 2),
+               (840, 1200, 2), (839, 1200, 1), (10, 0, 0), (150, 150, 3), (134, 150, 2)]
+
+
+@pytest.mark.parametrize("score,max_score,stars", STARS_TABLE)
 def test_stars_table(score, max_score, stars):
     assert scoring.stars(score, max_score) == stars
 
@@ -53,3 +56,15 @@ def test_run_result_sums_breakdown():
     keys = {"e1": 1, "e2": 2, "e3": 3}
     res = scoring.run_result({"q": {"correct": True, "attempts": 1, "hint_used": False}}, ["q"], ["e1", "e2", "e3"], keys, 100)
     assert res == {"score": 600, "breakdown": {"questions": 100, "timeline": 300, "speed": 200}}
+
+
+def test_perfect_play_is_three_stars_at_any_speed(content):
+    for ch in content.chapters:
+        perfect = {q: {"correct": True, "attempts": 1, "hint_used": False} for q in ch.scored_question_ids}
+        order = sorted(ch.timeline_event_ids, key=lambda e: ch.sort_keys()[e])
+        res = scoring.run_result(perfect, ch.scored_question_ids, order, ch.sort_keys(), 99999)
+        assert res["breakdown"]["speed"] == 0
+        assert scoring.stars(res["score"], ch.max_score) == 3, ch.id
+        one_second_try = dict(perfect, **{ch.scored_question_ids[0]: {"correct": True, "attempts": 2, "hint_used": False}})
+        res = scoring.run_result(one_second_try, ch.scored_question_ids, order, ch.sort_keys(), 99999)
+        assert scoring.stars(res["score"], ch.max_score) == 2, ch.id

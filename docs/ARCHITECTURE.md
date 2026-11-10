@@ -35,7 +35,7 @@ Thành phần chính:
 
 | Thư mục | Vai trò |
 |---|---|
-| `backend/app/content/` | `limits.py` (mọi giới hạn), `schema_gen.py`, `validation.py`, `bundle.py`; chỉ dùng stdlib + jsonschema, được `data/*.py`, seed và admin dùng chung |
+| `backend/app/content/` | `limits.py` (mọi giới hạn), `schema_gen.py`, `validation.py`, `bundle.py`, `stats.py` (báo cáo `content-stats`); chỉ dùng stdlib + jsonschema, được `data/*.py`, seed và admin dùng chung |
 | `backend/app/` | `create_app()`, middleware ASGI thuần, `services/` (giữ bất biến), `routers/`, `security.py`, `seed.py`, `cli.py` |
 | `game/logic/` | Logic thuần (điểm, dòng thời gian, Leitner, mở khóa, hình học, A*, gộp tiến độ), không import pygame (trừ `geo.build_land_mask`) |
 | `game/core/`, `game/net/` | Lưu trữ, `SaveManager`, phiên chơi, analytics; `ApiClient` (cầu nối web / urllib desktop) |
@@ -146,7 +146,7 @@ Mỗi chương trong bản lưu cục bộ có hai phần: `record` (thành tíc
 - A2.8 [M5] – CDN pygbag (ghim bản 0.9.3) là mã được tin cậy chạy trên origin của chúng ta. CDN bị xâm nhập tương đương một lỗ XSS cùng origin. Chấp nhận cho đồ án môn học vì việc tự lưu bản sao CDN nằm ngoài phạm vi. Vì vậy quản trị viên nên dùng một tài khoản người chơi riêng để chơi game.
 - Lý do dùng cookie httpOnly (diễn đạt lại): httpOnly ngăn script đọc và đánh cắp token phiên, nhưng không ngăn "cưỡi phiên" (session riding). Một script cùng origin (ví dụ mã CDN bị chèn độc) vẫn gửi được yêu cầu kèm cookie và đọc được `bando_csrf`, tức là hành động thay người dùng khi họ đang mở trang. httpOnly chỉ hạn chế việc mang phiên ra ngoài để dùng sau.
 - Bộ giới hạn tần suất nằm trong bộ nhớ một tiến trình: chỉ đúng khi chạy 1 worker, 1 instance.
-- Điểm số tính ở client; server chỉ kẹp giá trị và kiểm tra tính nhất quán, không chống gian lận.
+- Điểm số tính ở client. Server (`services/progress.merge_record`, cùng luật với `game/logic/progress_merge.py`) chỉ nhận `run` khi chương đã hoàn thành. Phần câu hỏi và dòng thời gian bị giới hạn bằng giá trị tính lại từ `answers`/`timeline_order` đã gộp (mỗi câu giữ câu trả lời nhiều điểm hơn, dòng thời gian giữ thứ tự nhiều điểm hơn). Phần tốc độ do client gửi (kẹp 0–200). Server không chấm lại câu trả lời: `answers` (`correct`/`attempts`/`hint_used`), `timeline_order` và `completed_locations` đều do client khai, và mọi mã địa điểm, mã câu hỏi, khóa sắp xếp đều có trong gói nội dung công khai. Vì vậy server chỉ bắt buộc `run` khớp với `answers`, `timeline_order` và trạng thái hoàn thành; một yêu cầu được dựng tay cho đủ địa điểm, mọi câu đúng ở lần đầu và dòng thời gian đúng thứ tự vẫn đạt điểm tối đa và 3 sao.
 - Sửa nội dung trong admin: người ghi sau thắng (không có khóa lạc quan).
 - Người dùng đóng trình duyệt khi vẫn đăng nhập: người khác chơi ngoại tuyến trên cùng trình duyệt sẽ ghi vào bản lưu của tài khoản đó cho tới khi phiên hết hạn (cùng mô hình tin cậy với một phiên còn mở).
 - Nội dung lịch sử mới đối chiếu sơ bộ qua web; mọi sự kiện `verified: false` cho tới khi nhóm kiểm tra bản in.

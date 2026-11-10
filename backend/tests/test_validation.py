@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from app.content import limits
 from app.content.schema_gen import build_schema
 from app.content.validation import (
     ANCHORS,
@@ -299,9 +300,32 @@ def test_event_revealed_by_unknown_location(content):
 
 def test_chapter_with_five_events(content):
     ch = content["chapters"][CH3]
-    ch["events"] = [e for e in ch["events"] if e["id"] not in ("ev_1418_dung_co", "ev_1427_hoi_the_dong_quan", "ev_1428_binh_ngo_dai_cao")]
+    dropped = (
+        "ev_1418_dung_co", "ev_1427_hoi_the_dong_quan", "ev_1428_binh_ngo_dai_cao",
+        "ev_1425_tan_binh_thuan_hoa", "ev_1426_ba_dao_ra_bac",
+    )
+    ch["events"] = [e for e in ch["events"] if e["id"] not in dropped]
+    assert len(ch["events"]) == 5
     issues = run(content)
     assert has_error(issues, "E-COUNTS", f"chapters/{CH3}/events")
+
+
+def test_chapter_with_thirteen_events(content):
+    ch = content["chapters"][CH2]
+    base = next(e for e in ch["events"] if e["id"] == "ev_1287_van_don")
+    for i in range(1, 4):
+        extra = copy.deepcopy(base)
+        extra["id"] = f"ev_1287_extra_{i}"
+        extra["in_timeline"] = False
+        ch["events"].append(extra)
+    assert len(ch["events"]) == 13
+    issues = run(content)
+    assert has_error(issues, "E-COUNTS", f"chapters/{CH2}/events")
+
+
+def test_event_cap_limit(shipped):
+    assert limits.CHAPTER_EVENTS == (6, 12)
+    assert [len(ch["events"]) for ch in shipped.chapters] == [10, 10, 10]
 
 
 def test_chapter_with_four_locations(content):

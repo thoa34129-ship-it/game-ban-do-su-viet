@@ -3,6 +3,7 @@
     python -m app.cli create-admin --email a@b.c --username admin --display-name "Quản trị"
     python -m app.cli set-password --login admin
     python -m app.cli reseed-content
+    python -m app.cli content-stats [--data-dir DIR]
 """
 
 from __future__ import annotations
@@ -10,10 +11,12 @@ from __future__ import annotations
 import argparse
 import getpass
 import sys
+from pathlib import Path
 
 from sqlalchemy import select
 
 from app.config import Settings
+from app.content import stats
 from app.content.validation import validate_map
 from app.db import Database
 from app.models import Base, User
@@ -88,6 +91,15 @@ def cmd_reseed(db: Database, _args, settings) -> int:
     return 0
 
 
+def cmd_content_stats(args, settings) -> int:
+    """Counts per chapter and the events whose sources break the rules; read-only, never opens the DB."""
+    data_dir = args.data_dir or settings.DATA_DIR
+    files, issues = stats.collect(data_dir)
+    for line in stats.format_report(files, issues):
+        print(line)
+    return 1 if any(i.level == "error" for i in issues) else 0
+
+
 def main(argv=None, settings: Settings | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -101,9 +113,13 @@ def main(argv=None, settings: Settings | None = None) -> int:
     p = sub.add_parser("set-password", help="đổi mật khẩu (tăng token_version)")
     p.add_argument("--login", required=True)
     sub.add_parser("reseed-content", help="áp dụng lại nội dung từ /data (giữ tiến độ người chơi)")
+    p = sub.add_parser("content-stats", help="thống kê nội dung /data và liệt kê sự kiện thiếu nguồn (không đụng CSDL)")
+    p.add_argument("--data-dir", type=Path, default=None, help="thư mục nội dung (mặc định: DATA_DIR)")
     args = parser.parse_args(argv)
 
     settings = settings or Settings()
+    if args.command == "content-stats":
+        return cmd_content_stats(args, settings)
     db = Database(settings.DATABASE_URL)
     Base.metadata.create_all(db.engine)
     try:

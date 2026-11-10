@@ -32,6 +32,7 @@ GUEST = "guest"
 CORRUPT_TOAST = "Dữ liệu lưu bị lỗi, đã tạo bản mới"
 EXPIRED_TOAST = "Phiên đăng nhập hết hạn – đăng nhập lại để đồng bộ"
 ANALYTICS_QUEUE_CAP = 200
+ACTIVE_TIME_WRITE_S = 30.0   # write the save after this much active play without a trigger (refresh-safe time)
 
 
 def save_key(owner):
@@ -55,6 +56,8 @@ def new_doc(owner, display_name=None, content_version=""):
         "dirty_seq": {},
         "review_seq": 0,
         "analytics_queue": [],
+        # chapters whose "Nhiệm vụ" briefing was accepted (local only, never synced; older saves get [])
+        "briefed_chapters": [],
     }
 
 
@@ -93,6 +96,7 @@ class SaveManager:
         self.now_ms = now_ms or _now_ms
         self.new_id = new_id or (lambda: uuid.uuid4().hex)
         self.data = new_doc(owner, display_name, getattr(content, "content_version", ""))
+        self._unsaved_time_s = 0.0   # active play time added since the last write (add_active_time)
         # sync state (Account mode only)
         self.sync_enabled = False
         self.session_expired = False
@@ -141,6 +145,7 @@ class SaveManager:
         return self
 
     def write(self):
+        self._unsaved_time_s = 0.0
         self.data["content_version"] = self.content.content_version
         self.data["display_name"] = self.display_name
         return self.storage.set(self.key, json.dumps(self.data, ensure_ascii=True, separators=(",", ":")))
@@ -170,6 +175,19 @@ class SaveManager:
 
     def records(self):
         return {cid: local.get("record") for cid, local in self.data["chapters"].items()}
+
+    # ------------------------------------------------------------------ mission briefing ("Nhận nhiệm vụ")
+
+    def needs_briefing(self, cid):
+        """True the first time a chapter is opened: briefing never accepted and no progress recorded yet."""
+        briefed = self.data.get("briefed_chapters") or []
+        return cid not in briefed and self.record(cid) is None
+
+    def mark_briefed(self, cid):
+        briefed = self.data.setdefault("briefed_chapters", [])
+        if cid not in briefed:
+            briefed.append(cid)
+        self.write()
 
     @property
     def review(self):
@@ -284,9 +302,14 @@ class SaveManager:
     # ------------------------------------------------------------------ progress changes + triggers
 
     def add_active_time(self, cid, dt):
+        """Called every active frame. The save is also written after every ACTIVE_TIME_WRITE_S of active play (not
+        only at the triggers), so a browser refresh loses at most that much play time (L3); no sync."""
         run = self.run(cid)
         if run is not None and not run.get("submitted"):
             run["active_time_s"] = float(run.get("active_time_s") or 0.0) + float(dt)
+            self._unsaved_time_s += float(dt)
+            if self._unsaved_time_s >= ACTIVE_TIME_WRITE_S:
+                self.write()
 
     @staticmethod
     def _keep_first_answers(run, answers):

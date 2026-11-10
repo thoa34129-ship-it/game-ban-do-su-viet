@@ -56,6 +56,12 @@ def draw_icon(surf, kind, center, size=20, color=theme.TEXT, width=3):
         pygame.draw.circle(surf, color, (cx, cy), int(s), 2)
         pygame.draw.circle(surf, color, (cx, int(cy - s * 0.45)), 2)
         pygame.draw.line(surf, color, (cx, cy - s * 0.1), (cx, cy + s * 0.55), 3)
+    elif kind == "grip":
+        # drag handle "≡": three short lines (the UI font has no reliable glyph)
+        gap = int(round(size * 0.3))
+        for k in (-1, 0, 1):
+            y = cy + k * gap
+            pygame.draw.line(surf, color, (cx - s, y), (cx + s, y), 2)
     elif kind == "alert":
         # "!" (attempted location "Chưa đủ chứng cứ"): a bar and a dot, no outline
         pygame.draw.line(surf, color, (cx, cy - s * 0.85), (cx, cy + s * 0.3), max(2, width))
@@ -106,6 +112,10 @@ class Button:
                 return True
             return inside
         return False
+
+    def cancel_press(self):
+        """Forget a pointer press (e.g. it became a scroll drag), so the release does not activate the button."""
+        self._pressed = False
 
     def draw(self, surf, focused=False):
         if not self.enabled:

@@ -2,8 +2,8 @@
 
 N slots (2 rows if N > 6) and a tray shuffled with logic.timeline.initial_tray (seeded by the run_id; the tray
 never starts fully correct). Mouse/touch: drag a card onto a slot, or tap a card then tap a slot. Keyboard: Tab
-selects a card (and finally the "Kiểm tra" button), left/right choose the slot, Enter places the card,
-Backspace returns the slot's card to the tray. After "Kiểm tra" every card shows a check or cross icon with its
+selects a card (and finally the "Nộp kết luận" button), left/right choose the slot, Enter places the card,
+Backspace returns the slot's card to the tray. After "Nộp kết luận" every card shows a check or cross icon with its
 date, the correct order is revealed step by step, and "Tiếp tục" opens Results. One submit per run."""
 
 import math
@@ -20,6 +20,7 @@ from ui.widgets import Button, draw_icon, draw_panel
 
 CHECK = "check"
 REVEAL_STEP_S = 0.35
+SUBMIT_LABEL = "Nộp kết luận"   # submit button (the player hands in the investigation's conclusion)
 
 
 class TimelineScene(Scene):
@@ -58,7 +59,7 @@ class TimelineScene(Scene):
             x = 640 - (self.per_row * self.card_w + (self.per_row - 1) * gap) // 2 + c * (self.card_w + gap)
             self.slot_rects.append(pygame.Rect(x, 140 + r * (self.card_h + 28), self.card_w, self.card_h))
         self.tray_top = 140 + rows * (self.card_h + 28) + 22
-        self.btn_check = Button((900, 640, 300, 56), "Kiểm tra", self.submit, enabled=False, primary=True)
+        self.btn_check = Button((900, 640, 300, 56), SUBMIT_LABEL, self.submit, enabled=False, primary=True)
         self.btn_continue = Button((900, 640, 300, 56), "Tiếp tục (Enter)", self.go_results, primary=True)
         self.btn_back = Button((60, 640, 240, 56), "Về bản đồ (Esc)", self.back)
 
@@ -297,7 +298,8 @@ class TimelineScene(Scene):
                     continue
                 self._draw_card(surf, eid, rect, highlight=(eid == self.selected))
             self.btn_back.draw(surf)
-            self.btn_check.label = "Kiểm tra" if self.btn_check.enabled else "Kiểm tra (điền đủ %d ô)" % self.n
+            self.btn_check.label = (SUBMIT_LABEL if self.btn_check.enabled
+                                    else "%s (điền đủ %d ô)" % (SUBMIT_LABEL, self.n))
             self.btn_check.draw(surf, focused=self.selected == CHECK)
             if self.drag and self._moved():
                 eid, (dx, dy), pos = self.drag

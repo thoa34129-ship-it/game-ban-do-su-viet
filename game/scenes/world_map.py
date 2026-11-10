@@ -6,7 +6,11 @@ no run, or whose run is submitted, opens with the modal "Chương đã hoàn th�
 [Xem bản đồ]; "Xem bản đồ" shows record.completed_locations as completed and nodes only show a toast.
 Locations played without enough evidence (run.location_attempts) show the "Chưa đủ chứng cứ" state: orange
 node with a "!" icon, a "!" triangle on the minimap, a hover label, a toast and "Nhấn E để điều tra lại".
-The "Cách chơi" overlay (scenes/tutorial.py) opens once, the first time a chapter map is entered."""
+The "Cách chơi" overlay (scenes/tutorial.py) opens once, the first time a chapter map is entered.
+HUD button "Hồ sơ (J)" (key J) opens the Hồ sơ điều tra overlay (scenes/dossier.py): left of "Dòng thời gian" in
+the top bar, or on its own row under the bar's left end when the chapter title and the fragment pill leave no
+room. Entered from the UI (brief=True), a chapter shows the "Nhiệm vụ" briefing once (SaveManager.needs_briefing),
+followed by "Cách chơi" when that was never seen."""
 
 import pygame
 
@@ -20,24 +24,42 @@ from ui.widgets import Button, Modal, draw_badge, draw_icon, draw_tooltip
 from world.camera import Camera
 from world.map_renderer import MINIMAP_SIZE
 from world.nodes import ATTEMPTED_LABEL, INTERACT_RADIUS, NodeLayer
+from world.npcs import NpcLayer
 from world.player import Player
 
 TOPBAR_H = 64
 CANT_REACH = "Không thể đến đó"
 VIEW_ONLY_TOAST = "Đã điều tra – chọn Chơi lại chương để làm lại"
 COMPLETED_TEXT = "Chương đã hoàn thành."
-START_OFFSET_Y = 40
+START_OFFSET_Y = 50   # below the node: the 44 px sprite does not cover the marker, still inside INTERACT_RADIUS
+BADGE_MAX_W = 360     # mode badge ("Trực tuyến · <tên>") incl. its padding; longer names end with "…"
+BADGE_PAD = 24        # draw_badge adds 24 px around the text
+DOSSIER_W = 112
+DOSSIER_LABEL = "Hồ sơ (J)"
+HUD_GAP = 8
+
+
+def dossier_rect(pill, timeline):
+    """Rect of "Hồ sơ (J)": in the top bar left of "Dòng thời gian" when the fragment pill leaves room, otherwise a
+    row under the bar's left end (free: the badge row is right-aligned, toasts are centred, the hint is at the
+    bottom and the minimap bottom-right)."""
+    x = timeline.x - HUD_GAP - DOSSIER_W
+    if pill.right + HUD_GAP <= x:
+        return pygame.Rect(x, 8, DOSSIER_W, 48)
+    return pygame.Rect(16, TOPBAR_H + 8, DOSSIER_W, 44)
 
 
 class WorldMapScene(Scene):
     active_time = True
 
-    def __init__(self, app, chapter_id):
+    def __init__(self, app, chapter_id, brief=False):
         super().__init__(app)
         self.cid = chapter_id
+        self.brief = brief    # opened from the UI: show the "Nhiệm vụ" briefing the first time
         self.chapter = app.session.content.chapter(chapter_id)
         self.world = app.world()
         self.nodes = NodeLayer(self.chapter, self.world.proj)
+        self.npcs = NpcLayer(self.nodes, self.world.mask)  # each node's NPC standing beside it
         self.camera = Camera(app.size[0], app.size[1], self.world.size[0], self.world.size[1])
         self.player = Player((0, 0), self.world.mask, on_step=lambda: app.play("footstep", 0.25))
         self.modal = None
@@ -48,11 +70,14 @@ class WorldMapScene(Scene):
         self.cam_focus = None
         self.timeline_was_available = False
         self._placed = False
+        self.hud_rects = {}   # last drawn HUD rects (pill, badge, unsynced icon, dossier) for layout checks
         self.minimap_rect = pygame.Rect(app.size[0] - MINIMAP_SIZE[0] - 16, app.size[1] - MINIMAP_SIZE[1] - 16,
                                         MINIMAP_SIZE[0], MINIMAP_SIZE[1])
         self.btn_timeline = Button((app.size[0] - 430, 8, 220, 48), "Dòng thời gian (T)", self.open_timeline,
                                    size=theme.FONT_SMALL)
         self.btn_menu = Button((app.size[0] - 200, 8, 184, 48), "Menu (Esc)", self.go_menu, size=theme.FONT_SMALL)
+        self.btn_dossier = Button((app.size[0] - 430 - HUD_GAP - DOSSIER_W, 8, DOSSIER_W, 48), DOSSIER_LABEL,
+                                  self.open_dossier, size=theme.FONT_SMALL)
         self.btn_investigate = Button((440, app.size[1] - 84, 400, 56), "Điều tra", self._investigate_prompt,
                                       primary=True)
 
@@ -68,7 +93,11 @@ class WorldMapScene(Scene):
     def on_enter(self):
         self.app.chapter_id = self.cid
         self._load_state()
-        if not self.app.settings.get("tutorial_seen"):
+        if self.brief and not self.view_only and self.save.needs_briefing(self.cid):
+            from scenes.dossier import BriefingScene
+
+            self.app.scenes.push(BriefingScene(self.app, self.cid))  # then "Cách chơi" if never seen
+        elif not self.app.settings.get("tutorial_seen"):
             from scenes.tutorial import TutorialScene
 
             self.app.scenes.push(TutorialScene(self.app))  # shown once; reopen from Cài đặt → "Cách chơi"
@@ -124,10 +153,13 @@ class WorldMapScene(Scene):
         run = self.save.view(self.cid)["run"] or {}
         return sorted((run.get("location_attempts") or {}).keys())
 
-    def fragments(self):
+    def fragment_ids(self):
         view = self.save.view(self.cid)
         part = view["record"] if self.view_only else view["run"]
-        return len((part or {}).get("fragments") or [])
+        return list((part or {}).get("fragments") or [])
+
+    def fragments(self):
+        return len(self.fragment_ids())
 
     def timeline_available(self):
         return not self.view_only and unlocks.timeline_available(self.chapter, self.completed_ids())
@@ -178,6 +210,16 @@ class WorldMapScene(Scene):
         self.app.play("click")
         self.app.scenes.push(TimelineScene(self.app, self.cid))
 
+    def open_dossier(self):
+        """"Hồ sơ (J)": the dossier of this chapter (also in view-only mode: it then shows the record)."""
+        from scenes.dossier import DossierScene
+
+        self.pending_node = None
+        self.player.path = []
+        self.app.play("click")
+        self.app.scenes.push(DossierScene(self.app, self.cid, self.completed_ids(), self.attempted_ids(),
+                                          self.fragment_ids()))
+
     def open_quest(self, location_id):
         from scenes.quest import QuestScene
 
@@ -209,8 +251,8 @@ class WorldMapScene(Scene):
 
     def click_world(self, world_pos):
         """Click/tap on the map: a node -> walk there and open it on arrival; land or near-coast sea -> walk;
-        sea more than 3 cells from land -> toast only (AC 11)."""
-        node = self.nodes.hit(world_pos)
+        sea more than 3 cells from land -> toast only (AC 11). Clicking a node's NPC counts as clicking the node."""
+        node = self.nodes.hit(world_pos) or self.npcs.hit(world_pos)
         self.cam_focus = None
         if node is not None:
             if self._dist(node.pos, self.player.pos) <= INTERACT_RADIUS:
@@ -247,7 +289,7 @@ class WorldMapScene(Scene):
             if not self.modal.open:
                 self.modal = None
             return
-        for btn in (self.btn_timeline, self.btn_menu):
+        for btn in (self.btn_dossier, self.btn_timeline, self.btn_menu):
             if btn.handle(ev):
                 if not btn.enabled and ev.kind == inp.POINTER_UP:
                     self.open_timeline()  # explains why it is disabled
@@ -259,6 +301,8 @@ class WorldMapScene(Scene):
                 self.go_menu()
             elif ev.is_("timeline"):
                 self.open_timeline()
+            elif ev.is_("dossier"):
+                self.open_dossier()
             elif ev.is_("interact") and self.prompt_node is not None:
                 self.cam_focus = None
                 self.interact(self.prompt_node)
@@ -301,6 +345,9 @@ class WorldMapScene(Scene):
             if self._dist((cx, cy), self.player.pos) > 600:
                 node = None
         self.prompt_node = node
+        self.npcs.update(dt, self.player.pos, node)  # that node's NPC turns to the player ...
+        if node is not None and not self.player.moving:
+            self.player.face_towards(self.npcs.spot(node.id))  # ... and the player turns to the NPC
         if self.pending_node is not None and node is self.pending_node:
             self.interact(node)
         elif self.pending_node is not None and not self.player.path:
@@ -313,8 +360,11 @@ class WorldMapScene(Scene):
                 sx, sy = self.camera.to_screen(p)
                 pygame.draw.circle(surf, theme.ACCENT, (int(sx), int(sy)), 6, 2)
         self.nodes.draw(surf, self.camera, self.app.time, self.hover_node, labels=False)
+        # NPCs y-sorted around the player (feet above the player's feet are drawn behind it)
+        self.npcs.draw(surf, self.camera, self.app.time, split_y=self.player.y, front=False)
         self.player.draw(surf, self.camera)
-        self.nodes.draw_labels(surf, self.camera, self.hover_node)  # above the player sprite
+        self.npcs.draw(surf, self.camera, self.app.time, split_y=self.player.y, front=True)
+        self.nodes.draw_labels(surf, self.camera, self.hover_node)  # above the sprites
         self._draw_hud(surf)
         if self.modal is not None:
             self.modal.draw(surf)
@@ -339,13 +389,23 @@ class WorldMapScene(Scene):
         draw_icon(surf, "fragment", (pill_rect.x + 16, pill_rect.centery), 22, theme.ACCENT)
         text.draw(surf, frag_str, (pill_rect.x + 32, pill_rect.centery),
                   theme.FONT_BODY, theme.TEXT, anchor="midleft")
-        badge = draw_badge(surf, self.app.session.badge, (self.btn_timeline.rect.left - 16, 14))
+        # Mode badge: its own row just under the top bar, right-aligned with "Menu", so it never shares space with
+        # the chapter title or "Mảnh ghép" (a long title leaves too little room in the bar, e.g. chapter 2);
+        # a long display name is cut with "…" (names may be 50 characters long).
+        label = text.ellipsize(self.app.session.badge, BADGE_MAX_W - BADGE_PAD, theme.FONT_SMALL, "bold")
+        badge = draw_badge(surf, label, (self.btn_menu.rect.right, TOPBAR_H + 8))
+        unsynced = None
         if self.save.show_unsynced:
-            draw_icon(surf, "unsynced", (badge.left - 18, badge.centery), 20, theme.DANGER_TEXT)
+            unsynced = pygame.Rect(0, 0, 20, 20)
+            unsynced.center = (badge.left - 18, badge.centery)
+            draw_icon(surf, "unsynced", unsynced.center, 20, theme.DANGER_TEXT)
+        self.btn_dossier.rect = dossier_rect(pill_rect, self.btn_timeline.rect)
+        self.hud_rects = {"pill": pill_rect, "badge": badge, "unsynced": unsynced, "dossier": self.btn_dossier.rect}
+        self.btn_dossier.draw(surf)
         self.btn_timeline.draw(surf)
         self.btn_menu.draw(surf)
         if self.btn_timeline.hovered and self.btn_timeline.tooltip:
-            draw_tooltip(surf, self.btn_timeline.tooltip, (self.btn_timeline.rect.centerx, TOPBAR_H + 36))
+            draw_tooltip(surf, self.btn_timeline.tooltip, (self.btn_timeline.rect.centerx, badge.bottom + 40))
         # minimap
         mm = self.minimap_rect
         if self.cam_focus is not None:
@@ -386,6 +446,6 @@ class WorldMapScene(Scene):
             if self.cam_focus is not None:
                 hint = "Đang xem bản đồ · Nhấn C, Space hoặc nhấp vào bản đồ để về nhân vật"
             else:
-                hint = "WASD/mũi tên để đi, nhấp chuột hoặc chạm để di chuyển, E/Enter để điều tra"
+                hint = "WASD/mũi tên để đi, nhấp chuột hoặc chạm để di chuyển, E/Enter để điều tra · J: hồ sơ"
             text.draw_outlined(surf, hint, (16, h - 34), theme.FONT_SMALL, theme.TEXT, theme.MAP_LABEL_OUTLINE,
                                anchor="topleft", width=1)

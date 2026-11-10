@@ -479,3 +479,54 @@ def test_view_filters_ids_without_mutating(content):
     sm.data["review"] = {"session": 1, "items": [{"question_id": "q_gone", "box": 1, "last_seen_session": 0, "wrong_count": 1}]}
     assert sm.review_view() == {"session": 1, "items": []}
     assert len(sm.review["items"]) == 1
+
+
+def test_active_time_written_every_30_s_without_trigger(content):
+    """L3: a browser refresh loses at most ACTIVE_TIME_WRITE_S of play time (no write on every frame)."""
+    from core.save import ACTIVE_TIME_WRITE_S
+
+    storage = MemStorage()
+    sm = make_save(content, storage)
+    sm.ensure_run(CH1)
+    writes = []
+    real = storage.set
+    storage.set = lambda k, v: writes.append(k) or real(k, v)
+    for _ in range(int(ACTIVE_TIME_WRITE_S * 60) - 60):   # 29 s at 60 fps: nothing written yet
+        sm.add_active_time(CH1, 1 / 60.0)
+    assert writes == []
+    for _ in range(120):
+        sm.add_active_time(CH1, 1 / 60.0)
+    assert len(writes) == 1
+    again = make_save(content, storage)   # reload without any trigger (browser refresh)
+    assert again.run(CH1)["active_time_s"] >= ACTIVE_TIME_WRITE_S - 0.1
+
+
+# ---------------------------------------------------------------- mission briefing ("Nhận nhiệm vụ")
+
+def test_briefing_flag_persists(content):
+    storage = MemStorage()
+    sm = make_save(content, storage)
+    assert sm.needs_briefing(CH1) and sm.needs_briefing(CH2)
+    sm.mark_briefed(CH1)
+    sm.mark_briefed(CH1)
+    assert sm.data["briefed_chapters"] == [CH1]
+    assert not sm.needs_briefing(CH1) and sm.needs_briefing(CH2)
+    again = make_save(content, storage)
+    assert not again.needs_briefing(CH1) and again.needs_briefing(CH2)
+
+
+def test_briefing_old_save_without_key(content):
+    doc = {"version": 1, "owner": "guest", "chapters": {}, "review": {"session": 0, "items": []},
+           "dirty_chapters": []}
+    sm = make_save(content, MemStorage({save_key("guest"): json.dumps(doc)}))
+    assert sm.data["briefed_chapters"] == []
+    assert sm.needs_briefing(CH1)
+
+
+def test_briefing_skipped_once_chapter_has_progress(content):
+    sm = make_save(content)
+    sm.ensure_run(CH1)
+    assert sm.needs_briefing(CH1)  # an empty run alone is not progress
+    sm.complete_location(CH1, "l1_dai_la", {"q1_dai_la_931": {"correct": True, "attempts": 1, "hint_used": False}})
+    assert sm.record(CH1) is not None
+    assert not sm.needs_briefing(CH1)

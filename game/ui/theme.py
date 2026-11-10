@@ -57,6 +57,7 @@ TEXT_PAIRS = [
     (SUCCESS_TEXT, PANEL),
     (DANGER_TEXT, PANEL),
     (TEXT, PANEL_LIGHT),
+    (ACCENT, PANEL_LIGHT),            # event card dates (quest cards, Hồ sơ điều tra)
     (TEXT, BUTTON),
     (TEXT, BUTTON_HOVER),
     (TEXT_DARK, ACCENT),

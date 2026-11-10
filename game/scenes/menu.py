@@ -87,7 +87,7 @@ class MenuScene(Scene):
 
     def _continue(self):
         self._click()
-        self.app.open_chapter(continue_target(self.app))
+        self.app.open_chapter(continue_target(self.app), brief=True)
 
     def _chapters(self):
         from scenes.chapter_select import ChapterSelectScene

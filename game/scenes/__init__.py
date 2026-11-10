@@ -157,14 +157,15 @@ class App:
         self.chapter_id = None
         self.scenes.reset(MenuScene(self))
 
-    def open_chapter(self, chapter_id):
-        """Menu at the bottom, the chapter's world map on top."""
+    def open_chapter(self, chapter_id, brief=False):
+        """Menu at the bottom, the chapter's world map on top. brief=True (the UI entry points: Chọn chương,
+        "Chơi tiếp", "Chương tiếp theo"): the first visit shows the "Nhiệm vụ" briefing."""
         from scenes.menu import MenuScene
         from scenes.world_map import WorldMapScene
 
         self.chapter_id = chapter_id
         self.last_chapter = chapter_id
-        self.scenes.reset(MenuScene(self), WorldMapScene(self, chapter_id))
+        self.scenes.reset(MenuScene(self), WorldMapScene(self, chapter_id, brief=brief))
 
     # ------------------------------------------------------------------ frame
 

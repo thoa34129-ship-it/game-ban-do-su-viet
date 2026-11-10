@@ -67,12 +67,40 @@ def test_every_event_has_two_non_web_sources(client):
 
 def test_filtered_reads(client):
     events = client.get("/api/content/events", params={"chapter_id": "ch2_nguyen_mong_3"}).json()
-    assert len(events) == 6
+    assert len(events) == 10
     assert events == sorted(events, key=lambda e: (e["sort_key"], e["id"]))
     questions = client.get("/api/content/questions", params={"chapter_id": "ch3_lam_son"}).json()
     assert len(questions) == 7 and all(q["chapter_id"] == "ch3_lam_son" for q in questions)
     characters = client.get("/api/content/characters").json()
     assert characters == sorted(characters, key=lambda c: c["id"])
+
+
+NEW_EVENTS = (
+    "ev_938_ngo_quyen_ban_ke", "ev_938_luu_cung_rut_quan",
+    "ev_1284_hoi_nghi_dien_hong", "ev_1285_nguyen_xam_luoc_lan_hai",
+    "ev_1285_chuong_duong_thang_long", "ev_1285_toa_do_tu_tran",
+    "ev_1425_tan_binh_thuan_hoa", "ev_1426_ba_dao_ra_bac",
+)
+
+
+def test_thirty_events_keep_timeline_and_scores(client):
+    """30 events (10 per chapter); the 8 added ones stay off the timeline, so scores and stars do not move."""
+    timeline = {"ch1_bach_dang_938": 6, "ch2_nguyen_mong_3": 5, "ch3_lam_son": 8}
+    questions = {"ch1_bach_dang_938": 6, "ch2_nguyen_mong_3": 6, "ch3_lam_son": 7}
+    max_score = {"ch1_bach_dang_938": 1100, "ch2_nguyen_mong_3": 1100, "ch3_lam_son": 1200}
+    total = 0
+    for cid in timeline:
+        ch = client.get(f"/api/content/chapters/{cid}").json()
+        assert ch["event_count"] == 10, cid
+        assert len(ch["timeline_event_ids"]) == timeline[cid], cid
+        assert ch["question_count"] == questions[cid], cid
+        assert ch["max_score"] == max_score[cid], cid
+        total += ch["event_count"]
+    assert total == 30
+    events = {e["id"]: e for e in client.get("/api/content/events").json()}
+    assert len(events) == 30
+    for eid in NEW_EVENTS:
+        assert events[eid]["in_timeline"] is False, eid
 
 
 def test_health(client):

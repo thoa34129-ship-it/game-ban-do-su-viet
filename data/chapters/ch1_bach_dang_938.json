@@ -176,7 +176,7 @@
         "year": 931,
         "sort_key": 93100,
         "date_label": "Năm 931",
-        "title": "Dương Đình Nghệ đánh đuổi quân Nam Hán, làm chủ thành Đại La",
+        "title": "Dương Đình Nghệ làm chủ thành Đại La",
         "summary": "Năm 931, Dương Đình Nghệ, một tướng cũ của họ Khúc người Ái Châu, đem quân đánh đuổi quân Nam Hán khỏi thành Đại La, giành lại quyền tự chủ và tự xưng Tiết độ sứ Tĩnh Hải quân.",
         "character_ids": ["duong_dinh_nghe"],
         "in_timeline": true,
@@ -195,7 +195,7 @@
         "year": 937,
         "sort_key": 93700,
         "date_label": "Năm 937",
-        "title": "Kiều Công Tiễn giết Dương Đình Nghệ, đoạt quyền",
+        "title": "Kiều Công Tiễn giết Dương Đình Nghệ",
         "summary": "Năm 937, nha tướng Kiều Công Tiễn giết Dương Đình Nghệ để đoạt chức Tiết độ sứ. Hành động phản chủ này khiến nhiều hào kiệt bất bình và đẩy Tĩnh Hải quân vào cảnh rối ren.",
         "character_ids": ["kieu_cong_tien", "duong_dinh_nghe"],
         "in_timeline": true,
@@ -231,7 +231,7 @@
         "year": 938,
         "sort_key": 93801,
         "date_label": "Năm 938",
-        "title": "Ngô Quyền từ Ái Châu kéo quân ra Bắc, giết Kiều Công Tiễn",
+        "title": "Ngô Quyền ra Bắc, giết Kiều Công Tiễn",
         "summary": "Ngô Quyền, con rể và tướng cũ của Dương Đình Nghệ, tập hợp hào kiệt rồi từ Ái Châu kéo quân ra Bắc. Kiều Công Tiễn bị cô lập, chưa kịp nhận viện binh Nam Hán thì đã bị Ngô Quyền giết ở thành Đại La.",
         "character_ids": ["ngo_quyen", "kieu_cong_tien"],
         "in_timeline": true,
@@ -268,7 +268,7 @@
         "year": 938,
         "sort_key": 93802,
         "date_label": "Cuối năm 938",
-        "title": "Ngô Quyền cho đóng cọc gỗ đầu bịt sắt ở cửa sông Bạch Đằng",
+        "title": "Đóng cọc bịt sắt ở cửa sông Bạch Đằng",
         "summary": "Biết thủy quân Nam Hán sẽ vào cửa sông Bạch Đằng, Ngô Quyền sai quân đóng cọc lớn vạt nhọn, đầu bịt sắt xuống lòng sông. Khi nước triều lên, bãi cọc bị nước che khuất, tạo thành cái bẫy chờ thuyền giặc.",
         "character_ids": ["ngo_quyen"],
         "in_timeline": true,
@@ -286,7 +286,7 @@
         "year": 938,
         "sort_key": 93803,
         "date_label": "Cuối năm 938",
-        "title": "Trận Bạch Đằng: lợi dụng thủy triều, đại phá quân Nam Hán",
+        "title": "Trận Bạch Đằng: đại phá quân Nam Hán",
         "summary": "Quân Việt dùng thuyền nhẹ nhử thủy quân Nam Hán vào sâu trong sông lúc triều lên. Khi nước triều rút, thuyền lớn của giặc mắc vào bãi cọc, bị đâm thủng và bị đánh tan; quá nửa quân Nam Hán chết đuối, Lưu Hoằng Tháo tử trận. Chiến thắng này chấm dứt thời kỳ Bắc thuộc.",
         "character_ids": ["ngo_quyen", "luu_hoang_thao", "luu_cung"],
         "in_timeline": true,
@@ -316,6 +316,43 @@
           {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
         ],
         "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (mục sau trận đánh) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_938_ngo_quyen_ban_ke",
+        "revealed_by_location_id": "l1_cua_bien",
+        "location_id": null,
+        "year": 938,
+        "sort_key": 93802,
+        "date_label": "Năm 938",
+        "title": "Ngô Quyền bàn kế đánh thủy quân Nam Hán",
+        "summary": "Nghe tin Lưu Hoằng Tháo sắp đem thủy quân sang, Ngô Quyền bàn với các tướng rằng quân giặc vượt biển từ xa tới đã mỏi mệt, lại mất Kiều Công Tiễn làm nội ứng, nên ta có thể chặn đánh. Ông chủ trương đón giặc ở cửa sông Bạch Đằng, dùng bãi cọc và con nước thủy triều để phá những chiến thuyền lớn của chúng.",
+        "character_ids": ["ngo_quyen", "luu_hoang_thao"],
+        "in_timeline": false,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (lời bàn của Ngô Quyền với các tướng) – chưa đối chiếu bản in.",
+        "verified": false
+      },
+      {
+        "id": "ev_938_luu_cung_rut_quan",
+        "revealed_by_location_id": "l1_bach_dang",
+        "location_id": null,
+        "year": 938,
+        "sort_key": 93804,
+        "date_label": "Cuối năm 938",
+        "title": "Vua Nam Hán nghe tin bại trận, rút quân về nước",
+        "summary": "Lưu Cung đem quân đóng ở vùng biên giới để tiếp ứng cho con. Khi nghe tin thủy quân tan vỡ trên sông Bạch Đằng và Lưu Hoằng Tháo đã tử trận, ông đau xót thu nhặt số quân còn lại rồi rút về nước. Ý đồ đánh chiếm Tĩnh Hải quân của nhà Nam Hán thất bại hoàn toàn.",
+        "character_ids": ["luu_cung", "luu_hoang_thao"],
+        "in_timeline": false,
+        "sources": [
+          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
+          {"source_id": "viet_su_luoc", "locator": "Quyển I"},
+          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+        ],
+        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (Lưu Cung thu quân về nước) – chưa đối chiếu bản in.",
         "verified": false
       }
     ],
@@ -379,14 +416,14 @@
         "type": "order",
         "prompt": "Sắp xếp các sự kiện sau theo đúng trình tự thời gian.",
         "options": [
-          "Ngô Quyền xưng vương, đóng đô ở Cổ Loa",
+          "Ngô Quyền kéo quân ra Bắc, giết Kiều Công Tiễn",
           "Dương Đình Nghệ làm chủ thành Đại La",
           "Trận Bạch Đằng đại phá quân Nam Hán",
           "Kiều Công Tiễn giết Dương Đình Nghệ"
         ],
-        "answer": [1, 3, 2, 0],
-        "hint": "Bắt đầu từ năm 931 và kết thúc vào năm 939.",
-        "explanation": "931: Dương Đình Nghệ làm chủ Đại La; 937: Kiều Công Tiễn giết Dương Đình Nghệ; 938: trận Bạch Đằng; 939: Ngô Quyền xưng vương ở Cổ Loa.",
+        "answer": [1, 3, 0, 2],
+        "hint": "Bắt đầu từ năm 931; hai sự kiện cuối cùng cùng xảy ra năm 938.",
+        "explanation": "931: Dương Đình Nghệ làm chủ Đại La; 937: Kiều Công Tiễn giết ông; 938: Ngô Quyền ra Bắc trị tội Kiều Công Tiễn, rồi cuối năm đại phá quân Nam Hán.",
         "difficulty": 2,
         "position": 1
       },

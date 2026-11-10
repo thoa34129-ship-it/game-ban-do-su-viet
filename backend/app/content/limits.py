@@ -66,6 +66,9 @@ LISTS: dict[str, tuple[int, int]] = {
 # Minimum number of sources per event in the /data files (schema minItems).
 FILE_EVENT_MIN_SOURCES = 2
 
+# (min, max) events per chapter, E-COUNTS (semantic rule; the JSON Schema has no chapter-level counts).
+CHAPTER_EVENTS: tuple[int, int] = (6, 12)
+
 # Inclusive (min, max) numeric ranges. start_year <= end_year is checked separately.
 RANGES: dict[str, tuple[float, float]] = {
     "year": (-3000, 2100),

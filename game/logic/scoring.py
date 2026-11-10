@@ -53,10 +53,12 @@ def max_score(scored_questions):
 
 
 def stars(score, max_score_value):
+    """3 stars from 90% of the maximum OR from the maximum without speed points (every question right on the
+    1st try without hints + a perfect timeline is 3 stars at any speed); 2 from 70%, 1 from 50%."""
     if max_score_value <= 0:
         return 0
     ratio = score / max_score_value
-    if ratio >= 0.90:
+    if ratio >= 0.90 or (max_score_value > SPEED_MAX and score >= max_score_value - SPEED_MAX):
         return 3
     if ratio >= 0.70:
         return 2

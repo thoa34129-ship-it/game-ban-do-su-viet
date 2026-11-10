@@ -15,6 +15,7 @@ from net.api import GameApi
 from net.offline_client import OfflineApiClient
 from scenes import App
 from scenes.chapter_select import ChapterSelectScene
+from scenes.dossier import BriefingScene, DossierScene
 from scenes.leaderboard import OFFLINE_TEXT, LeaderboardScene
 from scenes.menu import MenuScene, chapter_records
 from scenes.merge_prompt import MergePromptScene
@@ -29,8 +30,9 @@ from scenes.stats import StatsScene
 from scenes.timeline import TimelineScene
 from scenes.tutorial import STEPS as TUTORIAL_STEPS
 from scenes.tutorial import TutorialScene
-from scenes.world_map import CANT_REACH, WorldMapScene
+from scenes.world_map import CANT_REACH, TOPBAR_H, WorldMapScene, dossier_rect
 from ui import theme
+from world.nodes import INTERACT_RADIUS
 
 CH1 = "ch1_bach_dang_938"
 CH2 = "ch2_nguyen_mong_3"
@@ -131,6 +133,8 @@ SCENES = {
     "settings": lambda app: SettingsScene(app),
     "merge_prompt": lambda app: MergePromptScene(app, _FakeFlow()),
     "sources": lambda app: SourcesScene(app),
+    "dossier": lambda app: DossierScene(app, CH1, [], [], []),
+    "briefing": lambda app: BriefingScene(app, CH1),
 }
 
 
@@ -383,7 +387,8 @@ def test_fail_screen_lists_wrong_answers_and_reload_keeps_state(screen):
     _answer_all(app, quest, fail_first=True)
     assert quest.state == FAILED
     run_frames(app, 3)  # draws the fail screen
-    assert quest._subtitle().endswith("[Chưa đủ chứng cứ]")
+    assert quest._subtitle().endswith("Chưa đủ chứng cứ")
+    assert quest._steps()[-1] == ("Chưa đủ chứng cứ", "current")
     assert correct_answer_text(q) == q.options[q.answer]
     assert [b.label for b in quest.fail_focus.buttons] == ["Đọc lại tư liệu (Enter)", "Về bản đồ (Esc)"]
     quest.btn_map.activate()
@@ -397,6 +402,33 @@ def test_fail_screen_lists_wrong_answers_and_reload_keeps_state(screen):
     assert wm2.attempted_ids() == ["l1_dai_la"] and wm2.nodes.by_id["l1_dai_la"].state == unlocks.ATTEMPTED
     assert again.session.save.run(CH1)["answers"][q.id]["correct"] is False
     assert again.session.save.run(CH1)["fragments"] == []
+
+
+def test_quest_step_indicator_highlights_by_colour(app):
+    """No brackets: the current step is drawn in theme.ACCENT (on a pill), done steps in TEXT, later ones muted."""
+    from scenes.quest import DIALOGUE, STEP_POS, draw_steps, step_style
+
+    app.open_chapter(CH1)
+    run_frames(app, 2)
+    quest = QuestScene(app, CH1, "l1_dai_la")
+    app.scenes.push(quest)
+    run_frames(app, 2)
+    labels = ["Hội thoại", "Tư liệu", "Câu hỏi", "Phần thưởng"]
+    assert step_style("current")[0] == theme.ACCENT
+    assert (step_style("done")[0], step_style("todo")[0]) == (theme.TEXT, theme.TEXT_MUTED)
+    for state, cur in ((DIALOGUE, 0), (DOCUMENTS, 1), (EVENTS, 1), (QUESTION, 2), (REWARD, 3)):
+        quest.state = state
+        sub = quest._subtitle()
+        assert "[" not in sub and "]" not in sub and sub == " · ".join(labels)
+        steps = quest._steps()
+        assert [s for _, s in steps] == ["done"] * cur + ["current"] + ["todo"] * (3 - cur)
+        surf = pygame.Surface((1280, 720))
+        rects = draw_steps(surf, steps)
+        assert rects[0].x == STEP_POS[0] and rects[-1].right < 800
+        for i, rect in enumerate(rects):
+            accent = any(surf.get_at((x, y))[:3] == theme.ACCENT for x in range(rect.left, rect.right)
+                         for y in range(rect.top, rect.bottom))
+            assert accent is (i == cur), (state, i)
 
 
 def test_tutorial_shown_once_and_reopenable(screen):
@@ -581,3 +613,151 @@ def test_wrong_answer_enters_review_and_review_session(app):
     assert review.finished
     item = next(it for it in save.review["items"] if it["question_id"] == qid)
     assert item["box"] == 2
+
+
+@pytest.mark.parametrize("cid", [CH1, CH2, "ch3_lam_son"])
+def test_world_map_npcs_clickable_and_animate(app, cid):
+    app.open_chapter(cid)
+    run_frames(app, 10)
+    wm = app.scenes.top
+    assert isinstance(wm, WorldMapScene)
+    assert len(wm.npcs.spots) == len(wm.chapter.locations)
+    assert set(wm.npcs.by_id) == {loc.id for loc in wm.chapter.locations}
+    spot = next(s for s in wm.npcs.spots if s.node.state == unlocks.AVAILABLE)
+    assert wm.nodes.hit(spot.rect.center) is None  # the click lands on the NPC, not on the node marker
+    near = wm._dist(spot.node.pos, wm.player.pos) <= INTERACT_RADIUS
+    assert wm.click_world(spot.rect.center) is True
+    if near:
+        run_frames(app, 1)  # scene operations apply on the next step
+        assert isinstance(app.scenes.top, QuestScene)
+        app.scenes.pop()
+        run_frames(app, 5)
+    else:
+        assert wm.pending_node is spot.node
+    events = [key(pygame.K_d)] * 10 + [click((640, 400))] + [[]] * 19
+    run_frames(app, 30, events)
+    assert app.scenes.top is not None
+
+
+# ---------------------------------------------------------------- HUD badge (U1) and timed quest states (L2)
+
+LONG_NAME = "Nguyễn Phan Hoàng Phú Trần Thị Minh Khai Lớp 10A1B"   # 50 characters, the display_name limit
+
+
+@pytest.mark.parametrize("cid", [CH1, CH2, "ch3_lam_son"])
+@pytest.mark.parametrize("mode,user,unsynced", [
+    ("account", {"id": 1, "display_name": LONG_NAME}, False),
+    ("account", {"id": 1, "display_name": LONG_NAME}, True),
+    ("account", {"id": 1, "display_name": "Nguyễn An"}, False),
+    ("guest", None, False),
+    ("offline", None, False),
+    ("offline", None, True),
+])
+def test_hud_badge_never_overlaps(app, cid, mode, user, unsynced):
+    from ui import text as ui_text, theme as ui_theme
+
+    assert len(LONG_NAME) == 50
+    session = app.session
+    session.mode, session.user = mode, user
+    if mode == "offline" and user is None:
+        session.save.display_name = LONG_NAME if unsynced else None
+    app.open_chapter(cid)
+    run_frames(app, 3)
+    wm = app.scenes.top
+    if unsynced:
+        session.save.data["dirty_chapters"] = [cid]
+        session.save.sync_failed = True
+    surf = pygame.Surface((1280, 720))
+    wm.draw(surf)
+    hud = wm.hud_rects
+    badge, pill = hud["badge"], hud["pill"]
+    title = pygame.Rect(16, 6, ui_text.text_width(wm.chapter.title, ui_theme.FONT_BODY, "bold"), 56)
+    blocked = [pill, title, wm.btn_timeline.rect, wm.btn_menu.rect, wm.minimap_rect, wm.btn_dossier.rect]
+    for rect in filter(None, (badge, hud["unsynced"])):
+        assert surf.get_rect().contains(rect)
+        for other in blocked:
+            assert not rect.colliderect(other), (cid, mode, rect, other)
+    assert badge.w <= 360
+
+
+@pytest.mark.parametrize("cid", [CH1, CH2, "ch3_lam_son"])
+@pytest.mark.parametrize("all_fragments", [False, True])
+@pytest.mark.parametrize("mode,user,unsynced", [
+    ("account", {"id": 1, "display_name": LONG_NAME}, True),
+    ("offline", None, False),
+])
+def test_hud_dossier_button_never_overlaps(app, cid, all_fragments, mode, user, unsynced):
+    from ui import text as ui_text, theme as ui_theme
+
+    session = app.session
+    session.mode, session.user = mode, user
+    app.open_chapter(cid)
+    run_frames(app, 3)
+    wm = app.scenes.top
+    assert isinstance(wm, WorldMapScene)
+    if all_fragments:
+        session.save.run(cid)["fragments"] = [loc.fragment.id for loc in wm.chapter.locations]
+    if unsynced:
+        session.save.data["dirty_chapters"] = [cid]
+        session.save.sync_failed = True
+    surf = pygame.Surface((1280, 720))
+    wm.draw(surf)
+    hud = wm.hud_rects
+    rect = wm.btn_dossier.rect
+    assert hud["dossier"] == rect
+    assert surf.get_rect().contains(rect)
+    title_w = max(ui_text.text_width(wm.chapter.title, ui_theme.FONT_BODY, "bold"),
+                  ui_text.text_width(wm.chapter.period_label, ui_theme.FONT_SMALL))
+    title = pygame.Rect(16, 6, title_w, 56)
+    blocked = [hud["pill"], title, wm.btn_timeline.rect, wm.btn_menu.rect, wm.minimap_rect, hud["badge"],
+               hud["unsynced"]]
+    for other in filter(None, blocked):
+        assert not rect.colliderect(other), (cid, mode, all_fragments, rect, other)
+    assert rect.bottom <= TOPBAR_H or rect.top >= TOPBAR_H
+    assert rect.h >= 44 and rect.w >= 100   # touch target
+
+
+def test_dossier_rect_fallback():
+    timeline = pygame.Rect(850, 8, 220, 48)
+    assert dossier_rect(pygame.Rect(400, 14, 440, 36), timeline) == pygame.Rect(16, TOPBAR_H + 8, 112, 44)
+    inbar = dossier_rect(pygame.Rect(300, 14, 300, 36), timeline)
+    assert inbar.right + 8 == timeline.x and inbar.y == 8 and inbar.bottom <= TOPBAR_H
+
+
+def test_timeline_submit_label(app):
+    from scenes.timeline import SUBMIT_LABEL
+
+    save = app.session.save
+    chapter = app.session.content.chapter(CH1)
+    app.chapter_id = CH1
+    save.ensure_run(CH1)
+    for loc in chapter.locations:
+        save.complete_location(CH1, loc.id, {q: {"correct": True, "attempts": 1, "hint_used": False}
+                                             for q in loc.question_ids})
+    tls = TimelineScene(app, CH1)
+    app.scenes.reset(MenuScene(app), tls)
+    run_frames(app, 2)
+    assert SUBMIT_LABEL == "Nộp kết luận"
+    assert tls.btn_check.label == "Nộp kết luận (điền đủ 6 ô)" and not tls.btn_check.enabled
+    for i, eid in enumerate(tl.correct_order(tls.ids, tls.sort_keys)):
+        tls.place(eid, i)
+    run_frames(app, 1)
+    assert tls.btn_check.enabled and tls.btn_check.label == "Nộp kết luận"
+
+
+def test_quest_reading_is_not_timed(app):
+    from scenes.quest import DIALOGUE, DOCUMENTS, EVENTS, FAILED, QUESTION, REWARD, QuestScene
+
+    app.open_chapter(CH1)
+    run_frames(app, 3)
+    quest = QuestScene(app, CH1, "l1_dai_la")
+    app.scenes.push(quest)
+    run_frames(app, 1)
+    run = app.session.save.run(CH1)
+    for state, timed in ((DIALOGUE, False), (DOCUMENTS, False), (EVENTS, False), (QUESTION, True),
+                         (REWARD, False), (FAILED, False)):
+        quest.state = state
+        before = run["active_time_s"]
+        run_frames(app, 10)
+        assert quest.counts_active_time() is timed, state
+        assert (run["active_time_s"] > before) is timed, state

@@ -78,9 +78,9 @@ def test_event_create_update_delete(admin):
     assert created["chapter_id"] == CH2 and created["character_ids"] == ["thoat_hoan", "o_ma_nhi"]
     after_create = _etag(admin)
     assert after_create != before
-    assert len(admin.get("/api/admin/events", params={"chapter_id": CH2}).json()) == 7
+    assert len(admin.get("/api/admin/events", params={"chapter_id": CH2}).json()) == 11
     ch2 = admin.get(f"/api/content/chapters/{CH2}").json()
-    assert ch2["event_count"] == 7
+    assert ch2["event_count"] == 11
     assert EXTRA in next(loc for loc in ch2["locations"] if loc["id"] == "l2_thang_long")["reveals_event_ids"]
 
     resp = admin.put(f"/api/admin/events/{EXTRA}", json=event_body(title="Đã sửa tiêu đề", character_ids=["o_ma_nhi"]))
@@ -232,7 +232,7 @@ def test_import_dry_run_changes_nothing(admin):
     assert data["deleted"] == {"locations": 0, "events": 0, "questions": 0}
     assert all(i["level"] == "warning" for i in data["issues"])
     assert _etag(admin) == before
-    assert len(admin.get("/api/admin/events", params={"chapter_id": CH2}).json()) == 6
+    assert len(admin.get("/api/admin/events", params={"chapter_id": CH2}).json()) == 10
 
 
 def test_import_replaces_child_set_and_keeps_globals(admin):
@@ -245,7 +245,7 @@ def test_import_replaces_child_set_and_keeps_globals(admin):
     resp = admin.post("/api/admin/import", json=body)
     assert resp.status_code == 200, resp.text
     assert resp.json()["created"]["events"] == 1 and resp.json()["updated"]["sources"] == 1
-    assert len(admin.get("/api/admin/events", params={"chapter_id": CH2}).json()) == 7
+    assert len(admin.get("/api/admin/events", params={"chapter_id": CH2}).json()) == 11
     src = {s["id"]: s for s in admin.get("/api/content/sources").json()}
     assert src["wiki_vi"]["note"] == "Ghi chú cập nhật qua nhập tệp" and len(src) == len(sources)
 

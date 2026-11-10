@@ -37,6 +37,17 @@ def text_width(text, size=theme.FONT_BODY, weight="regular"):
     return font(size, weight).size(text)[0]
 
 
+def ellipsize(text, width, size=theme.FONT_BODY, weight="regular", mark="…"):
+    """`text` unchanged if it fits in `width` px, else cut at the end and ended with `mark` so it fits."""
+    f = font(size, weight)
+    if f.size(text)[0] <= width:
+        return text
+    cut = len(text)
+    while cut > 0 and f.size(text[:cut].rstrip() + mark)[0] > width:
+        cut -= 1
+    return text[:cut].rstrip() + mark
+
+
 def _break_word(f, word, width):
     parts = []
     while len(word) > 1 and f.size(word)[0] > width:

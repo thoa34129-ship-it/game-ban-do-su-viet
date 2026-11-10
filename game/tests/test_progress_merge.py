@@ -24,7 +24,7 @@ def _completed_record(content):
     payload = {
         "completed_locations": list(ch.location_ids),
         "fragments": list(ch.fragment_ids),
-        "answers": {"q1_dai_la_931": {"correct": True, "attempts": 1, "hint_used": False}},
+        "answers": {q: {"correct": True, "attempts": 1, "hint_used": False} for q in ch.scored_question_ids},
         "timeline_order": list(ch.timeline_event_ids),
         "completed": True,
         "run": {"score": 1000, "breakdown": {"questions": 500, "timeline": 300, "speed": 200}},
@@ -80,9 +80,19 @@ def test_payload_from_run_unsubmitted(content):
 def test_payload_from_run_submitted(content):
     ch = content.chapter(CH1)
     result = {"score": 900, "breakdown": {"questions": 400, "timeline": 300, "speed": 200}}
-    run = _run(completed_locations=list(ch.location_ids), fragments=list(ch.fragment_ids),
+    answers = {q: {"correct": True, "attempts": 1, "hint_used": False} for q in ch.scored_question_ids}
+    run = _run(completed_locations=list(ch.location_ids), fragments=list(ch.fragment_ids), answers=answers,
                timeline_order=list(ch.timeline_event_ids), submitted=True, result=result)
     p = pm.payload_from_run(run, ch)
     assert p["completed"] is True and p["run"] == result and p["run"] is not result
     rec = pm.merge_chapter_local(None, p, ch)
-    assert rec["completed"] and rec["best_score"] == 900 and rec["stars"] == 2
+    assert rec["completed"] and rec["best_score"] == 900 and rec["stars"] == 3  # 900 = 1100 - speed max (L2)
+
+
+def test_run_of_unfinished_chapter_scores_nothing(content):
+    """L1, same rule as the server: a run counts only once the chapter is completed."""
+    ch = content.chapter(CH1)
+    result = {"score": 1100, "breakdown": {"questions": 600, "timeline": 300, "speed": 200}}
+    p = pm.payload_from_run(_run(completed_locations=["l1_dai_la"], submitted=True, result=result), ch)
+    rec = pm.merge_chapter_local(None, dict(p, completed=True), ch)
+    assert not rec["completed"] and rec["best_score"] == 0 and rec["best_breakdown"] is None

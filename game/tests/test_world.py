@@ -6,10 +6,11 @@ import pytest
 from logic.geo import GridMask, is_land, nearest_land, node_world_pos
 from world.camera import Camera
 from world.map_renderer import MINIMAP_SIZE, MapRenderer, get_world
-from world.nodes import INTERACT_RADIUS, NodeLayer
+from world.nodes import DRAW_RADIUS, INTERACT_RADIUS, NodeLayer
 from world.player import FRAME_H, FRAME_W, Player, frames
 
 CH1 = "ch1_bach_dang_938"
+CHAPTERS = ("ch1_bach_dang_938", "ch2_nguyen_mong_3", "ch3_lam_son")
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -127,3 +128,196 @@ def test_camera_clamped():
     assert (cam.x, cam.y) == (2560 - 1280, 2768 - 720)
     cam.update((1280, 1384), 1 / 60.0)
     assert 0 <= cam.x <= 1280 and 0 <= cam.y <= 2048
+
+
+# ---------------------------------------------------------------- player animation / facing (ui/sprites.py)
+
+
+def _open_mask(cols=60, rows=40):
+    return GridMask.from_rows([[1] * cols for _ in range(rows)])
+
+
+def test_player_keyboard_facing():
+    player = Player((300.0, 300.0), _open_mask())
+    player.update(1 / 60.0, (1, 0))
+    assert player.direction == "right" and player.moving
+    player.update(1 / 60.0, (0, -1))
+    assert player.direction == "up"
+    player.update(1 / 60.0, (1, 0))
+    player.update(1 / 60.0, (1, 1))
+    assert player.direction == "right"  # diagonal keeps the current axis (hysteresis)
+    player.update(1 / 60.0, (-1, 0))
+    assert player.direction == "left"
+
+
+def test_player_path_faces_movement_and_stops(land_mask, projection):
+    from logic.pathfinding import find_path
+
+    a = _coast_point(projection, land_mask, 105.85, 21.03)   # Hà Nội
+    b = (a[0] + 200, a[1])
+    if not is_land(land_mask, *b):
+        b = _coast_point(projection, land_mask, 106.30, 20.95)
+    player = Player(a, land_mask)
+    player.set_path(find_path(land_mask, a, b))
+    seen = set()
+    for _ in range(600):
+        player.update(1 / 60.0)
+        if player.moving:
+            seen.add(player.direction)
+        if not player.path:
+            break
+    assert "right" in seen
+    player.update(1 / 60.0)
+    assert not player.moving and player.frame == 0
+
+
+def test_player_pushing_into_sea_turns_without_moving(projection, land_mask):
+    start = _coast_point(projection, land_mask, 108.22, 16.07)   # Đà Nẵng, sea due east
+    player = Player(start, land_mask)
+    for _ in range(240):
+        player.update(1 / 60.0, (1, 0))
+    player.direction = "up"
+    before = player.pos
+    player.update(1 / 60.0, (1, 0))
+    assert player.pos == before and not player.moving
+    assert player.direction == "right"
+
+
+def test_player_walk_frame_follows_distance_not_frame_rate():
+    a = Player((100.0, 300.0), _open_mask())
+    b = Player((100.0, 300.0), _open_mask())
+    for _ in range(50):
+        a.update(1 / 60.0, (1, 0))
+    for _ in range(25):
+        b.update(1 / 30.0, (1, 0))
+    assert abs(a.walk_dist - b.walk_dist) < 1e-6
+    assert a.frame == b.frame
+
+
+def test_player_idle_advances_only_when_stopped():
+    player = Player((300.0, 300.0), _open_mask())
+    player.update(0.5)
+    assert player.idle_t == pytest.approx(0.5) and not player.moving
+    player.update(1 / 60.0, (1, 0))
+    assert player.idle_t == 0.0 and player.moving
+    player.update(0.25)
+    player.update(0.25)
+    assert player.idle_t == pytest.approx(0.5)
+
+
+def test_player_footsteps_every_60px():
+    steps = []
+    player = Player((100.0, 300.0), _open_mask(), on_step=lambda: steps.append(1))
+    while player.walk_dist < 330:
+        player.update(1 / 60.0, (1, 0))
+    assert len(steps) == 5
+
+
+def test_player_face_towards():
+    player = Player((100.0, 100.0), _open_mask())
+    player.face_towards((140.0, 110.0))
+    assert player.direction == "right"
+    player.face_towards((100.0, 40.0))
+    assert player.direction == "up"
+
+
+# ---------------------------------------------------------------- NPCs on the map (world/npcs.py)
+
+
+def _npc_layer(content, projection, land_mask, cid):
+    from world.npcs import NpcLayer
+
+    nodes = NodeLayer(content.chapter(cid), projection)
+    return nodes, NpcLayer(nodes, land_mask)
+
+
+@pytest.mark.parametrize("cid", CHAPTERS)
+def test_npcs_do_not_cover_markers_or_each_other(content, projection, land_mask, cid):
+    nodes, npcs = _npc_layer(content, projection, land_mask, cid)
+    assert [s.node for s in npcs.spots] == nodes.nodes
+    markers = [pygame.Rect(int(n.pos[0] - DRAW_RADIUS), int(n.pos[1] - DRAW_RADIUS), 2 * DRAW_RADIUS, 2 * DRAW_RADIUS)
+               for n in nodes.nodes]
+    for i, s in enumerate(npcs.spots):
+        assert not any(s.rect.colliderect(m) for m in markers), s.node.id
+        assert not any(s.rect.colliderect(o.rect) for o in npcs.spots[i + 1:]), s.node.id
+    _, again = _npc_layer(content, projection, land_mask, cid)
+    assert [s.feet for s in again.spots] == [s.feet for s in npcs.spots]
+
+
+def test_npc_hit_and_facing(content, projection, land_mask):
+    nodes, npcs = _npc_layer(content, projection, land_mask, CH1)
+    first = npcs.spots[0]
+    assert npcs.hit(first.rect.center) is first.node
+    assert npcs.hit((-1000, -1000)) is None
+    fx, fy = npcs.spot(first.node.id)
+    npcs.update(1 / 60.0, (fx - 30, fy), first.node)
+    assert first.facing == "left"
+    assert all(s.facing == "down" for s in npcs.spots[1:])
+    npcs.update(1 / 60.0, (fx - 30, fy), None)
+    assert first.facing == "down"
+
+
+def test_npc_draw_locked_uses_silhouette(content, projection, land_mask, monkeypatch):
+    from ui import sprites
+
+    nodes, npcs = _npc_layer(content, projection, land_mask, CH1)
+    calls = []
+    real = sprites.silhouette
+    monkeypatch.setattr(sprites, "silhouette", lambda *a, **k: calls.append(a) or real(*a, **k))
+    surf = pygame.Surface((1280, 720))
+    cam = Camera(1280, 720, 4000, 4000)
+    cam.snap(nodes.nodes[0].pos)
+    for n in nodes.nodes:
+        n.state = "locked"
+    npcs.draw(surf, cam, 0.0)
+    assert calls
+    calls.clear()
+    nodes.set_states(content.chapter(CH1).location_ids)
+    npcs.draw(surf, cam, 1.0, split_y=nodes.nodes[0].pos[1], front=False)
+    npcs.draw(surf, cam, 1.0, split_y=nodes.nodes[0].pos[1], front=True)
+    assert not calls
+
+
+# ---------------------------------------------------------------- name labels vs markers (U2)
+
+
+@pytest.fixture(scope="module", params=["configured", "reduced"])
+def scale(request, map_geo, projection):
+    from logic.geo import Projection, build_land_mask
+    from world.map_renderer import REDUCED_K
+
+    proj = projection if request.param == "configured" else Projection(REDUCED_K, projection.lon0, projection.lat0)
+    return proj, build_land_mask(map_geo, proj)
+
+
+@pytest.mark.parametrize("cid", CHAPTERS)
+def test_labels_never_cover_other_markers_or_labels(content, scale, cid):
+    from world.nodes import marker_rect
+    from world.npcs import NpcLayer
+
+    proj, mask = scale
+    nodes = NodeLayer(content.chapter(cid), proj)
+    for layer in (nodes, NpcLayer(nodes, mask).layer):   # before and after the labels move off the NPC sprites
+        labels = {n.id: layer.label_rect(n) for n in layer.nodes}
+        for n in layer.nodes:
+            for m in layer.nodes:
+                if m is not n:
+                    assert not labels[n.id].colliderect(marker_rect(m.pos)), (proj.K, n.id, m.id)
+                    assert not labels[n.id].colliderect(labels[m.id]), (proj.K, n.id, m.id)
+
+
+@pytest.mark.parametrize("cid", CHAPTERS)
+def test_npcs_clear_of_markers_and_other_labels_at_both_scales(content, scale, cid):
+    from world.npcs import NpcLayer
+
+    proj, mask = scale
+    nodes = NodeLayer(content.chapter(cid), proj)
+    npcs = NpcLayer(nodes, mask)
+    markers = [pygame.Rect(int(n.pos[0] - DRAW_RADIUS), int(n.pos[1] - DRAW_RADIUS), 2 * DRAW_RADIUS, 2 * DRAW_RADIUS)
+               for n in nodes.nodes]
+    for i, s in enumerate(npcs.spots):
+        assert not any(s.rect.colliderect(m) for m in markers), (proj.K, s.node.id)
+        assert not any(s.rect.colliderect(o.rect) for o in npcs.spots[i + 1:]), (proj.K, s.node.id)
+        for n in nodes.nodes:
+            if n is not s.node:
+                assert not s.rect.colliderect(nodes.label_rect(n)), (proj.K, s.node.id, n.id)

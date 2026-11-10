@@ -53,21 +53,28 @@ def merge_record(record: dict | None, payload: dict, info: ChapterInfo) -> dict:
 
     locations = sorted((set(rec["completed_locations"]) & loc_set) | {x for x in incoming_locs if x in loc_set})
     fragments = sorted((set(rec["fragments"]) & frag_set) | {x for x in incoming_frags if x in frag_set})
+    # Per question the better answer is kept (equal points: the incoming one), so a worse replay cannot erase the
+    # answers that justify best_score; the run check below recomputes from them (L1).
     answers = {k: dict(v) for k, v in (rec["answers"] or {}).items()}
     for key, value in incoming_answers.items():
         if key in info.question_ids:
-            answers[key] = {
+            new = {
                 "correct": bool(value["correct"]),
                 "attempts": int(value["attempts"]),
                 "hint_used": bool(value["hint_used"]),
             }
+            if scoring.answer_points(new) >= scoring.answer_points(answers.get(key)):
+                answers[key] = new
 
+    # Same for the timeline: a valid full order replaces the stored one unless it scores fewer points.
     timeline = list(rec["timeline_order"]) if rec["timeline_order"] is not None else None
     incoming_tl = payload.get("timeline_order")
     if incoming_tl is not None:
         n = len(info.timeline_event_ids)
         if len(incoming_tl) == n and len(set(incoming_tl)) == n and set(incoming_tl) == info.timeline_event_ids:
-            timeline = list(incoming_tl)
+            if timeline is None or (scoring.timeline_points(incoming_tl, info.sort_keys)
+                                    >= scoring.timeline_points(timeline, info.sort_keys)):
+                timeline = list(incoming_tl)
         else:
             log.info("progress.timeline_rejected chapter=%s", info.id)
 
@@ -77,8 +84,19 @@ def merge_record(record: dict | None, payload: dict, info: ChapterInfo) -> dict:
     best_score = int(rec["best_score"] or 0)
     best_breakdown = dict(rec["best_breakdown"]) if rec["best_breakdown"] else None
     run = payload.get("run")
-    if run is not None:
-        clamped = scoring.clamp_breakdown(run["breakdown"], info.scored_questions)
+    if run is not None and not completed:
+        log.info("progress.run_ignored chapter=%s (chapter not completed)", info.id)
+    elif run is not None:
+        # L1: the client's question and timeline points count only up to what the stored answers and timeline
+        # order are worth; the speed points stay client-side (clamped to 0..SPEED_MAX).
+        claimed = scoring.clamp_breakdown(run["breakdown"], info.scored_questions)
+        clamped = {
+            "questions": min(claimed["questions"], scoring.questions_points(answers, info.scored_question_ids)),
+            "timeline": min(claimed["timeline"], scoring.timeline_points(timeline, info.sort_keys)),
+            "speed": claimed["speed"],
+        }
+        if clamped != claimed:
+            log.info("progress.run_clamped chapter=%s", info.id)
         score = sum(clamped.values())
         if score > best_score:
             best_score, best_breakdown = score, clamped

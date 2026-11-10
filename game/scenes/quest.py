@@ -12,8 +12,9 @@ first attempt's answers, wrong first tries enter the review queue once per attem
 - DOCUMENTS: 1-2 scrollable document cards with a "Nguồn (n) – phím N" button (key N) that opens the full source
   list of the document (scenes/sources.py), then the revealed event cards ("Bạn đã phát hiện sự kiện mới") with
   the tag "Đang kiểm chứng" for unverified events; the event cards only show a source count, N lists them.
-- QUESTION: mcq = 4 buttons (keys 1-4), options shuffled with run_id:question_id:retry as seed; order = draggable rows with
-  up/down keyboard reordering, then "Xác nhận". 2 attempts, hint (H) once (-25). Icon + text feedback + SFX.
+- QUESTION: mcq = 4 buttons (keys 1-4), options shuffled with run_id:question_id:retry as seed; order = draggable rows
+  (lift, eased slide, placeholder), Lên/Xuống and Tab + up/down; then "Xác nhận". 2 attempts, hint (H) once (-25).
+  Icon + text feedback + SFX.
 - REWARD: fragment animation; the location is completed through SaveManager.complete_location (merge, write,
   sync trigger), wrong first attempts enter the review queue, location_complete analytics are tracked.
 - Esc asks "Thoát? Tiến độ của địa điểm này sẽ không được lưu" and returns to the map without completing. Once a
@@ -53,6 +54,10 @@ FAIL_MAP_TOAST = "Chưa đủ chứng cứ: %s – địa điểm có dấu ! tr
 FAIL_CARD = pygame.Rect(140, 104, 1000, 530)
 UNVERIFIED_TAG = "Đang kiểm chứng"
 STEP_LABELS = ((DIALOGUE, "Hội thoại"), (DOCUMENTS, "Tư liệu"), (QUESTION, "Câu hỏi"), (REWARD, "Phần thưởng"))
+STEP_SEP = " · "
+STEP_POS = (42, 74)                 # same place as draw_header's subtitle
+STEP_PAD_X = 8                      # current step: horizontal padding inside its pill
+STEP_PILL_BORDER = tuple((a + p) // 2 for a, p in zip(theme.ACCENT, theme.PANEL))  # accent, half strength
 
 NPC_PANEL = pygame.Rect(100, 130, 240, 300)   # fictional NPC: drawn portrait (ui/npc_portrait.py)
 NPC_ART = NPC_PANEL.inflate(-12, -12)
@@ -89,6 +94,45 @@ def ellipsize(line, size, width):
     while line and text.text_width(line + " …", size) > width:
         line = line[:-1].rstrip()
     return line + " …"
+
+
+def step_style(status):
+    """(color, weight) of a header step label: "current" gold + bold (on a PANEL pill), "done" normal text,
+    "todo" muted. Every colour is a theme.TEXT_PAIRS pair (>= 4.5:1)."""
+    if status == "current":
+        return theme.ACCENT, "bold"
+    if status == "done":
+        return theme.TEXT, "regular"
+    return theme.TEXT_MUTED, "regular"
+
+
+def draw_steps(surf, steps, pos=STEP_POS, size=theme.FONT_BODY):
+    """Step indicator "Hội thoại · Tư liệu · Câu hỏi · Phần thưởng": `steps` = [(label, status)], the current
+    step marked by colour, weight and a pill (no brackets); every label shares the regular font's baseline.
+    Text surfaces come from ui.text's render cache. Returns one rect per step (the pill for the current one)."""
+    x, y = pos
+    ascent = text.font(size).get_ascent()
+    sep_w = text.text_width(STEP_SEP, size)
+    rects = []
+    for i, (label, status) in enumerate(steps):
+        if i:
+            text.draw(surf, STEP_SEP, (x, y), size, theme.TEXT_MUTED)
+            x += sep_w
+        color, weight = step_style(status)
+        img = text.render(label, size, color, weight)
+        top = y + ascent - text.font(size, weight).get_ascent()
+        if status == "current":
+            pill = pygame.Rect(x, y, img.get_width() + 2 * STEP_PAD_X, text.font(size).get_height())
+            pygame.draw.rect(surf, theme.PANEL, pill, border_radius=pill.h // 2)
+            pygame.draw.rect(surf, STEP_PILL_BORDER, pill, 1, border_radius=pill.h // 2)
+            surf.blit(img, (x + STEP_PAD_X, top))
+            rects.append(pill)
+            x = pill.right
+        else:
+            surf.blit(img, (x, top))
+            rects.append(pygame.Rect(x, top, img.get_width(), img.get_height()))
+            x += img.get_width()
+    return rects
 
 
 def source_line(content, ref):
@@ -260,9 +304,22 @@ def clamp_lines(line, size, width, max_lines, weight="regular"):
 
 
 class QuestionPanel:
-    """One question, shared by the quest (2 attempts, scored) and the review (1 attempt)."""
+    """One question, shared by the quest (2 attempts, scored) and the review (1 attempt).
+
+    Order questions: `rows` (slot -> option index) is the only state scoring reads. `row_y` (option index ->
+    animated top y) eases toward each row's slot in update(dt), so every change of `rows` (drag, Lên/Xuống, keys,
+    the revealed answer) slides. A press becomes a drag after DRAG_THRESHOLD px; the lifted row follows the
+    pointer with its grab offset and the others open a placeholder slot."""
 
     ROW_H = 50
+    ROW_H_2LINES = 56
+    ROW_GAP = 8
+    DRAG_THRESHOLD = 8      # px, as in scenes/timeline.py
+    EASE_RATE = 18.0        # 1/s, slide of the rows
+    LIFT_RATE = 22.0        # 1/s, lift of the dragged row
+    SNAP_PX = 0.5
+    SWAP_HYSTERESIS = 4     # px past the half-way point before the lifted row takes a neighbour's slot
+    DT_MAX = 0.05
 
     def __init__(self, app, question, seed, max_attempts=2, rect=(100, 100, 1080, 580), on_next=None,
                  on_hint=None, on_answer=None, layout=None):
@@ -297,8 +354,24 @@ class QuestionPanel:
         else:
             self.rows = layout
             self.selected = 0
-            self.drag = None
-            self.opts_bottom = self.opts_y + n * (self.ROW_H + 8)
+            self.press = None         # (option index, (x0, y0), grab_dy) until the drag threshold is passed
+            self.drag = None          # option index of the lifted row
+            self.grab_dy = 0.0
+            self.drag_y = 0.0
+            self.lift = 0.0
+            self.lift_orig = None     # row drawn lifted (kept after the drop until lift reaches 0)
+            self.hover = None         # option index under the mouse (never set by touch)
+            self.text_w = self.rect.w - 190 - 110
+            self._row_lines = [clamp_lines(o, theme.FONT_SMALL, self.text_w, 2) for o in question.options]
+            two = any(len(lines) > 1 for lines in self._row_lines)
+            self.row_h = self.ROW_H_2LINES if two else self.ROW_H
+            self.pitch = self.row_h + self.ROW_GAP
+            self.row_y = [0.0] * n
+            for slot, orig in enumerate(self.rows):
+                self.row_y[orig] = float(self.slot_y(slot))
+            self._shadow = None
+            self._placeholder = None
+            self.opts_bottom = self.opts_y + n * self.pitch
         by = self.rect.bottom - 60
         self.btn_hint = Button((self.rect.x + 20, by, 200, 50), "Gợi ý (H)", self.use_hint)
         self.btn_confirm = Button((self.rect.right - 430, by, 200, 50), "Xác nhận (Enter)", self.submit_order,
@@ -381,6 +454,7 @@ class QuestionPanel:
     def submit_order(self, rows=None):
         if self.done or self.q.type != "order":
             return
+        self._end_press()
         if rows is not None:
             self.rows = list(rows)
         answer = list(self.q.answer)
@@ -408,16 +482,103 @@ class QuestionPanel:
         self.selected = j
         self.row_marks = None
 
+    def slot_y(self, i):
+        return self.opts_y + i * self.pitch
+
     def _row_rect(self, i):
-        return pygame.Rect(self.rect.x + 20, self.opts_y + i * (self.ROW_H + 8), self.rect.w - 190, self.ROW_H)
+        """Static rect of slot `i`."""
+        return pygame.Rect(self.rect.x + 20, self.slot_y(i), self.rect.w - 190, self.row_h)
+
+    def _display_rect(self, orig):
+        """Rect where option `orig` is drawn now (animated)."""
+        return pygame.Rect(self.rect.x + 20, int(round(self.row_y[orig])), self.rect.w - 190, self.row_h)
 
     def _arrow_rects(self, i):
         r = self._row_rect(i)
         return pygame.Rect(r.right + 10, r.y, 64, r.h), pygame.Rect(r.right + 80, r.y, 64, r.h)
 
+    def _row_at(self, pos):
+        """Option index of the row drawn under `pos` (topmost first), or None."""
+        order = [self.lift_orig] if self.lift_orig is not None else []
+        if 0 <= self.selected < len(self.rows):
+            order.append(self.rows[self.selected])
+        order += reversed(self.rows)
+        for orig in order:
+            if self._display_rect(orig).collidepoint(pos):
+                return orig
+        return None
+
+    def _end_press(self):
+        self.press = None
+        self.drag = None
+
+    @property
+    def animating(self):
+        """True while a row slides toward its slot or the lift has not settled."""
+        if self.q.type != "order":
+            return False
+        for slot, orig in enumerate(self.rows):
+            if orig != self.drag and abs(self.row_y[orig] - self.slot_y(slot)) >= self.SNAP_PX:
+                return True
+        return self.lift != (1.0 if self.drag is not None else 0.0)
+
+    def update(self, dt):
+        if self.q.type != "order":
+            return
+        dt = max(0.0, min(self.DT_MAX, float(dt)))
+        if self.done and (self.press is not None or self.drag is not None):
+            self._end_press()
+        k = 1.0 - math.exp(-self.EASE_RATE * dt)
+        for slot, orig in enumerate(self.rows):
+            if orig == self.drag:
+                continue  # the lifted row stays under the pointer
+            target = self.slot_y(slot)
+            y = self.row_y[orig]
+            y += (target - y) * k
+            if abs(target - y) < self.SNAP_PX:
+                y = float(target)
+            self.row_y[orig] = y
+        goal = 1.0 if self.drag is not None else 0.0
+        if self.lift != goal:
+            self.lift += (goal - self.lift) * (1.0 - math.exp(-self.LIFT_RATE * dt))
+            if abs(goal - self.lift) < 0.01:
+                self.lift = goal
+        if self.lift == 0.0 and self.drag is None:
+            self.lift_orig = None
+
+    def _drag_move(self, pos):
+        if self.drag is None:
+            orig, (x0, y0), grab = self.press
+            if math.hypot(pos[0] - x0, pos[1] - y0) <= self.DRAG_THRESHOLD:
+                return
+            self.press = None
+            self.drag = self.lift_orig = orig
+            self.grab_dy = grab
+            self.hover = None
+        n = len(self.rows)
+        self.drag_y = max(float(self.slot_y(0)), min(float(self.slot_y(n - 1)), float(pos[1]) - self.grab_dy))
+        self.row_y[self.drag] = self.drag_y
+        cur = self.rows.index(self.drag)
+        new = max(0, min(n - 1, int(math.floor((self.drag_y - self.opts_y) / self.pitch + 0.5))))
+        if new != cur and abs(self.drag_y - self.slot_y(cur)) > self.pitch / 2.0 + self.SWAP_HYSTERESIS:
+            self.rows.pop(cur)
+            self.rows.insert(new, self.drag)
+            self.selected = new
+            self.row_marks = None
+
     # ------------------------------------------------------------------ events
 
     def handle(self, ev):
+        if self.q.type == "order" and (self.press is not None or self.drag is not None):
+            # An active press/drag owns the pointer, so a release over a button always ends it.
+            if ev.kind in (inp.POINTER_UP, inp.FOCUS_LOST):
+                self._end_press()
+                return True
+            if ev.kind == inp.POINTER_MOVE:
+                self._drag_move(ev.pos)
+                return True
+            if ev.kind == inp.POINTER_DOWN:
+                return True
         for b in (self.btn_hint, self.btn_next) + ((self.btn_confirm,) if self.q.type == "order" else ()):
             if b.handle(ev):
                 return True
@@ -436,6 +597,8 @@ class QuestionPanel:
             n = len(self.rows)
             if ev.is_("confirm"):
                 self.submit_order()
+            elif self.drag is not None and (ev.is_("up") or ev.is_("down")):
+                pass  # the pointer owns the order while a row is lifted
             elif ev.is_("up"):
                 self.move_row(self.selected, -1)
             elif ev.is_("down"):
@@ -452,6 +615,8 @@ class QuestionPanel:
         if self.q.type == "mcq":
             return self.focus.handle(ev)
         if self.done or not ev.is_pointer:
+            if self.done:
+                self.hover = None
             return False
         if ev.kind == inp.POINTER_DOWN:
             for i in range(len(self.rows)):
@@ -462,25 +627,100 @@ class QuestionPanel:
                 if down.collidepoint(ev.pos):
                     self.move_row(i, 1)
                     return True
-                if self._row_rect(i).collidepoint(ev.pos):
-                    self.drag = i
-                    self.selected = i
-                    return True
-        elif ev.kind == inp.POINTER_MOVE and self.drag is not None:
-            target = int((ev.pos[1] - self.opts_y) // (self.ROW_H + 8))
-            target = max(0, min(len(self.rows) - 1, target))
-            if target != self.drag:
-                row = self.rows.pop(self.drag)
-                self.rows.insert(target, row)
-                self.drag = self.selected = target
-                self.row_marks = None
-            return True
-        elif ev.kind == inp.POINTER_UP and self.drag is not None:
-            self.drag = None
-            return True
+            if ev.button != 1:
+                return False  # right click never drags
+            orig = self._row_at(ev.pos)
+            if orig is not None:
+                self.press = (orig, (ev.pos[0], ev.pos[1]), ev.pos[1] - self.row_y[orig])
+                self.selected = self.rows.index(orig)
+                self.hover = None
+                return True
+        elif ev.kind == inp.POINTER_MOVE:
+            self.hover = None if ev.touch else self._row_at(ev.pos)
         return False
 
     # ------------------------------------------------------------------ draw
+
+    def _shadow_surface(self):
+        if self._shadow is None:
+            w, h = self.rect.w - 190 + 16, self.row_h + 16
+            self._shadow = pygame.Surface((w, h), pygame.SRCALPHA)
+            for inset, alpha in ((0, 60), (3, 100), (6, 150)):
+                pygame.draw.rect(self._shadow, (*theme.SHADOW, alpha), pygame.Rect(inset, inset, w - 2 * inset,
+                                                                                 h - 2 * inset), border_radius=10)
+        return self._shadow
+
+    def _placeholder_surface(self):
+        """Landing slot of the lifted row: dark fill with a dashed yellow outline."""
+        if self._placeholder is None:
+            w, h = self.rect.w - 190, self.row_h
+            ph = pygame.Surface((w, h), pygame.SRCALPHA)
+            pygame.draw.rect(ph, (*theme.BG_DEEP, 200), ph.get_rect(), border_radius=8)
+            color = (*theme.FOCUS, 170)
+            dash, gap, r = 10, 6, 8
+            for x in range(r, w - r, dash + gap):
+                x2 = min(x + dash, w - r)
+                pygame.draw.line(ph, color, (x, 1), (x2, 1), 2)
+                pygame.draw.line(ph, color, (x, h - 2), (x2, h - 2), 2)
+            for y in range(r, h - r, dash + gap):
+                y2 = min(y + dash, h - r)
+                pygame.draw.line(ph, color, (1, y), (1, y2), 2)
+                pygame.draw.line(ph, color, (w - 2, y), (w - 2, y2), 2)
+            self._placeholder = ph
+        return self._placeholder
+
+    def _draw_row(self, surf, orig, slot, r, style):
+        """One order row; style: "idle" | "hover" | "selected" | "lifted"."""
+        active = style in ("selected", "lifted")
+        hot = active or style == "hover"
+        pygame.draw.rect(surf, theme.BUTTON_HOVER if hot else theme.BUTTON, r, border_radius=8)
+        if active:
+            pygame.draw.rect(surf, theme.FOCUS, r, 3, border_radius=8)
+        else:
+            pygame.draw.rect(surf, theme.BORDER, r, 2 if hot else 1, border_radius=8)
+        if not self.done:
+            draw_icon(surf, "grip", (r.x + 22, r.centery), 16, theme.TEXT if hot else theme.TEXT_MUTED)
+        text.draw(surf, str(slot + 1), (r.x + 50, r.centery), theme.FONT_BODY, theme.ACCENT, "bold", anchor="center")
+        lines = self._row_lines[orig]
+        lh = text.line_height(theme.FONT_SMALL)
+        y = r.centery - len(lines) * lh // 2
+        for line in lines:
+            text.draw(surf, line, (r.x + 70, y), theme.FONT_SMALL, theme.TEXT)
+            y += lh
+        if self.row_marks is not None:
+            ok = self.row_marks[slot]
+            draw_icon(surf, "check" if ok else "cross", (r.right - 24, r.centery), 22,
+                      theme.SUCCESS_TEXT if ok else theme.DANGER_TEXT)
+
+    def _draw_rows(self, surf):
+        """Order list: Lên/Xuống, placeholder, resting rows, the selected row, the lifted row on top."""
+        if not self.done:
+            for i in range(len(self.rows)):
+                for rr, label in zip(self._arrow_rects(i), ("Lên", "Xuống")):
+                    pygame.draw.rect(surf, theme.BUTTON, rr, border_radius=6)
+                    pygame.draw.rect(surf, theme.BORDER, rr, 1, border_radius=6)
+                    text.draw(surf, label, rr.center, theme.FONT_SMALL, theme.TEXT, anchor="center")
+        lifted = self.drag if self.drag is not None else (self.lift_orig if self.lift > 0 else None)
+        if self.drag is not None:
+            surf.blit(self._placeholder_surface(), self._row_rect(self.rows.index(self.drag)))
+        sel = self.rows[self.selected] if not self.done and 0 <= self.selected < len(self.rows) else None
+        for slot, orig in enumerate(self.rows):
+            if orig != lifted and orig != sel:
+                self._draw_row(surf, orig, slot, self._display_rect(orig), "hover" if orig == self.hover else "idle")
+        if sel is not None and sel != lifted:
+            r = self._display_rect(sel)
+            if abs(self.row_y[sel] - self.slot_y(self.selected)) >= self.SNAP_PX:
+                shadow = self._shadow_surface()  # sliding (Lên/Xuống, keys): drawn above the row it passes
+                shadow.set_alpha(90)
+                surf.blit(shadow, (r.x - 8, r.y + 2))
+            self._draw_row(surf, sel, self.selected, r, "selected")
+        if lifted is not None:
+            lift = self.lift
+            r = self._display_rect(lifted)
+            shadow = self._shadow_surface()
+            shadow.set_alpha(int(220 * lift))
+            surf.blit(shadow, (r.x - 8, r.y - 2 + int(8 * lift)))
+            self._draw_row(surf, lifted, self.rows.index(lifted), r.inflate(int(8 * lift), int(4 * lift)), "lifted")
 
     def draw(self, surf):
         draw_panel(surf, self.rect)
@@ -489,26 +729,7 @@ class QuestionPanel:
         if self.q.type == "mcq":
             self.focus.draw(surf, show_focus=not self.done)
         else:
-            for i, orig in enumerate(self.rows):
-                r = self._row_rect(i)
-                sel = i == self.selected and not self.done
-                pygame.draw.rect(surf, theme.BUTTON_HOVER if sel else theme.BUTTON, r, border_radius=8)
-                pygame.draw.rect(surf, theme.FOCUS if sel else theme.BORDER, r, 3 if sel else 1, border_radius=8)
-                text.draw(surf, str(i + 1), (r.x + 22, r.centery), theme.FONT_BODY, theme.ACCENT, "bold", anchor="center")
-                label = self.q.options[orig]
-                lines = text.wrap(label, theme.FONT_SMALL, r.w - 100)
-                text.draw(surf, lines[0] + (" …" if len(lines) > 1 else ""), (r.x + 46, r.centery), theme.FONT_SMALL,
-                          theme.TEXT, anchor="midleft")
-                if self.row_marks is not None:
-                    ok = self.row_marks[i]
-                    draw_icon(surf, "check" if ok else "cross", (r.right - 24, r.centery), 22,
-                              theme.SUCCESS_TEXT if ok else theme.DANGER_TEXT)
-                if not self.done:
-                    up, down = self._arrow_rects(i)
-                    for rr, label_ in ((up, "Lên"), (down, "Xuống")):
-                        pygame.draw.rect(surf, theme.BUTTON, rr, border_radius=6)
-                        pygame.draw.rect(surf, theme.BORDER, rr, 1, border_radius=6)
-                        text.draw(surf, label_, rr.center, theme.FONT_SMALL, theme.TEXT, anchor="center")
+            self._draw_rows(surf)
             if not self.done:
                 text.draw(surf, "Kéo thả, hoặc Tab chọn dòng và mũi tên lên/xuống để đổi chỗ",
                           (self.rect.x + 20, self.opts_bottom + 2), theme.FONT_SMALL, theme.TEXT_MUTED)
@@ -521,7 +742,8 @@ class QuestionPanel:
             text.draw(surf, msg, (self.rect.x + 54, y), theme.FONT_BODY, color, "bold")
             y += 34
         if self.hint_used:
-            h = text.draw_wrapped(surf, "Gợi ý: " + self.q.hint, pygame.Rect(self.rect.x + 20, y, area_w, 90),
+            room = max(0, min(90, self.btn_hint.rect.y - 6 - y))
+            h = text.draw_wrapped(surf, "Gợi ý: " + self.q.hint, pygame.Rect(self.rect.x + 20, y, area_w, room),
                                   theme.FONT_SMALL, theme.ACCENT)
             y += min(h, 90) + 6
         if self.done:
@@ -580,7 +802,9 @@ class QuestScene(Scene):
             self._goto(DOCUMENTS)
 
     def counts_active_time(self):
-        return self.modal is None
+        """Only answering questions is timed: reading the dialogue, documents and event cards (and the reward /
+        "Chưa đủ chứng cứ" screens) never costs speed points."""
+        return self.modal is None and self.state == QUESTION
 
     def on_enter(self):
         if self.app.session.save.run(self.cid) is None:
@@ -866,6 +1090,8 @@ class QuestScene(Scene):
             self.typed = min(float(len(self._line_text())), self.typed + TYPE_SPEED * dt)
         elif self.state == REWARD:
             self.reward_t += dt
+        elif self.state == QUESTION and self.panel is not None:
+            self.panel.update(dt)
         self.scroll = max(0.0, min(self.scroll, float(self._max_scroll())))
 
     def _max_scroll(self):
@@ -913,22 +1139,28 @@ class QuestScene(Scene):
         body = pygame.Rect(DOC_CARD.x + 24, DOC_BODY_TOP, image.x - 36 - (DOC_CARD.x + 24), DOC_BODY_H)
         return body, image
 
-    def _subtitle(self):
-        parts = []
-        for state, label in STEP_LABELS:
+    def _steps(self):
+        """[(label, "done" | "current" | "todo")] of the header step indicator; EVENTS counts as the documents
+        step, FAILED replaces the reward step with "Chưa đủ chứng cứ"."""
+        now = {EVENTS: DOCUMENTS, FAILED: REWARD}.get(self.state, self.state)
+        cur = [state for state, _ in STEP_LABELS].index(now)
+        steps = []
+        for i, (state, label) in enumerate(STEP_LABELS):
             if state == REWARD and self.state == FAILED:
-                parts.append("[%s]" % FAIL_TITLE)
-                continue
-            current = self.state == state or (state == DOCUMENTS and self.state == EVENTS)
-            parts.append(("[%s]" % label) if current else label)
-        return " · ".join(parts)
+                label = FAIL_TITLE
+            steps.append((label, "done" if i < cur else "current" if i == cur else "todo"))
+        return steps
+
+    def _subtitle(self):
+        return STEP_SEP.join(label for label, _ in self._steps())
 
     def draw(self, surf):
         draw_background(surf)
         backdrop = self.app.images.background(self.loc.id, surf.get_size())
         if backdrop is not None:
             surf.blit(backdrop, (0, 0))  # already darkened by theme.BG_IMAGE_OVERLAY; panels stay opaque
-        draw_header(surf, self.loc.name, self._subtitle(), self.app)
+        draw_header(surf, self.loc.name, None, self.app)
+        draw_steps(surf, self._steps())
         if self.state in (DOCUMENTS, EVENTS):
             self._sync_sources_button()
         getattr(self, "_draw_" + self.state)(surf)

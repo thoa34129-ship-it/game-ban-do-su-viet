@@ -14,7 +14,7 @@ Trò chơi 2D góc nhìn từ trên xuống (top-down) về lịch sử Việt N
 
 - 3 chương: Ngô Quyền và trận Bạch Đằng 938; kháng chiến chống Nguyên – Mông lần 3 (1287–1288); khởi nghĩa Lam Sơn (1416–1428).
 - Di chuyển bằng WASD/phím mũi tên hoặc nhấp/chạm để đi (tìm đường A*, không đi xuống biển); E/Enter/Space điều tra địa điểm; T mở dòng thời gian; Esc mở menu.
-- Câu hỏi trắc nghiệm và sắp xếp thứ tự (mỗi câu 2 lần thử), gợi ý, chấm điểm (câu hỏi + dòng thời gian + tốc độ), sao.
+- Câu hỏi trắc nghiệm và sắp xếp thứ tự (mỗi câu 2 lần thử), gợi ý, chấm điểm (câu hỏi + dòng thời gian + tốc độ), sao. Đồng hồ tốc độ chạy khi đi trên bản đồ, trả lời câu hỏi và xếp dòng thời gian, không chạy khi đọc hội thoại, tư liệu, thẻ sự kiện. 3 sao khi điểm đạt 90% tổng điểm hoặc đạt tổng điểm trừ 200 (điểm tốc độ tối đa) trở lên: ch1/ch2 từ 900/1100, ch3 từ 1000/1200. Vì vậy trả lời đúng mọi câu ở lần đầu, không dùng gợi ý và xếp đúng dòng thời gian là đủ 3 sao mà không cần điểm tốc độ; chơi chưa hoàn hảo nhưng có thêm điểm tốc độ cũng đạt 3 sao nếu vượt ngưỡng.
 - Luật "phải đủ chứng cứ": chỉ nhận mảnh ghép của một địa điểm khi trả lời đúng tất cả câu hỏi của địa điểm đó. Sai câu nào thì hiện màn hình "Chưa đủ chứng cứ" (câu sai và đáp án đúng), địa điểm vẫn mở và có dấu ! màu cam trên bản đồ và bản đồ nhỏ; chọn "Đọc lại tư liệu" để điều tra lại (đáp án được xáo lại vị trí). Điểm chỉ tính theo lần trả lời đầu tiên, nên làm lại không tăng điểm; thoát giữa chừng (Esc → "Thoát") hay đóng game sau khi đã trả lời cũng được tính là một lần điều tra chưa đủ chứng cứ.
 - Màn hình "Cách chơi" hiện một lần khi vào bản đồ lần đầu; mở lại trong Cài đặt → Cách chơi.
 - Chế độ "Ôn tập" (Leitner) cho các câu trả lời sai.
@@ -81,6 +81,7 @@ python game\tools\fetch_images.py --page-images URL   # liệt kê ảnh của m
 python game\tools\fetch_images.py --download URL --out .agents\x.jpg --referer TRANG   # tải ảnh gốc để xem trước
 python game\tools\remove_unclear_images.py --dry-run  # liệt kê ảnh chưa rõ giấy phép; bỏ --dry-run để gỡ hết
 python game\tools\make_screenshots.py          # ảnh chụp màn hình README và ảnh chia sẻ og-image.jpg
+python game\tools\sprite_screens.py            # ảnh kiểm tra nhân vật bản đồ -> .agents\tasks\sprites-screens
 ```
 
 ### Các trang
@@ -98,6 +99,7 @@ cd backend
 python -m app.cli create-admin --email admin@example.com --username admin --display-name "Quản trị viên"
 python -m app.cli set-password --login admin        # đổi mật khẩu, đăng xuất mọi phiên cũ
 python -m app.cli reseed-content                    # nạp lại nội dung từ /data, giữ tiến độ người chơi
+python -m app.cli content-stats                     # đếm sự kiện/nguồn/nhân vật/mốc thời gian mỗi chương, liệt kê sự kiện thiếu nguồn (không đụng CSDL)
 ```
 
 Quản trị viên nên dùng một tài khoản người chơi riêng để chơi game (xem "Giới hạn đã biết").
@@ -180,7 +182,7 @@ Các mục sau chưa được tự động hóa và chưa được kiểm chứn
 - Bản web cần CDN `pygame-web.github.io/cdn/0.9.3` để tải runtime Python/WASM; CDN không truy cập được thì game web không chạy (game desktop vẫn chạy).
 - Mã từ CDN chạy trên cùng origin với API: nếu CDN bị xâm nhập thì tương đương lỗ XSS cùng origin. Quản trị viên nên dùng một tài khoản người chơi riêng để chơi game.
 - Bộ giới hạn tần suất nằm trong bộ nhớ một tiến trình: chỉ đúng với 1 worker, 1 instance.
-- Điểm số tính ở phía client; máy chủ chỉ kẹp giá trị và kiểm tra nhất quán, không chống gian lận.
+- Điểm số tính ở phía client. Máy chủ chỉ nhận điểm của chương đã hoàn thành (đủ địa điểm và đã nộp dòng thời gian), giới hạn phần câu hỏi bằng điểm tính lại từ `answers` và phần dòng thời gian bằng điểm tính lại từ `timeline_order`, kẹp phần tốc độ trong 0–200. Server không chấm lại câu trả lời: `answers`, `timeline_order` và danh sách địa điểm vẫn do client khai, và mọi mã câu hỏi, khóa sắp xếp đều có trong gói nội dung công khai. Server chỉ kiểm tra điểm khai có khớp với câu trả lời, thứ tự dòng thời gian và trạng thái hoàn thành hay không, nên một yêu cầu dựng tay đầy đủ (mọi câu đúng ở lần đầu, dòng thời gian đúng) vẫn có thể đạt điểm tối đa và 3 sao.
 - Sửa nội dung trong admin: người lưu sau ghi đè người lưu trước.
 - Người dùng đóng trình duyệt khi vẫn đăng nhập: người khác chơi ngoại tuyến trên cùng trình duyệt sẽ ghi vào bản lưu của tài khoản đó cho tới khi phiên hết hạn.
 - Trên Render free, thiếu `DATABASE_URL` thì SQLite trong container bị mất khi deploy lại.
