@@ -7,5 +7,4 @@
 backend/.env
 backend/.dev_secret_key
 game/build
-game/tools/bridge_spike/build
 .git

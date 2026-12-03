@@ -17,6 +17,4 @@ __pycache__/
 .pytest_cache/
 # Builds
 game/build/
-game/tools/bridge_spike/build/
-game/tools/bridge_spike/js.py
 *-pygbag.*

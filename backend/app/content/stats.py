@@ -128,7 +128,7 @@ def format_report(files: DataFiles, issues) -> list[str]:
     if others:
         out += ["", "Lỗi khác:"] + [f"  - {i.path}: {i.message}" for i in others]
     unverified = sum(1 for i in issues if i.message.startswith("W-UNVERIFIED:"))
-    out += ["", f"Chưa đối chiếu bản in (W-UNVERIFIED): {unverified} sự kiện"]
+    out += ["", f"Chưa đối chiếu ấn bản được dẫn (W-UNVERIFIED): {unverified} sự kiện"]
     errors = sum(1 for i in issues if i.level == "error")
     warnings = sum(1 for i in issues if i.level == "warning")
     out.append(f"Tổng kết: {errors} lỗi, {warnings} cảnh báo -> " + ("THẤT BẠI" if errors else "OK"))

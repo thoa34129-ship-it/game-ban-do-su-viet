@@ -52,7 +52,8 @@ def test_shipped_data_report(tmp_path, capsys):
 def test_event_with_one_non_web_source_is_listed(tmp_path, capsys, data_copy):
     def edit(ch):
         ev = next(e for e in ch["events"] if e["id"] == "ev_1288_tran_bach_dang")
-        ev["sources"] = [s for s in ev["sources"] if s["source_id"] in ("dvsktt", "wiki_vi")]
+        book = next(s for s in ev["sources"] if s["source_id"] == "dvsktt")
+        ev["sources"] = [book, {"source_id": "wiki_vi", "locator": "https://vi.wikipedia.org/"}]
 
     _edit_chapter(data_copy, CH2, edit)
     code, out = _run(tmp_path, capsys, data_copy)

@@ -2,13 +2,7 @@
 
 Trò chơi 2D góc nhìn từ trên xuống (top-down) về lịch sử Việt Nam: người chơi điều khiển nhân vật di chuyển trên bản đồ Việt Nam (có Hoàng Sa và Trường Sa), ghé các địa danh, đọc tư liệu, trả lời đúng tất cả câu hỏi để thu thập mảnh ghép và mở thẻ sự kiện, rồi sắp xếp các sự kiện thành dòng thời gian đúng.
 
-![Bản đồ chương 1: nhân vật đứng ở Thành Đại La, các địa danh Cổ Loa, Bạch Đằng, Ái Châu còn khóa](docs/screenshots/world_map.jpg)
-
-![Hội thoại ở Sông Bạch Đằng với Bác Thợ Rừng, bên phải là tranh chân dung Trần Hưng Đạo](docs/screenshots/quest_dialogue.jpg)
-
-![Tư liệu "Trận Bạch Đằng năm 1288" kèm ảnh cọc nhọn Bạch Đằng và dòng ghi công tác giả, giấy phép](docs/screenshots/quest_document.jpg)
-
-Ảnh chụp màn hình do nhóm tự kết xuất bằng `game/tools/make_screenshots.py`. Ảnh lịch sử trong game lấy từ Wikimedia Commons; ảnh lấy từ trang web chưa rõ giấy phép (nếu có) được ghi riêng ở mục "Ảnh chưa rõ giấy phép". Xem [CREDITS.md](CREDITS.md).
+Ảnh lịch sử trong game lấy từ Wikimedia Commons; thông tin tác giả, giấy phép và nguồn được ghi tại [CREDITS.md](CREDITS.md).
 
 ## Tính năng
 
@@ -28,7 +22,7 @@ Trò chơi 2D góc nhìn từ trên xuống (top-down) về lịch sử Việt N
 - `game/`: pygame-ce, biên dịch sang WebAssembly bằng pygbag; chạy được cả trên desktop. Game gọi API qua cầu nối JS `window.BandoBridge`.
 - `data/`: nội dung JSON + bộ kiểm tra dùng chung với máy chủ.
 
-Chi tiết: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), lược đồ dữ liệu: [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md), ghi công: [CREDITS.md](CREDITS.md).
+Hướng dẫn dữ liệu: [data/README.md](data/README.md), lược đồ kiểm tra: [data/schema/content.schema.json](data/schema/content.schema.json), ghi công: [CREDITS.md](CREDITS.md).
 
 ## Chạy cục bộ
 
@@ -130,10 +124,10 @@ Chưa kiểm chứng trên máy phát triển: máy không cài Docker nên `doc
 
 ## Soạn và kiểm chứng dữ liệu
 
-Hướng dẫn đầy đủ: [data/README.md](data/README.md) và [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md).
+Hướng dẫn soạn dữ liệu: [data/README.md](data/README.md). Cấu trúc và giới hạn được khai báo trong [data/schema/content.schema.json](data/schema/content.schema.json).
 
 - Mỗi sự kiện trích ≥2 nguồn khác nhau không thuộc loại `web`; `locator` chỉ ghi đến cấp quyển/phần, không bịa số trang.
-- Mọi sự kiện hiện để `verified: false`; `source_note` ghi các URL đã đối chiếu sơ bộ trên web. Chỉ đặt `verified: true` khi một thành viên đã mở bản in tại đúng vị trí trích dẫn, và ghi vào `source_note` ai kiểm, kiểm gì, khi nào.
+- Mỗi sự kiện có ít nhất hai nguồn sách. Bản nội dung hiện tại đã đối chiếu 30 sự kiện với bản số hóa, ghi quyển và trang trong `sources`, ngày đối chiếu, đường dẫn và dị bản cần lưu ý trong `source_note`.
 - Trước khi nộp bản cuối, chạy `python data\validate.py --strict` (cảnh báo cũng tính là lỗi). Hiện lệnh này thất bại có chủ đích cho tới khi nhóm kiểm chứng xong bản in; lệnh cũng thất bại (W-UNLICENSED-IMAGE) chừng nào `data/images.json` còn ảnh chưa rõ giấy phép.
 - Sau mỗi thay đổi dữ liệu: `python data\validate.py`, `python data\build_bundle.py`, rồi chạy lại kiểm thử backend (kiểm thử so khớp bundle API với bundle đóng gói).
 
@@ -187,7 +181,7 @@ Các mục sau chưa được tự động hóa và chưa được kiểm chứn
 - Người dùng đóng trình duyệt khi vẫn đăng nhập: người khác chơi ngoại tuyến trên cùng trình duyệt sẽ ghi vào bản lưu của tài khoản đó cho tới khi phiên hết hạn.
 - Trên Render free, thiếu `DATABASE_URL` thì SQLite trong container bị mất khi deploy lại.
 - `docker build` và deploy Render chưa được chạy thử trên máy phát triển (không có Docker); Firefox và Android chưa kiểm thử.
-- Nội dung lịch sử mới đối chiếu sơ bộ qua web, chưa đối chiếu bản in (`verified: false`).
+- Sự kiện được đối chiếu theo các bản số hóa được dẫn. Một số sử liệu chép khác nhau về cách ghi tháng, tên người hoặc diễn biến. Ghi chú của sự kiện cho biết cách trình bày đã chọn.
 - Chân dung lấy từ trang web chưa rõ giấy phép (nếu có) chỉ dùng cho mục đích học tập phi thương mại, ghi nguồn ở CREDITS.md (mục "Ảnh chưa rõ giấy phép"), trang /about và phần Giới thiệu trong game; `validate.py --strict` báo W-UNLICENSED-IMAGE cho chúng. Gỡ hết bằng `python game\tools\remove_unclear_images.py`; tạm ẩn trên game desktop bằng `BANDO_HIDE_UNCLEAR_IMAGES=1`. Hiện chưa có ảnh nào loại này: chưa tìm được ảnh thể hiện đúng nhân vật cho các nhân vật còn thiếu chân dung.
 
 ## Phân công nhóm

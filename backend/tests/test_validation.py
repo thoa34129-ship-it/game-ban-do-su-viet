@@ -87,8 +87,7 @@ def question(content, cid, qid):
 def test_shipped_data_has_no_errors(shipped):
     assert validate_map(shipped.map_geo) == []
     issues = validate_content(shipped.sources, shipped.characters, shipped.chapters, shipped.map_geo, mode="cli")
-    assert errors(issues) == []
-    assert {i.message.split(":")[0] for i in issues} <= {"W-UNVERIFIED"}
+    assert issues == []
 
 
 def test_shipped_events_have_two_non_web_sources_and_notes(shipped):
@@ -97,7 +96,7 @@ def test_shipped_events_have_two_non_web_sources_and_notes(shipped):
         for ev in ch["events"]:
             non_web = {r["source_id"] for r in ev["sources"] if kinds[r["source_id"]] != "web"}
             assert len(non_web) >= 2, ev["id"]
-            assert ev["verified"] is False
+            assert ev["verified"] is True, ev["id"]
             assert "https://" in ev["source_note"], ev["id"]
 
 

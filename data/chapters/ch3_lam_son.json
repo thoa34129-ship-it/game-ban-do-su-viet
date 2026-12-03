@@ -177,7 +177,7 @@
         "documents": [
           {
             "title": "Hội thề Đông Quan (diễn ý)",
-            "body": "Ngày 10 tháng 12 năm 1427 (22 tháng 11 năm Đinh Mùi), Lê Lợi và các tướng cùng Vương Thông và các tướng Minh làm lễ thề ở phía nam thành Đông Quan. Quân Minh hẹn rút về nước; nghĩa quân cấp thuyền, ngựa và lương thực cho họ lên đường. (Đoạn diễn ý.)",
+            "body": "Tháng 11 năm Đinh Mùi (1427), Lê Lợi và các tướng cùng Vương Thông và các tướng Minh làm lễ thề ở phía nam thành Đông Quan. Quân Minh hẹn rút về nước; nghĩa quân cấp thuyền, ngựa và lương thực cho họ lên đường. (Đoạn diễn ý.)",
             "source_refs": [
               {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
               {"source_id": "binh_ngo_dai_cao", "locator": "Đoạn kể việc cấp thuyền, ngựa cho quân Minh về nước"}
@@ -204,16 +204,24 @@
         "sort_key": 141600,
         "date_label": "Năm 1416",
         "title": "Hội thề Lũng Nhai (Lê Lợi và 18 người)",
-        "summary": "Năm 1416, Lê Lợi cùng mười tám người thân tín, tuy khác quê quán nhưng cùng chí hướng, làm lễ thề ở Lũng Nhai (miền núi Thanh Hóa, gần Lam Sơn), nguyện cùng nhau đánh đuổi quân Minh. Đây là bước chuẩn bị lực lượng nòng cốt cho cuộc khởi nghĩa.",
-        "character_ids": ["le_loi", "le_lai"],
+        "summary": "Năm 1416, Lê Lợi cùng 18 người đồng chí làm lễ thề ở Lũng Nhai, vùng gần Lam Sơn. Họ cam kết cùng nhau chống quân Minh và gây dựng lực lượng.",
+        "character_ids": [
+          "le_loi",
+          "le_lai"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "lam_son_thuc_luc", "locator": "Phần thứ nhất"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
-          {"source_id": "dai_cuong_lsvn_1", "locator": "Phần về khởi nghĩa Lam Sơn"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, chú thích 2, tr. 361 bản số hóa, mục Lũng Nhai"
+          },
+          {
+            "source_id": "sgk_lsdl7_ctst",
+            "locator": "Bài 19, tư liệu 19.2, tr. 82 bản số hóa, mục Lời thề Lũng Nhai"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (đầu năm 1416, Lũng Nhai); https://vi.wikipedia.org/wiki/Lam_Sơn_thực_lục – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Mốc 1416 có trong chú thích của bản dịch Toàn thư và tư liệu 19.2. Chi tiết về văn bản thề và địa điểm cụ thể còn được nghiên cứu. https://bachkim.vn/resource/daiviet.pdf#page=361 · https://api.iseebooks.vn/upload/Tap%20huan/Bo%20chan%20troi/lop%207/lichsu/SHS.pdf#page=83",
+        "verified": true
       },
       {
         "id": "ev_1418_dung_co",
@@ -223,16 +231,23 @@
         "sort_key": 141800,
         "date_label": "Đầu năm 1418",
         "title": "Lê Lợi dựng cờ, xưng Bình Định Vương",
-        "summary": "Đầu năm 1418, trước nguy cơ bị quân Minh tấn công, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn, tự xưng Bình Định Vương và truyền hịch kêu gọi nhân dân cùng nổi dậy chống quân Minh.",
-        "character_ids": ["le_loi"],
+        "summary": "Mùa xuân năm 1418, Lê Lợi khởi binh ở Lam Sơn, xưng Bình Định Vương và kêu gọi lực lượng cùng nổi dậy chống quân Minh.",
+        "character_ids": [
+          "le_loi"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "lam_son_thuc_luc", "locator": "Phần thứ nhất"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 326 bản số hóa, mục Mậu Tuất (1418)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIII, tr. 352–353 bản số hóa, mục Mậu Tuất (1418)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (ngày 7/2/1418 xưng Bình Định vương) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=326 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=352",
+        "verified": true
       },
       {
         "id": "ev_1424_vao_nghe_an",
@@ -242,15 +257,24 @@
         "sort_key": 142400,
         "date_label": "Năm 1424",
         "title": "Theo kế Nguyễn Chích, tiến vào Nghệ An",
-        "summary": "Năm 1424, Lê Lợi chấp thuận kế sách của Nguyễn Chích, đưa nghĩa quân vào Nghệ An, nơi đất rộng người đông. Nghĩa quân hạ đồn Đa Căng, thu phục thành Trà Lân và dần làm chủ vùng đất từ Thanh Hóa trở vào, tạo bàn đạp tiến ra Bắc.",
-        "character_ids": ["nguyen_chich", "le_loi"],
+        "summary": "Năm 1424, Lê Lợi theo kế của Nguyễn Chích, chuyển hướng hoạt động vào Nghệ An. Nghĩa quân đánh đồn Đa Căng trên đường tiến quân rồi vây Trà Lân. Cầm Bành đầu hàng.",
+        "character_ids": [
+          "nguyen_chich",
+          "le_loi"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 332–334 bản số hóa, mục Giáp Thìn (1424)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIII, tr. 362–363 bản số hóa, mục Giáp Thìn (1424)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (cuộc họp cuối năm 1424, đồn Đa Căng, thành Trà Lân) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=332 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=362",
+        "verified": true
       },
       {
         "id": "ev_1426_tot_dong",
@@ -258,18 +282,25 @@
         "location_id": "l3_tot_dong",
         "year": 1426,
         "sort_key": 142600,
-        "date_label": "Cuối năm 1426",
+        "date_label": "Tháng 10 âm lịch năm Bính Ngọ (1426)",
         "title": "Tốt Động – Chúc Động: phá quân Vương Thông",
-        "summary": "Từ ngày 5 đến 7 tháng 11 năm 1426, nghĩa quân Lam Sơn do các tướng Lý Triện, Đinh Lễ, Nguyễn Xí chỉ huy phục kích đạo quân Minh của Vương Thông ở Tốt Động và Chúc Động. Quân Minh thua lớn, Vương Thông bị thương phải rút về cố thủ thành Đông Quan.",
-        "character_ids": ["vuong_thong"],
+        "summary": "Nghĩa quân Lam Sơn do các tướng Lý Triện, Đinh Lễ và Nguyễn Xí chỉ huy đánh bại đạo quân Vương Thông tại Tốt Động và Chúc Động. Vương Thông rút về Đông Quan.",
+        "character_ids": [
+          "vuong_thong"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời thuộc Minh và khởi nghĩa Lam Sơn (số tập cần xác minh)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 338–339 bản số hóa, mục Bính Ngọ (1426)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIII, tr. 367–368 bản số hóa, mục Bính Ngọ (1426)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Tốt_Động_–_Chúc_Động (5–7/11/1426, tức 6–8 tháng 10 năm Bính Ngọ) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=338 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=367",
+        "verified": true
       },
       {
         "id": "ev_1427_chi_lang",
@@ -277,18 +308,25 @@
         "location_id": "l3_chi_lang",
         "year": 1427,
         "sort_key": 142700,
-        "date_label": "Tháng 10/1427",
+        "date_label": "Ngày 20 tháng 9 năm Đinh Mùi (1427)",
         "title": "Trận Chi Lăng: Liễu Thăng tử trận",
-        "summary": "Đạo viện binh nhà Minh do Liễu Thăng chỉ huy tiến qua cửa ải Lạng Sơn. Ngày 10 tháng 10 năm 1427 (20 tháng 9 âm lịch), nghĩa quân nhử địch vào ải Chi Lăng rồi tung phục binh; Liễu Thăng bị giết ở núi Mã Yên, quân Minh tổn thất nặng.",
-        "character_ids": ["lieu_thang"],
+        "summary": "Viện binh Minh do Liễu Thăng chỉ huy tiến qua các cửa ải Lạng Sơn. Ngày 20 tháng 9 năm Đinh Mùi, quân Lam Sơn phục kích tại Chi Lăng. Liễu Thăng tử trận ở núi Mã Yên.",
+        "character_ids": [
+          "lieu_thang"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
-          {"source_id": "wiki_vi", "locator": "https://vi.wikipedia.org/wiki/Trận_Chi_Lăng_–_Xương_Giang"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 349–350 bản số hóa, mục Đinh Mùi (1427)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIV, tr. 382–385 bản số hóa, mục Đinh Mùi (1427)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Chi_Lăng_–_Xương_Giang (ngày 20 tháng 9 âm lịch, tức 10/10/1427) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=349 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=382",
+        "verified": true
       },
       {
         "id": "ev_1427_xuong_giang",
@@ -298,15 +336,23 @@
         "sort_key": 142701,
         "date_label": "Tháng 10 âm lịch năm 1427",
         "title": "Trận Xương Giang: diệt viện binh Minh",
-        "summary": "Tàn quân của Liễu Thăng do Thôi Tụ, Hoàng Phúc chỉ huy kéo về Xương Giang thì thành đã bị nghĩa quân hạ từ trước. Bị vây chặt cả đường thủy lẫn đường bộ, đạo quân này bị tiêu diệt; Thôi Tụ, Hoàng Phúc bị bắt. Cánh viện binh của Mộc Thạnh nghe tin cũng tan vỡ.",
-        "character_ids": ["lieu_thang"],
+        "summary": "Khi quân Minh do Thôi Tụ và Hoàng Phúc dẫn đến Xương Giang, thành đã bị nghĩa quân chiếm trước đó. Nghĩa quân bao vây và đánh tan đạo quân này, bắt sống cả Thôi Tụ và Hoàng Phúc. Đạo viện binh của Mộc Thạnh cũng phải rút.",
+        "character_ids": [
+          "lieu_thang"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 349–351 bản số hóa, mục Đinh Mùi (1427)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIV, tr. 382–385 bản số hóa, mục Đinh Mùi (1427)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Chi_Lăng_–_Xương_Giang (quân Minh đại bại ngày 15 tháng 10 năm 1427, theo lịch âm) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=349 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=382",
+        "verified": true
       },
       {
         "id": "ev_1427_hoi_the_dong_quan",
@@ -314,18 +360,26 @@
         "location_id": "l3_dong_quan",
         "year": 1427,
         "sort_key": 142702,
-        "date_label": "Tháng 12/1427",
+        "date_label": "Tháng 11–12 âm lịch năm Đinh Mùi (1427)",
         "title": "Hội thề Đông Quan; quân Minh rút về nước",
-        "summary": "Mất hết hy vọng cứu viện, Vương Thông xin hòa. Ngày 10 tháng 12 năm 1427, Lê Lợi và Vương Thông cùng các tướng hai bên làm lễ hội thề ở phía nam thành Đông Quan. Quân Minh rút về nước; nghĩa quân cấp thuyền, ngựa và lương thực cho họ lên đường.",
-        "character_ids": ["le_loi", "vuong_thong"],
+        "summary": "Sau khi viện binh Minh thất bại, Lê Lợi và Vương Thông hội thề ở phía nam thành Đông Quan, thỏa thuận cho quân Minh rút về. Nghĩa quân cấp phương tiện và lương thực cho họ lên đường.",
+        "character_ids": [
+          "le_loi",
+          "vuong_thong"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
-          {"source_id": "binh_ngo_dai_cao", "locator": "Đoạn kể việc cấp thuyền, ngựa cho quân Minh về nước"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 351–353 bản số hóa, mục Đinh Mùi (1427)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIV, tr. 383–384, 387 bản số hóa, mục Đinh Mùi (1427)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Hội_thề_Đông_Quan (22 tháng 11 năm Đinh Mùi, tức 10/12/1427) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=351 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=383",
+        "verified": true
       },
       {
         "id": "ev_1428_binh_ngo_dai_cao",
@@ -333,18 +387,26 @@
         "location_id": null,
         "year": 1428,
         "sort_key": 142800,
-        "date_label": "Năm 1428",
-        "title": "Lê Lợi lên ngôi, Bình Ngô đại cáo ra đời",
-        "summary": "Năm 1428, Nguyễn Trãi thay lời Lê Lợi soạn Bình Ngô đại cáo, tuyên bố thắng lợi và khẳng định nền độc lập. Cũng trong năm ấy, Lê Lợi lên ngôi Hoàng đế, khôi phục quốc hiệu Đại Việt, mở đầu nhà Hậu Lê.",
-        "character_ids": ["le_loi", "nguyen_trai"],
+        "date_label": "Sau thắng lợi Lam Sơn, 1427–1428",
+        "title": "Bình Ngô đại cáo và Lê Lợi lên ngôi",
+        "summary": "Sau khi quân Minh rút, Lê Lợi công bố Bình Ngô đại cáo do Nguyễn Trãi soạn để báo tin thắng lợi. Năm 1428, Lê Lợi lên ngôi tại Đông Kinh và đặt quốc hiệu Đại Việt.",
+        "character_ids": [
+          "le_loi",
+          "nguyen_trai"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "binh_ngo_dai_cao", "locator": "Toàn văn"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 354, 359, 362 bản số hóa, mục Đinh Mùi – Mậu Thân"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIV–XV, tr. 388–389, 393 bản số hóa, mục Đinh Mùi – Mậu Thân"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Bình_Ngô_đại_cáo (soạn năm 1428; tháng 4/1428 Lê Lợi lên ngôi) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=354 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=388",
+        "verified": true
       },
       {
         "id": "ev_1425_tan_binh_thuan_hoa",
@@ -354,16 +416,23 @@
         "sort_key": 142500,
         "date_label": "Năm 1425",
         "title": "Giải phóng Tân Bình, Thuận Hóa",
-        "summary": "Năm 1425, sau khi làm chủ phần lớn vùng Nghệ An, Diễn Châu và Thanh Hóa, Lê Lợi sai Trần Nguyên Hãn và Lê Ngân đem quân theo đường bộ và đường biển tiến vào Tân Bình, Thuận Hóa. Quân Minh ở đây bị cô lập nên nhanh chóng tan vỡ; vùng đất từ Thanh Hóa đến Thuận Hóa về tay nghĩa quân, quân Minh chỉ còn cố thủ trong vài tòa thành.",
-        "character_ids": ["le_loi"],
+        "summary": "Lê Lợi sai Trần Nguyên Hãn và Lê Nỗ tiến đánh Tân Bình, Thuận Hóa. Cánh quân tiếp viện tham chiến bằng đường biển. Nghĩa quân làm chủ hai vùng, quân Minh lui vào thành cố thủ.",
+        "character_ids": [
+          "le_loi"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời thuộc Minh và khởi nghĩa Lam Sơn (số tập cần xác minh)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 336 bản số hóa, mục Ất Tỵ (1425)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIII, tr. 364–365 bản số hóa, mục Ất Tỵ (1425)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (tháng 8/1425, Trần Nguyên Hãn đi đường bộ, Lê Ngân đi đường biển) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=336 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=364",
+        "verified": true
       },
       {
         "id": "ev_1426_ba_dao_ra_bac",
@@ -373,16 +442,23 @@
         "sort_key": 142600,
         "date_label": "Mùa thu năm 1426",
         "title": "Chia ba đạo quân tiến ra Bắc",
-        "summary": "Được tin nhà Minh sắp đưa viện binh sang, mùa thu năm 1426 Lê Lợi chia quân làm ba đạo tiến ra Bắc: một đạo lên miền tây bắc chặn viện binh từ Vân Nam, một đạo xuống vùng hạ lưu sông Hồng rồi lên phía đông bắc chặn viện binh từ Quảng Tây, đạo thứ ba tiến ra vùng Đông Quan. Nghĩa quân đi đến đâu cũng được nhân dân hưởng ứng.",
-        "character_ids": ["le_loi"],
+        "summary": "Mùa thu năm 1426, Lê Lợi sai ba đạo quân tiến ra Bắc. Hai đạo đi theo các hướng để chặn viện binh từ Vân Nam và Quảng Tây. Đạo còn lại hoạt động ở vùng Đông Đô.",
+        "character_ids": [
+          "le_loi"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển X (Kỷ nhà Lê – Thái Tổ)"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về khởi nghĩa Lam Sơn"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời thuộc Minh và khởi nghĩa Lam Sơn (số tập cần xác minh)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ X, tr. 337 bản số hóa, mục Bính Ngọ (1426)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên XIII, tr. 365–366 bản số hóa, mục Bính Ngọ (1426)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Khởi_nghĩa_Lam_Sơn (cuối tháng 8 – đầu tháng 9/1426, ba cánh quân tiến ra Bắc) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=337 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=365",
+        "verified": true
       }
     ],
     "questions": [

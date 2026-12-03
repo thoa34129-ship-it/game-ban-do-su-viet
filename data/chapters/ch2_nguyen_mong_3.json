@@ -188,16 +188,24 @@
         "sort_key": 128700,
         "date_label": "Cuối năm 1287",
         "title": "Quân Nguyên xâm lược Đại Việt lần thứ ba",
-        "summary": "Cuối năm 1287, nhà Nguyên sai Thoát Hoan đem đại quân xâm lược Đại Việt lần thứ ba. Quân bộ chia đường tiến qua vùng biên giới phía bắc, còn thủy quân do Ô Mã Nhi chỉ huy theo đường biển tiến vào, kèm theo đoàn thuyền chở lương.",
-        "character_ids": ["thoat_hoan", "o_ma_nhi"],
+        "summary": "Cuối năm 1287, quân Nguyên dưới quyền Thoát Hoan tiến vào Đại Việt theo đường bộ và đường thủy. Ô Mã Nhi chỉ huy một cánh thủy quân, còn Trương Văn Hổ phụ trách đoàn thuyền lương đi sau.",
+        "character_ids": [
+          "thoat_hoan",
+          "o_ma_nhi"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ V, tr. 195–197 bản số hóa, mục Đinh Hợi (1287)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VIII, tr. 234–235 bản số hóa, mục Đinh Hợi (1287)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Thoát_Hoan (vào biên giới ngày 25/12/1287); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=195 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=234",
+        "verified": true
       },
       {
         "id": "ev_1287_van_don",
@@ -205,18 +213,26 @@
         "location_id": "l2_van_don",
         "year": 1287,
         "sort_key": 128701,
-        "date_label": "Tháng Chạp Đinh Hợi",
+        "date_label": "Cuối năm 1287 – đầu năm 1288",
         "title": "Trần Khánh Dư phá thuyền lương ở Vân Đồn",
-        "summary": "Đoàn thuyền chở lương của quân Nguyên do Trương Văn Hổ chỉ huy bị thủy quân nhà Trần dưới quyền Trần Khánh Dư chặn đánh ở vùng biển Vân Đồn. Mất phần lớn lương thực, đạo quân của Thoát Hoan lâm vào thế khó khăn (tháng Chạp năm Đinh Hợi, khoảng đầu năm 1288 dương lịch).",
-        "character_ids": ["tran_khanh_du", "truong_van_ho"],
+        "summary": "Trần Khánh Dư chặn đánh đoàn thuyền lương của Trương Văn Hổ ở vùng biển Vân Đồn. Đoàn vận tải bị thiệt hại nặng, khiến quân Nguyên thiếu lương.",
+        "character_ids": [
+          "tran_khanh_du",
+          "truong_van_ho"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ ba (số tập cần xác minh)"}
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VIII, tr. 235 bản số hóa, mục Mậu Tý (1288)"
+          },
+          {
+            "source_id": "sgk_lsdl7_ctst",
+            "locator": "Bài 17, sơ đồ 17.7, tr. 74 bản số hóa, mục Vân Đồn"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trần_Khánh_Dư (ghi tháng 12/1287; phần mở đầu bài lại ghi năm 1288); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288). Tháng Chạp năm Đinh Hợi rơi vào đầu năm 1288 dương lịch – cần đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Cương mục kể dưới mục đầu năm Mậu Tý. Dùng khoảng thời gian, không ấn định ngày. https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=235 · https://api.iseebooks.vn/upload/Tap%20huan/Bo%20chan%20troi/lop%207/lichsu/SHS.pdf#page=75",
+        "verified": true
       },
       {
         "id": "ev_1288_thang_long_bo_trong",
@@ -224,17 +240,26 @@
         "location_id": "l2_thang_long",
         "year": 1288,
         "sort_key": 128800,
-        "date_label": "Đầu năm 1288",
-        "title": "Thực hiện \"vườn không nhà trống\", quân Nguyên vào Thăng Long trống rỗng",
-        "summary": "Quân dân nhà Trần rút khỏi kinh thành, cất giấu lương thực theo kế \"vườn không nhà trống\". Quân Nguyên chiếm được Thăng Long nhưng không có lương, lại thường xuyên bị tập kích nên ngày càng khốn đốn.",
-        "character_ids": ["tran_hung_dao", "thoat_hoan"],
+        "date_label": "Cuối năm 1287 – đầu năm 1288",
+        "title": "Quân Nguyên tiến vào Thăng Long",
+        "summary": "Quân Nguyên tiến vào Thăng Long khi triều đình nhà Trần đã rời kinh thành. Sử liệu ghi vua Trần đưa Thượng hoàng rút khỏi kinh thành. Sách giáo khoa mô tả đây là việc thực hiện kế vườn không nhà trống.",
+        "character_ids": [
+          "tran_hung_dao",
+          "thoat_hoan"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"}
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VIII, tr. 235 bản số hóa, mục Đinh Hợi (1287)"
+          },
+          {
+            "source_id": "sgk_lsdl7_ctst",
+            "locator": "Bài 17, sơ đồ 17.7, tr. 74 bản số hóa, mục Thăng Long"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288); https://vi.wikipedia.org/wiki/Thoát_Hoan – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=235 · https://api.iseebooks.vn/upload/Tap%20huan/Bo%20chan%20troi/lop%207/lichsu/SHS.pdf#page=75",
+        "verified": true
       },
       {
         "id": "ev_1288_thoat_hoan_rut",
@@ -242,17 +267,26 @@
         "location_id": "l2_van_kiep",
         "year": 1288,
         "sort_key": 128801,
-        "date_label": "Tháng 3 năm 1288",
+        "date_label": "Mùa xuân năm 1288",
         "title": "Thiếu lương, Thoát Hoan ở Vạn Kiếp quyết định rút quân",
-        "summary": "Đóng ở Vạn Kiếp, quân Nguyên thiếu lương, bị bệnh tật và bị tập kích liên tục. Thoát Hoan quyết định rút quân về nước theo hai đường: thủy quân của Ô Mã Nhi theo sông Bạch Đằng, quân bộ rút lên Lạng Sơn.",
-        "character_ids": ["thoat_hoan", "o_ma_nhi"],
+        "summary": "Khi nguồn lương không đến và quân Nguyên lâm vào thế khó, Thoát Hoan quyết định rút quân. Cánh quân thủy của Ô Mã Nhi rút theo đường sông, còn Thoát Hoan chỉ huy cánh quân bộ.",
+        "character_ids": [
+          "thoat_hoan",
+          "o_ma_nhi"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"}
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VIII, tr. 235–236 bản số hóa, mục Mậu Tý (1288)"
+          },
+          {
+            "source_id": "sgk_lsdl7_ctst",
+            "locator": "Bài 17, sơ đồ 17.7, tr. 74 bản số hóa, mục Quân Nguyên rút lui"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Thoát_Hoan (cuối tháng 3/1288); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=235 · https://api.iseebooks.vn/upload/Tap%20huan/Bo%20chan%20troi/lop%207/lichsu/SHS.pdf#page=75",
+        "verified": true
       },
       {
         "id": "ev_1288_tran_bach_dang",
@@ -260,19 +294,27 @@
         "location_id": "l2_bach_dang",
         "year": 1288,
         "sort_key": 128802,
-        "date_label": "Ngày 9/4/1288",
+        "date_label": "Mồng 8 tháng 3 năm Mậu Tý (1288)",
         "title": "Trận Bạch Đằng: bắt sống Ô Mã Nhi",
-        "summary": "Trần Hưng Đạo cho cắm cọc trên sông Bạch Đằng và bố trí phục binh. Ngày 9 tháng 4 năm 1288 (8 tháng 3 năm Mậu Tý), đoàn thuyền rút lui của Ô Mã Nhi bị nhử vào bãi cọc; khi triều rút, thuyền Nguyên mắc cọc và bị đánh tan, Ô Mã Nhi bị bắt sống, hàng trăm chiến thuyền bị thu.",
-        "character_ids": ["tran_hung_dao", "tran_nhan_tong", "o_ma_nhi"],
+        "summary": "Ngày 8 tháng 3 năm Mậu Tý, quân Trần dưới quyền Trần Hưng Đạo đánh tan cánh thủy quân Nguyên tại Bạch Đằng. Quân Trần dùng cọc ngầm và thủy triều. Ô Mã Nhi bị bắt sống.",
+        "character_ids": [
+          "tran_hung_dao",
+          "tran_nhan_tong",
+          "o_ma_nhi"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ ba (số tập cần xác minh)"},
-          {"source_id": "wiki_vi", "locator": "https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ V, tr. 198 bản số hóa, mục Mậu Tý (1288)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VIII, tr. 236–237 bản số hóa, mục Mậu Tý (1288)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Dùng ngày theo Toàn thư. Theo Cương mục, tách trận thuyền lương ở Vân Đồn khỏi trận Bạch Đằng. https://bachkim.vn/resource/daiviet.pdf#page=198 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=236",
+        "verified": true
       },
       {
         "id": "ev_1288_thoat_hoan_thua_chay",
@@ -282,15 +324,23 @@
         "sort_key": 128802,
         "date_label": "Tháng 4 năm 1288",
         "title": "Thoát Hoan bị chặn đánh, chạy về Tư Minh",
-        "summary": "Cùng thời gian với trận Bạch Đằng, đạo quân bộ của Thoát Hoan rút từ Vạn Kiếp lên Lạng Sơn thì bị quân Trần phục kích ở ải Nội Bàng và nhiều nơi khác. Quân Nguyên phải mở đường máu, đổi hướng và chạy về Tư Minh.",
-        "character_ids": ["thoat_hoan"],
+        "summary": "Cánh quân bộ của Thoát Hoan bị quân Trần chặn đánh ở Nội Bàng. Thoát Hoan đổi đường và qua Tư Minh trên đường về.",
+        "character_ids": [
+          "thoat_hoan"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "cmvstgcm", "locator": "Chính biên, quyển 8"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ V, tr. 198 bản số hóa, mục Mậu Tý (1288)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VIII, tr. 236–237 bản số hóa, mục Mậu Tý (1288)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Thoát_Hoan (Nội Bàng 11/4/1288, về Tư Minh 19/4/1288); https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Theo khảo đính của Cương mục về đường rút của Thoát Hoan. https://bachkim.vn/resource/daiviet.pdf#page=198 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=236",
+        "verified": true
       },
       {
         "id": "ev_1284_hoi_nghi_dien_hong",
@@ -298,18 +348,23 @@
         "location_id": null,
         "year": 1284,
         "sort_key": 128400,
-        "date_label": "Năm 1284",
+        "date_label": "Tháng Chạp năm Giáp Thân (1284)",
         "title": "Hội nghị Diên Hồng: cả nước quyết đánh",
-        "summary": "Trước nguy cơ quân Nguyên sang xâm lược lần thứ hai, Thượng hoàng Trần Thánh Tông mời các bậc phụ lão trong nước về điện Diên Hồng, ban yến và hỏi kế chống giặc. Các phụ lão đồng lòng xin đánh, cho thấy ý chí đoàn kết của cả nước trước cuộc kháng chiến.",
+        "summary": "Trước cuộc xâm lược lần thứ hai, Thượng hoàng Trần Thánh Tông mời các phụ lão đến điện Diên Hồng để hỏi kế chống giặc. Các phụ lão đồng lòng chủ trương đánh.",
         "character_ids": [],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ hai (số tập cần xác minh)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ V, tr. 189–190 bản số hóa, mục Giáp Thân (1284)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VII, tr. 226 bản số hóa, mục Giáp Thân (1284)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Hội_nghị_Diên_Hồng (năm 1284, Toàn thư bản kỷ quyển 5) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Niên đại theo năm âm lịch trong chính sử. Một số sách giáo khoa ghi 1285 theo dương lịch. https://bachkim.vn/resource/daiviet.pdf#page=189 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=226",
+        "verified": true
       },
       {
         "id": "ev_1285_nguyen_xam_luoc_lan_hai",
@@ -319,16 +374,24 @@
         "sort_key": 128500,
         "date_label": "Đầu năm 1285",
         "title": "Quân Nguyên xâm lược Đại Việt lần thứ hai",
-        "summary": "Đầu năm 1285, Thoát Hoan chỉ huy đại quân Nguyên tràn qua biên giới phía bắc, trong khi cánh quân của Toa Đô từ Chiêm Thành đánh lên từ phía nam. Quân Trần do Trần Hưng Đạo chỉ huy chặn đánh ở vùng biên giới rồi rút lui để giữ gìn lực lượng; quân Nguyên vào được Thăng Long nhưng chỉ thấy một kinh thành bỏ trống.",
-        "character_ids": ["thoat_hoan", "tran_hung_dao"],
+        "summary": "Thoát Hoan tiến từ phía bắc. Toa Đô từ hướng Chiêm Thành tiến lên để phối hợp. Quân Trần do Trần Hưng Đạo chỉ huy chặn đánh ở vùng biên ải, rồi lui về Vạn Kiếp để tổ chức phòng thủ.",
+        "character_ids": [
+          "thoat_hoan",
+          "tran_hung_dao"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ hai (số tập cần xác minh)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ V, tr. 189–192 bản số hóa, mục Giáp Thân – Ất Dậu"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VII, tr. 226–229 bản số hóa, mục Giáp Thân – Ất Dậu"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Chiến_tranh_Nguyên_Mông_–_Đại_Việt_lần_2 – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=189 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=226",
+        "verified": true
       },
       {
         "id": "ev_1285_chuong_duong_thang_long",
@@ -338,16 +401,21 @@
         "sort_key": 128501,
         "date_label": "Mùa hè năm 1285",
         "title": "Thắng Chương Dương, giải phóng Thăng Long",
-        "summary": "Mùa hè năm 1285, quân Trần mở cuộc phản công trên sông Hồng. Sau trận thắng ở Hàm Tử, cánh quân do Trần Quang Khải chỉ huy đánh tan quân Nguyên ở bến Chương Dương rồi tiến về vây đánh, buộc quân Nguyên phải rời bỏ kinh thành Thăng Long.",
+        "summary": "Sau thắng lợi ở Hàm Tử, quân Trần phản công ở Chương Dương. Sử ghi Thượng tướng Trần Quang Khải tham gia chỉ huy quân đánh bại quân Nguyên, thu phục kinh thành Thăng Long.",
         "character_ids": [],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ hai (số tập cần xác minh)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ V, tr. 193–195 bản số hóa, mục Ất Dậu (1285)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VII, tr. 230–231 bản số hóa, mục Ất Dậu (1285)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Chiến_tranh_Nguyên_Mông_–_Đại_Việt_lần_2 (Hàm Tử, Chương Dương, giải phóng Thăng Long) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=193 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=230",
+        "verified": true
       },
       {
         "id": "ev_1285_toa_do_tu_tran",
@@ -357,16 +425,24 @@
         "sort_key": 128502,
         "date_label": "Mùa hè năm 1285",
         "title": "Toa Đô tử trận, Thoát Hoan thua chạy về nước",
-        "summary": "Bị phản công khắp nơi, đại quân Nguyên phải tháo chạy. Trên đường rút về phương bắc, quân của Thoát Hoan bị quân Trần do Trần Hưng Đạo chặn đánh ở vùng Vạn Kiếp, thiệt hại nặng nề. Ở Tây Kết, cánh quân của Toa Đô bị tiêu diệt và Toa Đô tử trận. Cuộc kháng chiến lần thứ hai kết thúc thắng lợi.",
-        "character_ids": ["thoat_hoan", "tran_hung_dao"],
+        "summary": "Quân Trần đánh tan cánh quân của Toa Đô ở Tây Kết, Toa Đô tử trận. Cánh quân của Thoát Hoan bị chặn đánh trong lúc rút và phải chạy về Tư Minh.",
+        "character_ids": [
+          "thoat_hoan",
+          "tran_hung_dao"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển V"},
-          {"source_id": "sgk_lsdl7", "locator": "Phần Lịch sử, bài về ba lần kháng chiến chống quân Mông – Nguyên"},
-          {"source_id": "lsvn_vsh", "locator": "Tập viết về thời Trần, phần kháng chiến chống Nguyên lần thứ hai (số tập cần xác minh)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Bản kỷ V, tr. 194–195 bản số hóa, mục Ất Dậu (1285)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Chính biên VII, tr. 231–232 bản số hóa, mục Ất Dậu (1285)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Chiến_tranh_Nguyên_Mông_–_Đại_Việt_lần_2 (Tây Kết 24/6/1285; quân Thoát Hoan bị chặn ở sông Sách gần Vạn Kiếp) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=194 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=231",
+        "verified": true
       }
     ],
     "questions": [

@@ -177,16 +177,23 @@
         "sort_key": 93100,
         "date_label": "Năm 931",
         "title": "Dương Đình Nghệ làm chủ thành Đại La",
-        "summary": "Năm 931, Dương Đình Nghệ, một tướng cũ của họ Khúc người Ái Châu, đem quân đánh đuổi quân Nam Hán khỏi thành Đại La, giành lại quyền tự chủ và tự xưng Tiết độ sứ Tĩnh Hải quân.",
-        "character_ids": ["duong_dinh_nghe"],
+        "summary": "Năm 931, Dương Đình Nghệ, người Ái Châu, đánh đuổi Lý Tiến và đánh bại viện quân Nam Hán do Trần Bảo chỉ huy. Ông giành lại quyền cai quản Giao Châu và tự xưng Tiết độ sứ.",
+        "character_ids": [
+          "duong_dinh_nghe"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V"},
-          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"},
-          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về bước ngoặt lịch sử đầu thế kỷ X"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 52–53 bản số hóa, mục Tân Mão (931)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74 bản số hóa, mục Tân Mão (931)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Cương mục chép tên Dương Diên Nghệ. https://bachkim.vn/resource/daiviet.pdf#page=52 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_937_kieu_cong_tien",
@@ -196,15 +203,24 @@
         "sort_key": 93700,
         "date_label": "Năm 937",
         "title": "Kiều Công Tiễn giết Dương Đình Nghệ",
-        "summary": "Năm 937, nha tướng Kiều Công Tiễn giết Dương Đình Nghệ để đoạt chức Tiết độ sứ. Hành động phản chủ này khiến nhiều hào kiệt bất bình và đẩy Tĩnh Hải quân vào cảnh rối ren.",
-        "character_ids": ["kieu_cong_tien", "duong_dinh_nghe"],
+        "summary": "Tháng 3 năm Đinh Dậu (937), nha tướng Kiều Công Tiễn giết Dương Đình Nghệ rồi lên thay chức.",
+        "character_ids": [
+          "kieu_cong_tien",
+          "duong_dinh_nghe"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V"},
-          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53 bản số hóa, mục Đinh Dậu (937)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74 bản số hóa, mục Đinh Dậu (937)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (ghi \"cuối năm 937\"); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Cương mục chép tên Kiểu Công Tiện. https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_938_cau_cuu_nam_han",
@@ -214,52 +230,78 @@
         "sort_key": 93800,
         "date_label": "Năm 938",
         "title": "Kiều Công Tiễn sai người cầu cứu Nam Hán",
-        "summary": "Trước sức ép của Ngô Quyền, Kiều Công Tiễn sai người mang lễ vật sang nước Nam Hán xin cứu viện. Vua Nam Hán là Lưu Cung nhân đó quyết định đem quân đánh Tĩnh Hải quân.",
-        "character_ids": ["kieu_cong_tien", "luu_cung"],
+        "summary": "Khi Ngô Quyền khởi binh tiến đánh, Kiều Công Tiễn sai người sang Nam Hán cầu viện. Lưu Cung nhân cơ hội ấy sai quân sang.",
+        "character_ids": [
+          "kieu_cong_tien",
+          "luu_cung"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Ngoại kỷ, quyển V – Bản kỷ, quyển I (đoạn năm 938)"},
-          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53 bản số hóa, mục Mậu Tuất (938)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74–75 bản số hóa, mục Mậu Tuất (938)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_938_ngo_quyen_ra_bac",
         "revealed_by_location_id": "l1_ai_chau",
-        "location_id": "l1_dai_la",
+        "location_id": null,
         "year": 938,
         "sort_key": 93801,
         "date_label": "Năm 938",
         "title": "Ngô Quyền ra Bắc, giết Kiều Công Tiễn",
-        "summary": "Ngô Quyền, con rể và tướng cũ của Dương Đình Nghệ, tập hợp hào kiệt rồi từ Ái Châu kéo quân ra Bắc. Kiều Công Tiễn bị cô lập, chưa kịp nhận viện binh Nam Hán thì đã bị Ngô Quyền giết ở thành Đại La.",
-        "character_ids": ["ngo_quyen", "kieu_cong_tien"],
+        "summary": "Năm 938, Ngô Quyền từ Ái Châu cất quân đánh Kiều Công Tiễn. Khi thủy quân Nam Hán kéo đến, Ngô Quyền đã giết được Kiều Công Tiễn.",
+        "character_ids": [
+          "ngo_quyen",
+          "kieu_cong_tien"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
-          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53–54 bản số hóa, mục Mậu Tuất (938)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74–75 bản số hóa, mục Mậu Tuất (938)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Hai bộ sử chép tháng khởi binh khác nhau. Dùng mốc năm. https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_938_hoang_thao_sang",
         "revealed_by_location_id": "l1_cua_bien",
-        "location_id": "l1_cua_bien",
+        "location_id": null,
         "year": 938,
         "sort_key": 93801,
         "date_label": "Năm 938",
         "title": "Vua Nam Hán sai Lưu Hoằng Tháo đem thủy quân sang",
-        "summary": "Vua Nam Hán Lưu Cung phong con trai là Lưu Hoằng Tháo làm Giao Vương, giao cầm thủy quân vượt biển sang Tĩnh Hải quân; Lưu Cung tự đem quân đóng ở vùng biên giới để tiếp ứng.",
-        "character_ids": ["luu_hoang_thao", "luu_cung"],
+        "summary": "Lưu Cung phong con là Lưu Hoằng Tháo làm Giao Vương và sai đem thủy quân sang. Lưu Cung đóng quân tại Hải Môn để tiếp ứng.",
+        "character_ids": [
+          "luu_hoang_thao",
+          "luu_cung"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
-          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"},
-          {"source_id": "viet_su_luoc", "locator": "Quyển I"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53 bản số hóa, mục Mậu Tuất (938)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74–75 bản số hóa, mục Mậu Tuất (938)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_938_dong_coc",
@@ -269,15 +311,23 @@
         "sort_key": 93802,
         "date_label": "Cuối năm 938",
         "title": "Đóng cọc bịt sắt ở cửa sông Bạch Đằng",
-        "summary": "Biết thủy quân Nam Hán sẽ vào cửa sông Bạch Đằng, Ngô Quyền sai quân đóng cọc lớn vạt nhọn, đầu bịt sắt xuống lòng sông. Khi nước triều lên, bãi cọc bị nước che khuất, tạo thành cái bẫy chờ thuyền giặc.",
-        "character_ids": ["ngo_quyen"],
+        "summary": "Ngô Quyền cho đóng ngầm các cọc lớn vạt nhọn, đầu bịt sắt ở cửa sông Bạch Đằng. Khi triều lên, chiến thuyền có thể đi qua hàng cọc ngập nước.",
+        "character_ids": [
+          "ngo_quyen"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
-          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53–54 bản số hóa, mục Mậu Tuất (938)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74 bản số hóa, mục Mậu Tuất (938)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_938_tran_bach_dang",
@@ -287,17 +337,24 @@
         "sort_key": 93803,
         "date_label": "Cuối năm 938",
         "title": "Trận Bạch Đằng: đại phá quân Nam Hán",
-        "summary": "Quân Việt dùng thuyền nhẹ nhử thủy quân Nam Hán vào sâu trong sông lúc triều lên. Khi nước triều rút, thuyền lớn của giặc mắc vào bãi cọc, bị đâm thủng và bị đánh tan; quá nửa quân Nam Hán chết đuối, Lưu Hoằng Tháo tử trận. Chiến thắng này chấm dứt thời kỳ Bắc thuộc.",
-        "character_ids": ["ngo_quyen", "luu_hoang_thao", "luu_cung"],
+        "summary": "Ngô Quyền cho thuyền nhẹ ra khiêu chiến lúc triều lên rồi giả rút. Khi nước xuống, chiến thuyền Nam Hán mắc cọc và bị đánh tan. Lưu Hoằng Tháo chết trong trận. Thắng lợi mở đường cho việc xác lập nền độc lập.",
+        "character_ids": [
+          "ngo_quyen",
+          "luu_hoang_thao"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
-          {"source_id": "viet_su_luoc", "locator": "Quyển I"},
-          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"},
-          {"source_id": "wiki_vi", "locator": "https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938)"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53–54 bản số hóa, mục Mậu Tuất (938)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74–75 bản số hóa, mục Mậu Tuất (938)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938); https://en.wikipedia.org/wiki/Battle_of_Bạch_Đằng_(938) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_939_xung_vuong",
@@ -307,16 +364,23 @@
         "sort_key": 93900,
         "date_label": "Mùa xuân năm 939",
         "title": "Ngô Quyền xưng vương, đóng đô ở Cổ Loa",
-        "summary": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa, đặt trăm quan và định triều nghi. Đây là bước mở đầu cho thời kỳ độc lập, tự chủ lâu dài của người Việt.",
-        "character_ids": ["ngo_quyen"],
+        "summary": "Mùa xuân năm 939, Ngô Quyền xưng vương và đóng đô ở Cổ Loa. Ông đặt trăm quan và định nghi lễ triều đình.",
+        "character_ids": [
+          "ngo_quyen"
+        ],
         "in_timeline": true,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
-          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"},
-          {"source_id": "sgk_lsdl6", "locator": "Phần Lịch sử, bài về chiến thắng Bạch Đằng năm 938"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 54 bản số hóa, mục Kỷ Hợi (939)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 75 bản số hóa, mục Kỷ Hợi (939)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (mục sau trận đánh) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=54 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=75",
+        "verified": true
       },
       {
         "id": "ev_938_ngo_quyen_ban_ke",
@@ -326,15 +390,24 @@
         "sort_key": 93802,
         "date_label": "Năm 938",
         "title": "Ngô Quyền bàn kế đánh thủy quân Nam Hán",
-        "summary": "Nghe tin Lưu Hoằng Tháo sắp đem thủy quân sang, Ngô Quyền bàn với các tướng rằng quân giặc vượt biển từ xa tới đã mỏi mệt, lại mất Kiều Công Tiễn làm nội ứng, nên ta có thể chặn đánh. Ông chủ trương đón giặc ở cửa sông Bạch Đằng, dùng bãi cọc và con nước thủy triều để phá những chiến thuyền lớn của chúng.",
-        "character_ids": ["ngo_quyen", "luu_hoang_thao"],
+        "summary": "Theo Toàn thư, Ngô Quyền nhận định quân Nam Hán đi xa, mệt mỏi và đã mất nội ứng. Ông bàn với các tướng kế dùng cọc ngầm và thời điểm thủy triều ở cửa sông Bạch Đằng.",
+        "character_ids": [
+          "ngo_quyen",
+          "luu_hoang_thao"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
-          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53 bản số hóa, mục Mậu Tuất (938)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74–75 bản số hóa, mục Mậu Tuất (938)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (lời bàn của Ngô Quyền với các tướng) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). Toàn thư ghi lời bàn. Cương mục xác nhận kế dùng cọc và con nước. https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       },
       {
         "id": "ev_938_luu_cung_rut_quan",
@@ -344,16 +417,24 @@
         "sort_key": 93804,
         "date_label": "Cuối năm 938",
         "title": "Vua Nam Hán nghe tin bại trận, rút quân về nước",
-        "summary": "Lưu Cung đem quân đóng ở vùng biên giới để tiếp ứng cho con. Khi nghe tin thủy quân tan vỡ trên sông Bạch Đằng và Lưu Hoằng Tháo đã tử trận, ông đau xót thu nhặt số quân còn lại rồi rút về nước. Ý đồ đánh chiếm Tĩnh Hải quân của nhà Nam Hán thất bại hoàn toàn.",
-        "character_ids": ["luu_cung", "luu_hoang_thao"],
+        "summary": "Lưu Cung đóng quân ở Hải Môn để tiếp ứng. Khi nghe tin thủy quân Nam Hán thua và Hoằng Tháo chết, ông thu quân trở về.",
+        "character_ids": [
+          "luu_cung",
+          "luu_hoang_thao"
+        ],
         "in_timeline": false,
         "sources": [
-          {"source_id": "dvsktt", "locator": "Bản kỷ, quyển I (Kỷ nhà Ngô)"},
-          {"source_id": "viet_su_luoc", "locator": "Quyển I"},
-          {"source_id": "cmvstgcm", "locator": "Tiền biên, quyển 5"}
+          {
+            "source_id": "dvsktt",
+            "locator": "Ngoại kỷ V, tr. 53–54 bản số hóa, mục Mậu Tuất (938)"
+          },
+          {
+            "source_id": "cmvstgcm",
+            "locator": "Tiền biên V, tr. 74–75 bản số hóa, mục Mậu Tuất (938)"
+          }
         ],
-        "source_note": "Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938) (Lưu Cung thu quân về nước) – chưa đối chiếu bản in.",
-        "verified": false
+        "source_note": "Đối chiếu bản số hóa ngày 03/12/2026 (Codex). https://bachkim.vn/resource/daiviet.pdf#page=53 · https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf#page=74",
+        "verified": true
       }
     ],
     "questions": [

@@ -1,7 +1,6 @@
 """The single place that touches platform.window (web only; §B4.2).
 
 Boundary contract: every argument passed to JS is an ASCII str, every return value is wrapped in str().
-This file is also copied verbatim into game/tools/bridge_spike/ by build_spike.py, so it imports only the stdlib.
 """
 
 import json

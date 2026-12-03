@@ -8,7 +8,7 @@
       "author": "Ngô Sĩ Liên và các sử thần triều Lê; Ngô Đức Thọ, Hoàng Văn Lâu, Ngô Thế Long dịch, Hà Văn Tấn hiệu đính (Viện Khoa học xã hội Việt Nam)",
       "publisher": "Nhà xuất bản Khoa học xã hội, Hà Nội",
       "year": 1993,
-      "url": null,
+      "url": "https://bachkim.vn/resource/daiviet.pdf",
       "note": "Tập 1 gồm Ngoại kỷ quyển 1–5 và Bản kỷ quyển 1–4; tập 2 gồm Bản kỷ quyển 5–13. Bản dịch được tái bản trọn bộ nhiều lần (1998, 2000, 2004, 2009); khi đối chiếu cần ghi rõ lần in."
     },
     {
@@ -18,7 +18,7 @@
       "author": "Quốc sử quán triều Nguyễn; Viện Sử học dịch",
       "publisher": "Nhà xuất bản Giáo dục, Hà Nội",
       "year": 1998,
-      "url": null,
+      "url": "https://vietsu.s3.ap-east-1.amazonaws.com/public/books/kham-dinh-viet-su-thong-giam-cuong-muc.pdf",
       "note": "Bản dịch 2 tập. Tiền biên quyển 5 chép giai đoạn 862–967; Chính biên quyển 8 chép giai đoạn 1287–1307."
     },
     {
@@ -90,6 +90,16 @@
       "year": 2022,
       "url": null,
       "note": "Phần Lịch sử, các chương về Đại Việt thời Trần và thời Lê sơ. Số bài/trang cần ghi khi đối chiếu."
+    },
+    {
+      "id": "sgk_lsdl7_ctst",
+      "kind": "textbook",
+      "title": "Lịch sử và Địa lí 7 (Chân trời sáng tạo, bản mẫu tháng 2 năm 2022)",
+      "author": "Hà Bích Liên, Mai Thị Phú Phương (đồng chủ biên phần Lịch sử) và các tác giả",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "year": 2022,
+      "url": "https://api.iseebooks.vn/upload/Tap%20huan/Bo%20chan%20troi/lop%207/lichsu/SHS.pdf",
+      "note": "Bản mẫu do nhà xuất bản cung cấp. Số trang trong trích dẫn là số in trên sách."
     },
     {
       "id": "wiki_vi",

@@ -19,4 +19,4 @@ services:
       - key: TRUSTED_PROXY_HOPS
         value: "1"
       - key: SEED_ON_STARTUP
-        value: if_empty      # switch to "upsert" and redeploy to push updated /data content
+        value: upsert        # apply new content when the hash of /data changes

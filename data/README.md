@@ -10,7 +10,7 @@ Thư mục này chứa toàn bộ nội dung lịch sử của trò chơi. Đây
 | `characters.json` | Nhân vật lịch sử dùng chung cho các chương |
 | `chapters/*.json` | Mỗi tệp một chương: `{"schema_version": 1, "chapter": {...}}` |
 | `map/vietnam_map.json` | Hình học bản đồ (đất liền, đảo, Hoàng Sa, Trường Sa, nhãn, phép chiếu) |
-| `images.json` | Ảnh Wikimedia Commons của game (chân dung, tư liệu, ảnh nền) kèm tác giả, giấy phép, liên kết; tệp ảnh ở `game/assets/img/`, tải bằng `game/tools/fetch_images.py`; ảnh chưa rõ giấy phép (`license: "unknown"`) được ghi nguồn riêng và gỡ hết bằng `game/tools/remove_unclear_images.py` (xem `docs/DATA_SCHEMA.md`, mục Ảnh) |
+| `images.json` | Ảnh Wikimedia Commons của game (chân dung, tư liệu, ảnh nền) kèm tác giả, giấy phép, liên kết; tệp ảnh ở `game/assets/img/`, tải bằng `game/tools/fetch_images.py`; ảnh chưa rõ giấy phép (`license: "unknown"`) được ghi nguồn riêng và gỡ hết bằng `game/tools/remove_unclear_images.py`; xem cấu trúc trong `schema/content.schema.json` |
 | `schema/content.schema.json` | JSON Schema sinh tự động – **không sửa tay** |
 | `validate.py`, `build_schema.py`, `build_bundle.py` | Công cụ dòng lệnh |
 
@@ -24,7 +24,7 @@ Mọi chuỗi phải ở dạng Unicode NFC, tiếng Việt có dấu đầy đ�
 
 **Chương**: `id`, `order` (1..N, không trùng), `title`, `subtitle`, `period_label`, `start_year`, `end_year`, `intro`, `locations`, `events`, `questions`.
 
-**Địa điểm**: `id`, `order`, `name`, `lon`, `lat`, `map_offset` (`[dx, dy]` theo pixel, mỗi giá trị trong [-60, 60]; ghi `[0, 0]` nếu không lệch), `description`, `unlock_requires` (các địa điểm phải xong trước), `npc` (`{name, title}`, thêm `appearance` tùy chọn để mô tả chân dung vẽ bằng mã – xem `docs/DATA_SCHEMA.md`, mục npcAppearance), `dialogue` (1–12 câu `{speaker, text}`), `documents` (1–2 tư liệu `{title, body, source_refs}`), `fragment` (`{id, name, description}`).
+**Địa điểm**: `id`, `order`, `name`, `lon`, `lat`, `map_offset` (`[dx, dy]` theo pixel, mỗi giá trị trong [-60, 60]; ghi `[0, 0]` nếu không lệch), `description`, `unlock_requires` (các địa điểm phải xong trước), `npc` (`{name, title}`, thêm `appearance` tùy chọn để mô tả chân dung vẽ bằng mã – xem định nghĩa `npcAppearance` trong `schema/content.schema.json`), `dialogue` (1–12 câu `{speaker, text}`), `documents` (1–2 tư liệu `{title, body, source_refs}`), `fragment` (`{id, name, description}`).
 
 **Sự kiện**: `id`, `revealed_by_location_id` (địa điểm hé lộ sự kiện), `location_id` (nơi xảy ra, hoặc `null`), `year`, `sort_key` (= `year*100 + thứ tự`, 0–99), `date_label`, `title`, `summary`, `character_ids`, `in_timeline`, `sources` (≥2 trích dẫn), `source_note`, `verified`.
 
@@ -42,7 +42,7 @@ Giới hạn độ dài của từng trường nằm trong `backend/app/content/
 ## Kiểm chứng: `verified` và `source_note`
 
 - Khi soạn, mỗi sự kiện để `"verified": false`. Kiểm tra sơ bộ năm, người, nơi bằng tra cứu trên mạng và ghi 1–2 URL vào `source_note`, ví dụ: `Đối chiếu sơ bộ (web): https://vi.wikipedia.org/wiki/...; ... – chưa đối chiếu bản in.`
-- Chỉ đặt `"verified": true` khi một thành viên đã **mở từng nguồn được trích tại đúng vị trí** và xác nhận năm, địa điểm, nhân vật và nội dung tóm tắt. Khi đó cập nhật `source_note` ghi ai kiểm, kiểm gì, khi nào, ví dụ: `Đã đối chiếu Toàn thư (bản dịch 1993, tập 2) và SGK LS&ĐL 7 – Minh, 12/2024`. Sự kiện `verified: true` mà `source_note` trống sẽ bị báo lỗi.
+- Chỉ đặt `"verified": true` sau khi **đọc từng nguồn tại đúng vị trí trích dẫn** và đối chiếu năm, địa điểm, nhân vật và nội dung tóm tắt. Có thể dùng bản in, bản chụp hoặc bản số hóa ghi rõ ấn bản. Ghi người hoặc công cụ thực hiện, ngày đối chiếu, đường dẫn và khác biệt giữa nguồn (nếu có) trong `source_note`. Sự kiện `verified: true` mà `source_note` trống sẽ bị báo lỗi.
 - Trò chơi hiển thị nhãn "Đang kiểm chứng" cho các sự kiện chưa được kiểm chứng.
 
 ## Lệnh (chạy từ thư mục gốc của dự án)

@@ -683,7 +683,7 @@ def _check_event(out: _Out, ev: dict, ep: str, loc_ids: set, source_kind: dict, 
     if ev.get("verified") is True and not (isinstance(note, str) and note.strip()):
         out.err("E-SOURCES", f"{ep}/source_note", "sự kiện đã kiểm chứng (verified) phải có source_note")
     if ev.get("verified") is not True:
-        out.warn("W-UNVERIFIED", f"{ep}/verified", "sự kiện chưa được đối chiếu với bản in")
+        out.warn("W-UNVERIFIED", f"{ep}/verified", "sự kiện chưa được đối chiếu với ấn bản được dẫn")
     if not (isinstance(note, str) and note.strip()):
         out.warn("W-SOURCE-NOTE", f"{ep}/source_note", "source_note đang trống")
 

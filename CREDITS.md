@@ -33,7 +33,7 @@
 - Nhân vật người chơi, nút địa điểm, biểu tượng, bản đồ và giao diện trong game được vẽ bằng mã (`pygame.draw`) – sáng tác gốc của nhóm phát triển.
 - Chân dung nhân vật lịch sử, ảnh tư liệu và ảnh nền trong cảnh điều tra lấy từ Wikimedia Commons, liệt kê đầy đủ ở mục "Ảnh (Wikimedia Commons)" bên dưới. Chân dung lấy từ trang web chưa rõ giấy phép (nếu có) được liệt kê riêng ở mục "Ảnh chưa rõ giấy phép".
 - Logo `backend/static/img/logo.svg` và `game/web/favicon.png` (sinh bằng `game/tools/make_favicon.py`) – sáng tác gốc của nhóm phát triển.
-- Ảnh chụp màn hình trong `docs/screenshots/` và ảnh chia sẻ `backend/static/img/og-image.jpg` là ảnh do nhóm phát triển tự kết xuất từ game (`game/tools/make_screenshots.py`), không phải tệp Commons.
+- Ảnh chia sẻ `backend/static/img/og-image.jpg` do nhóm phát triển tự kết xuất từ game bằng `game/tools/make_screenshots.py`, không phải tệp Commons.
 
 ## Ảnh (Wikimedia Commons)
 
